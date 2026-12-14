@@ -1,0 +1,2288 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>我然科技 WORAN TECH · 软件定制开发、数据系统与 AI 业务落地</title>
+  <meta name="description" content="上海我然科技有限公司专注于软件定制开发、数据系统建设与 AI 业务落地，提供 SaaS 系统、小程序、软件、品牌网站定制、AIGC 影音与企业流程搭建服务。">
+  <meta name="theme-color" content="#f2f5f8">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCI+DQo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0IDQpIHNjYWxlKDAuOTk5KSI+DQogIDxwYXRoIGQ9Ik0xLjE5IDI5LjM0TDE3LjQ1IDI5LjM0QzE4LjExIDI5LjM0IDE4LjY0IDI4LjgxIDE4LjY0IDI4LjE1TDE4LjY0IDE1LjUxQzE4LjY0IDE0Ljg1IDE4LjExIDE0LjMyIDE3LjQ1IDE0LjMyTDEuMTkgMTQuMzJDMC41MyAxNC4zMiAwIDE0Ljg1IDAgMTUuNTFMMCAyOC4xNUMwIDI4LjgxIDAuNTMgMjkuMzQgMS4xOSAyOS4zNFoiIGZpbGw9IiMzRDYzRTAiLz4NCiAgPHBhdGggZD0iTTQ3LjEgNzAuOUw0Ny4xIDU3LjA3TDQ3LjEgNTAuNzJMNDcuMSAzNi44OUM0Ny4xIDM2LjIzIDQ2LjU3IDM1LjcgNDUuOTEgMzUuN0wyNi4xOCAzNS43QzI1LjUzIDM1LjcgMjQuOTkgMzYuMjMgMjQuOTkgMzYuODlMMjQuOTkgNDkuNTNDMjQuOTkgNTAuMTggMjUuNTMgNTAuNzIgMjYuMTggNTAuNzJMMzkuNTUgNTAuNzJDNDAuMjEgNTAuNzIgNDAuNzQgNTEuMjUgNDAuNzQgNTEuOTFMNDAuNzQgNTUuODhDNDAuNzQgNTYuNTQgNDAuMjEgNTcuMDcgMzkuNTUgNTcuMDdMMjYuMTggNTcuMDdDMjUuNTMgNTcuMDcgMjQuOTkgNTcuNiAyNC45OSA1OC4yNkwyNC45OSA3MC45QzI0Ljk5IDcxLjU2IDI1LjUzIDcyLjA5IDI2LjE4IDcyLjA5TDQ1LjkxIDcyLjA5QzQ2LjU3IDcyLjA5IDQ3LjEgNzEuNTYgNDcuMSA3MC45WiIgZmlsbD0iIzNENjNFMCIvPg0KICA8cGF0aCBkPSJNMS4xOSA3Ljk2TDM5LjU1IDcuOTZDNDAuMjEgNy45NiA0MC43NCA4LjUgNDAuNzQgOS4xNUw0MC43NCAxMy4xM0M0MC43NCAxMy43OSA0MC4yMSAxNC4zMiAzOS41NSAxNC4zMkwyNi4xOCAxNC4zMkMyNS41MyAxNC4zMiAyNC45OSAxNC44NSAyNC45OSAxNS41MUwyNC45OSAyOC4xNUMyNC45OSAyOC44MSAyNS41MyAyOS4zNCAyNi4xOCAyOS4zNEw0NS45MSAyOS4zNEM0Ni41NyAyOS4zNCA0Ny4xIDI4LjgxIDQ3LjEgMjguMTVMNDcuMSA5LjE1QzQ3LjEgOC41IDQ3LjYzIDcuOTYgNDguMjkgNy45Nkw1Mi4yNiA3Ljk2QzUyLjkyIDcuOTYgNTMuNDUgOC41IDUzLjQ1IDkuMTVMNTMuNDUgMjguMTVDNTMuNDUgMjguODEgNTMuOTkgMjkuMzQgNTQuNjQgMjkuMzRMNzAuOSAyOS4zNEM3MS41NiAyOS4zNCA3Mi4wOSAyOC44MSA3Mi4wOSAyOC4xNUw3Mi4wOSAxNS41MUM3Mi4wOSAxNC44NSA3MS41NiAxNC4zMiA3MC45IDE0LjMyTDYxIDE0LjMyQzYwLjM0IDE0LjMyIDU5LjgxIDEzLjc5IDU5LjgxIDEzLjEzTDU5LjgxIDkuMTVDNTkuODEgOC41IDYwLjM0IDcuOTYgNjEgNy45Nkw3MC45IDcuOTZDNzEuNTYgNy45NiA3Mi4wOSA3LjQzIDcyLjA5IDYuNzdMNzIuMDkgMS4xOUM3Mi4wOSAwLjUzIDcxLjU2IDAgNzAuOSAwTDEuMTkgMEMwLjUzIDAgMCAwLjUzIDAgMS4xOUwwIDYuNzdDMCA3LjQzIDAuNTMgNy45NiAxLjE5IDcuOTZaIiBmaWxsPSIjM0Q2M0UwIi8+DQogIDxwYXRoIGQ9Ik0xLjE5IDUwLjcyTDE3LjQ1IDUwLjcyQzE4LjExIDUwLjcyIDE4LjY0IDUwLjE4IDE4LjY0IDQ5LjUzTDE4LjY0IDM2Ljg5QzE4LjY0IDM2LjIzIDE4LjExIDM1LjcgMTcuNDUgMzUuN0wxLjE5IDM1LjdDMC41MyAzNS43IDAgMzYuMjMgMCAzNi44OUwwIDQ5LjUzQzAgNTAuMTggMC41MyA1MC43MiAxLjE5IDUwLjcyWiIgZmlsbD0iIzNENjNFMCIvPg0KICA8cGF0aCBkPSJNNzAuOSAzNS43TDU0LjY0IDM1LjdDNTMuOTkgMzUuNyA1My40NSAzNi4yMyA1My40NSAzNi44OUw1My40NSA0OS41M0M1My40NSA1MC4xOCA1My45OSA1MC43MiA1NC42NCA1MC43Mkw3MC45IDUwLjcyQzcxLjU2IDUwLjcyIDcyLjA5IDUwLjE4IDcyLjA5IDQ5LjUzTDcyLjA5IDM2Ljg5QzcyLjA5IDM2LjIzIDcxLjU2IDM1LjcgNzAuOSAzNS43WiIgZmlsbD0iIzNENjNFMCIvPg0KICA8cGF0aCBkPSJNNzIuMDkgNzAuOUw3Mi4wOSA1OC4yNkM3Mi4wOSA1Ny42IDcxLjU2IDU3LjA3IDcwLjkgNTcuMDdMNTQuNjQgNTcuMDdDNTMuOTkgNTcuMDcgNTMuNDUgNTcuNiA1My40NSA1OC4yNkw1My40NSA3MC45QzUzLjQ1IDcxLjU2IDUzLjk5IDcyLjA5IDU0LjY0IDcyLjA5TDcwLjkgNzIuMDlDNzEuNTYgNzIuMDkgNzIuMDkgNzEuNTYgNzIuMDkgNzAuOVoiIGZpbGw9IiNGQkIwM0IiLz4NCiAgPHBhdGggZD0iTTEuMTkgNzIuMDlMMTcuNDUgNzIuMDlDMTguMTEgNzIuMDkgMTguNjQgNzEuNTYgMTguNjQgNzAuOUwxOC42NCA1OC4yNkMxOC42NCA1Ny42IDE4LjExIDU3LjA3IDE3LjQ1IDU3LjA3TDEuMTkgNTcuMDdDMC41MyA1Ny4wNyAwIDU3LjYgMCA1OC4yNkwwIDcwLjlDMCA3MS41NiAwLjUzIDcyLjA5IDEuMTkgNzIuMDlaIiBmaWxsPSIjM0Q2M0UwIi8+DQo8L2c+DQo8L3N2Zz4NCg==">
+  <link rel="preload" href="assets/natural.woff2?v=8de4fa70ecf0" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/display.woff2?v=955f1b319113" as="font" type="font/woff2" crossorigin>
+  <style>
+/* 我然科技 · 字里行间版 */
+@font-face { font-family: Woran; src:url("assets/natural.woff2?v=8de4fa70ecf0") format("woff2"); font-weight:100 900; font-display:swap; }
+@font-face { font-family: WoranSong; src:url("assets/display.woff2?v=955f1b319113") format("woff2"); font-weight:200 900; font-display:swap; }
+:root {
+  --ink:#172333;
+  --muted:#566474;
+  --rule:#d9dfe6;
+  --gold:#ff8d36;
+  --white:#fbfcfe;
+  --text:var(--white);
+  --sub:#c2cbd4;
+  --line:#ffffff30;
+  --ease:cubic-bezier(.21,.77,.26,1);
+  --bar:clamp(82px,10.8svh,116px);
+  --pad:6.7vw;
+  --space:clamp(74px,6.4vw,110px);
+  --offset:70px;
+  scroll-padding-top:var(--offset);
+  scroll-behavior:smooth;
+}
+:root:has(.cue:target) { scroll-behavior:auto; }
+* { box-sizing:border-box; }
+[hidden],.symbols { display:none!important; }
+body,h1,h2,h3,p,dl,dd,blockquote,figure { margin:0; }
+body,button,input,select,textarea { font-family:Woran,"PingFang SC","Microsoft YaHei",sans-serif; }
+body { color:var(--ink); font-size:16px; -webkit-font-smoothing:antialiased; }
+::selection { background:#ffcc9f; color:var(--ink); }
+h1,h2,h3,em,b { font-style:normal; font-weight:560; }
+h2 { font-size:clamp(27px,2.3vw,36px); letter-spacing:-.025em; line-height:1.38; }
+h3 { font-size:20px; line-height:1.48; }
+a { color:inherit; text-decoration:none; }
+button,select,summary { cursor:pointer; }
+button { color:inherit; background:none; border:0; padding:0; font-size:inherit; }
+a,button,input,textarea,summary,select { -webkit-tap-highlight-color:transparent; }
+:focus-visible { outline:2px solid #d76719; outline-offset:5px; }
+a,button { touch-action:manipulation; }
+img,video { display:block; max-width:100%; }
+p,dd { line-height:1.9; }
+.icon,.pledges svg { flex:none; display:block; width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round; transition:transform .36s var(--ease); }
+.sr,.skip:not(:focus) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.skip:focus { position:fixed; z-index:9; left:1rem; top:1rem; padding:12px; background:white; }
+.wrap { width:min(100% - var(--pad) * 2, 1580px); margin-inline:auto; }
+.dark { color:var(--text); background:#152231; }
+.pill,.round,.actions,.jump,.inquire { display:inline-flex; align-items:center; justify-content:center; }
+.pill,.round { gap:15px; border-radius:60px; transition:background .28s,color .28s,border-color .28s; }
+.pill { min-height:44px; padding:0 22px; font-size:14px; font-weight:500; color:white; background:#152231; white-space:nowrap; }
+.pill .icon { width:16px; }
+.pill.fill { color:var(--ink); background:var(--gold); }
+.pill.ghost,.round { color:inherit; background:none; border:1px solid #80808078; }
+.round { flex:none; width:40px; height:40px; }
+.actions { gap:28px; }
+#header { position:fixed; top:0; width:100%; z-index:5; transition:background .3s,border-color .3s; border-bottom:1px solid transparent; }
+#header.compact { background:#f8fafcef; backdrop-filter:blur(18px); border-color:#15283a12; }
+.bar { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:var(--bar); transition:height .4s var(--ease); }
+.compact .bar { height:68px; }
+.brand { display:inline-flex; align-items:center; gap:9px; font-size:19px; font-weight:780; line-height:1.25; letter-spacing:.045em; justify-self:start; }
+.brand img { width:40px; height:40px; margin-left:-2px; }
+.brand small { display:block; font:800 9px/1.22 Arial,sans-serif; letter-spacing:.123em; margin-top:3px; }
+.bar nav { display:flex; gap:clamp(28px,3.5vw,64px); font-size:14px; font-weight:450; }
+.bar nav a { padding-block:9px; position:relative; }
+.bar nav a::after { content:""; position:absolute; bottom:1px; left:0; height:2px; width:100%; background:var(--gold); transform:scaleX(0); transform-origin:left; transition:transform .35s var(--ease); }
+.bar nav a[aria-current]::after { transform:scaleX(1); }
+.header-cta { justify-self:end; }
+#burger { display:none; }
+
+/* Services */
+.block { padding-block:var(--space); }
+.paper { background:#f6f8fa; }
+.eyebrow { display:flex; align-items:center; gap:12px; font-size:14px; font-weight:510; margin-bottom:32px; color:inherit; }
+.eyebrow span { font:500 11px/1.2 Arial,sans-serif; letter-spacing:.145em; text-transform:uppercase; }
+.eyebrow i { width:6px; height:6px; background:var(--gold); }
+#services .wrap { display:grid; grid-template-columns:22% 1fr; align-items:start; }
+#services .eyebrow { margin-top:9px; }
+.capabilities details { border-bottom:1px solid #d6dee5; scroll-margin-top:16px; }
+summary { list-style:none; display:grid; grid-template-columns:7% 37% 1fr 34px; gap:7px; align-items:center; padding-block:25px; }
+details:first-child summary { padding-top:5px; }
+summary::-webkit-details-marker { display:none; }
+.index { font:13px/1.3 Arial,sans-serif; letter-spacing:.08em; color:var(--muted); }
+.service-name { font-size:clamp(18px,1.54vw,24px); font-weight:510; }
+.tags { font-size:14px; color:var(--muted); }
+.tags span { white-space:nowrap; }
+.switch { width:32px; height:32px; display:grid; place-items:center; justify-self:end; border-radius:50%; transition:background .28s; }
+.switch::before,.switch::after { content:""; width:17px; height:1.5px; background:currentColor; grid-area:1/1; transition:transform .32s var(--ease); }
+.switch::after { transform:rotate(90deg); }
+[open] .switch { background:var(--gold); }
+[open] .switch::after { transform:rotate(0); }
+.expanded { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-left:calc(7% + 7px); padding-bottom:32px; }
+.expanded p { max-width:39em; color:var(--muted); font-size:15px; }
+.inquire { font-size:14px; font-weight:550; flex:none; gap:12px; padding-block:7px; border-bottom:1px solid; }
+
+/* Company */
+.about-layout,.section-head { display:grid; grid-template-columns:44% 1fr; gap:6%; align-items:center; }
+.about-art p:last-child { margin-top:22px; color:#ffac68; font-size:17px; letter-spacing:.065em; text-indent:-.5em; }
+.story { max-width:34em; font-size:clamp(17px,1.36vw,21px); }
+.story p+p { margin-top:22px; color:var(--sub); font-size:16px; }
+.pledges,.team { display:grid; grid-template-columns:repeat(4,1fr); gap:4%; margin-top:clamp(36px,4vw,56px); }
+.pledges article,.team article { border-top:1px solid #ccd6df; padding-top:26px; position:relative; }
+.pledges .index { position:absolute; right:0; top:32px; }
+.pledges svg { width:40px; height:40px; margin-bottom:25px; stroke-width:1.65; }
+.pledges p,.team p,.section-head p { font-size:15px; color:var(--muted); margin-top:14px; }
+.section-head p { margin:0; justify-self:end; }
+.team article { display:flex; flex-direction:column; padding-top:0; border:none; }
+.team img { mix-blend-mode:multiply; width:clamp(134px,10.8vw,177px); height:auto; margin:-8px 0 14px -8%; mask-image:radial-gradient(ellipse 50% 49% at 50% 50%,black 78%,transparent); transition:transform .5s var(--ease); }
+.team h3 { font-size:24px; }
+#team { background:linear-gradient(118deg,#f0f4f8,#e4ebf2); }
+.team .role { margin-top:6px; font-size:14px; font-weight:500; color:var(--ink); }
+
+
+/* Contact */
+.contact-body { display:grid; grid-template-columns:.78fr 1fr; gap:10%; }
+.contact-copy h2 { margin-bottom:20px; }
+.contact-copy { font-size:16px; }
+.contact-copy p,.contact-copy dt { color: var(--sub); }
+.contact-copy dl { margin-top:36px; font-size: .92em; }
+.contact-copy dl>div { display: grid; grid-template-columns: 6.8em 1fr; padding-block: 15px; line-height: 1.7; border-top: 1px solid var(--line); }
+form { scroll-margin-top: 36px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 30px; row-gap: 26px; }
+form h3 { font-size: 21px; margin-bottom: 4px; }
+form .wide,form h3,#selection { grid-column: 1/-1; }
+#selection { display: flex; align-items: center; gap: 14px; justify-self: start; padding: 8px 12px 8px 16px; font-size: 14px; color: var(--gold); background: #f0d29f10; }
+#selection button { display: grid; place-items: center; width: 26px; height: 26px; }
+label { display: block; font-size:15px; line-height: 1.8; }
+label em { color: var(--gold); }
+input:not([type="radio"]):not([type="range"]),textarea,select { display: block; width: 100%; margin: 3px 0 0; color: var(--text); background: none; border: none; border-radius: 0; border-bottom: 1px solid #ffffff45; font-size: inherit; line-height: 1.7; padding: 11px 0 14px; transition: border-color .25s; }
+input::placeholder,textarea::placeholder,select:has(option[value=""]:checked) { color: #a4afbc; opacity: 1; }
+textarea { resize: vertical; min-height: 96px; }
+select option { background: #152231; color: var(--white); }
+input:focus,textarea:focus,select:focus { outline: 0; border-color: var(--gold); }
+button[type="submit"] { margin-top: 8px; min-height:52px; font-size:16px; }
+button:disabled { opacity: .6; cursor: wait; }
+#status { color: var(--gold); }
+#status:empty,.copy-result:empty { display: none; }
+#status.error { color: #ffb49d; }
+.privacy { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; color: var(--sub); margin-top: -9px; }
+.privacy .icon { width: 15px; }
+
+/* Colophon */
+footer.dark { background:#0e1824; }
+.footer-main { display: grid; grid-template-columns: 1.3fr 1fr .8fr auto; gap: 32px; padding-block: 80px; }
+.foot-brand p { color: var(--sub); font-size: 15px; margin-top: 20px; }
+.footer-main nav { display: flex; flex-direction: column; align-items: flex-start; }
+.footer-main nav h3 { margin-bottom: 16px; font-size: 16px; }
+.footer-main nav a { color: var(--sub); font-size: 14px; line-height: 2.35; transition: color .3s; }
+.signoff { text-align: right; }
+.signoff span { color: var(--gold); font:12px Arial,sans-serif; letter-spacing:.135em; }
+.signoff p { margin-top: 16px; font-size: 17px; }
+.legal { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 30px; padding-bottom: 50px; border-top: 1px solid var(--line); color: #acb7c3; font-size: 12px; }
+.legal a { white-space: nowrap; }
+.legal>div { display: flex; gap: 12px 32px; flex-wrap: wrap; }
+.back { color: var(--white); width: 44px; height: 44px; }
+.back .icon { transform: rotate(180deg); width: 19px; height: 19px; }
+/* Overlays */
+html:has(dialog[open]) { overflow: hidden; }
+dialog { color: var(--text); background: #142130; border: 1px solid #ffffff29; padding: 0; width: min(660px,92vw); max-width: 100%; max-height: 90svh; overscroll-behavior: contain; }
+dialog::backdrop { background: rgb(0 0 0 / 72%); backdrop-filter: blur(10px); }
+dialog[open] { animation: rise .38s var(--ease); }
+@keyframes rise { from { opacity: .2; transform: translateY(14px); } }
+.dialog-bar { background: inherit; position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 12px 22px; font-size: 14px; }
+.dialog-bar .round { width: 38px; height: 38px; }
+.dialog-bar [lang] { color: var(--gold); }
+#license { width: min(94vw,970px); }
+#license img { max-height: calc(90svh - 66px); margin-inline: auto; object-fit: contain; }
+#draft { padding: 8px 32px 32px; }
+#draft .dialog-bar { padding-inline: 0; }
+#draft p { color: var(--sub); font-size: 15px; margin-top: 12px; }
+#draft textarea { background: #0e1926; padding: 16px; font-size: 16px; margin-block: 22px; }
+#draft .pill { min-width: 130px; }
+#menu { width: 100%; height: 100dvh; max-height: none; background: #122132; border: 0; margin: 0; }
+#menu .bar { display: flex; justify-content: space-between; }
+#menu nav { display: flex; flex-direction: column; padding-block: 5vh; }
+#menu nav a { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); font-size: clamp(20px,3.2svh,28px); padding-block: 2.4svh; font-weight: 500; }
+#menu nav a:last-child { color: var(--gold); }
+#menu nav a:not(:last-child)::after { content: "↘"; font: 400 22px Arial,sans-serif; color: var(--sub); }
+
+
+#proposal { width:min(650px,92vw); background:#f8fafc; color:var(--ink); border:none; --gutter:clamp(24px,3.3vw,46px); }
+#proposal .dialog-bar { padding:22px var(--gutter) 14px; }
+#proposal .eyebrow { margin-bottom:0; }
+#proposal .eyebrow span { color:var(--muted); }
+.plan { padding:12px var(--gutter) var(--gutter); }
+.plan h2 { font-size:clamp(22px,2.1vw,29px); margin-bottom:26px; text-wrap:balance; }
+.plan dl>div { display:grid; grid-template-columns:max-content 1fr; gap:24px; border-top:1px solid var(--rule); padding-block:17px; font-size:15px; line-height:1.8; }
+.plan dt { font-weight:580; }
+.plan dd { text-wrap:pretty; color:#45586b; }
+.plan .actions { margin-top:18px; }
+.plan .close { font-size:14px; color:var(--muted); }
+@media (hover:hover) {
+  .team article:hover img { transform:translateY(-5px); }
+  .jump:hover .icon,.reveal-link:hover .icon { transform:translateY(3px); }
+  .topics button:hover::after,.bar nav a:hover::after { transform:scaleX(1); }
+  .pill:hover,.round:hover,summary:hover .switch { background:var(--gold); color:var(--ink); border-color:var(--gold); }
+  .pill.fill:hover { background:#ffae64; }
+  footer nav a:hover,.legal a:not(.back):hover { color:var(--gold); }
+  .plan .close:hover { color:var(--ink); text-decoration:underline; }
+}
+
+
+@media (max-width:1199px) {
+  :root { --pad:5vw; }
+  #services .wrap { display:block; }
+  .tags { font-size:13px; }
+  .pledges,.team { column-gap:3%; }
+  .pledges h3 { font-size:18px; }
+  .contact-body { gap:6%; }
+  .signoff { display:none; }
+  .footer-main { grid-template-columns:1.4fr 1fr 1fr; }
+}
+@media (max-width:960px) {
+  :root { --bar:74px; --space:66px; }
+  .bar { display:flex; justify-content:space-between; gap:16px; }
+  .bar nav { display:none; }
+  #burger { display:grid; place-items:center; width:40px; height:42px; margin-right:-8px; }
+  #burger .icon { width:26px; height:26px; }
+  .header-cta { margin-left:auto; min-height:39px; }
+  summary { grid-template-columns:6% 35% 1fr 34px; }
+  .expanded { margin-left:calc(6% + 7px); }
+  .about-layout { grid-template-columns:41% 1fr; }
+  .about-art p:last-child { font-size:15px; }
+  .section-head { display:block; }
+  .section-head p { margin-top:14px; }
+  .pledges,.team { grid-template-columns:repeat(2,1fr); gap:34px 7%; }
+  .contact-body { grid-template-columns:1fr; gap:55px; }
+  .contact-copy dl { margin-top:20px; }
+  form { order:-1; }
+}
+
+@media (max-width:760px) {
+  :root { --bar:clamp(64px,8.8svh,76px); --pad:6vw; --space:52px; --offset:60px; }
+  .compact .bar { height:60px; }
+  .bar { gap:12px; }
+  .brand { font-size:16px; gap:6px; }
+  .brand small { font-size:7.5px; }
+  .brand img { width:34px; height:34px; }
+  .header-cta { min-height:34px; padding:0 14px; font-size:12px; gap:9px; }
+  .header-cta .icon { width:14px; }
+  .eyebrow { margin-bottom:24px; font-size:13px; }
+  h2 { font-size:24px; }
+  summary { grid-template-columns:26px 1fr 30px; padding-block:19px; }
+  .service-name { font-size:17px; }
+  .index { font-size:11px; }
+  .switch { grid-area:1/3; }
+  .tags { grid-area:2/2/3/4; font-size:12px; line-height:1.85; }
+  .expanded { display:block; margin-left:33px; padding-bottom:24px; }
+  .expanded p { font-size:14px; }
+  .inquire { margin-top:12px; }
+  .about-layout { grid-template-columns:1fr; gap:25px; }
+  .about-art p:last-child { margin-top:12px; }
+  .story,.story p+p { font-size:15px; }
+  .story p+p { margin-top:16px; }
+  .pledges { grid-template-columns:1fr; gap:22px; margin-top:27px; }
+  .pledges article { display:flex; gap:19px; padding-top:22px; }
+  .pledges svg { width:32px; height:32px; }
+  .pledges .index { display:none; }
+  .pledges h3 { font-size:17px; }
+  .pledges p,.team p,.section-head p { font-size:14px; margin-top:8px; }
+  .team h3 { font-size:21px; }
+  .team .role { font-size:12px; }
+  .team img { width:min(104px,100%); margin:0 0 10px -8%; }
+  .team { gap:24px 6%; margin-top:28px; }
+  .contact-copy { font-size:15px; }
+  form { row-gap:20px; column-gap:16px; scroll-margin-top:22px; }
+  form h3 { font-size:20px; }
+  label { font-size:14px; }
+  input:not([type="radio"]):not([type="range"]),textarea,select { font-size:16px; }
+  #selection { font-size:13px; gap:8px; }
+  #selection button { flex:none; }
+  .privacy { font-size:12px; }
+  .footer-main { padding-block:42px; grid-template-columns:1.2fr 1fr; }
+  .foot-brand { grid-column:1/-1; }
+  .foot-brand p { display:none; }
+  .legal { padding-block:24px 38px; align-items:flex-start; }
+  .legal>div { gap:6px; }
+  .actions { gap:16px; }
+  .plan dl>div { display:block; padding-block:12px; font-size:14px; }
+  .plan dt { margin-bottom:3px; }
+  .plan h2 { margin-bottom:18px; }
+  .plan .actions { flex-wrap:wrap; }
+  .plan .pill { padding:0 16px; }
+  .plan .close { font-size:13px; }
+  #draft { padding:6px 20px 24px; }
+  #draft .pill { padding-inline:14px; min-width:0; }
+}
+@media (max-width:475px) {
+  form label { grid-column:1/-1; }
+}
+@media (max-width:370px) {
+  .team { grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion:reduce) {
+  :root { scroll-behavior:auto; }
+  *,*::before,*::after { transition:none!important; animation:none!important; }
+}
+/* The four stops are ordinary scroll positions, including for keyboard links. */
+.stage[aria-busy=true] .next span:last-child { font-size:0; }
+.stage[aria-busy=true] .next span:last-child::after { content:"正在载入动效…"; font-size:14px; }
+.stage[aria-busy=true] a { cursor:progress; }
+.stage[aria-busy=true] :is(.jump,.reveal-link)::before { animation:loading-line .9s ease-in-out infinite alternate; }
+@keyframes loading-line { from { transform:scaleX(.22); } to { transform:scaleX(1); } }
+.exhibit {
+  --screen:max(560px,100svh);
+  --page:min(100vw,160.5svh);
+  --journey:calc(3.27 * var(--screen));
+  overflow-anchor:none;
+  --grid:min(92vw,1780px,178svh);
+  --floor:#e6ebf0;
+  position:relative;
+  height:calc(var(--screen) + var(--journey));
+  background:var(--floor);
+}
+.cue { position:absolute; top:var(--journey); width:1px; height:1px; pointer-events:none; scroll-margin-top:calc(-1 * var(--offset)); }
+#woran { top:calc(var(--journey) / 3); }
+#unfold { top:calc(var(--journey) * 2 / 3); }
+.stage { height:var(--screen); width:100%; position:sticky; top:0; overflow:hidden; isolation:isolate; }
+.studio,.wash { position:absolute; inset:0; pointer-events:none; }
+.studio {
+  background:radial-gradient(ellipse 60% 91% at 21% 46%,#fff 3%,#f8fafc 48%,transparent 95%),linear-gradient(117deg,#f8fafc,#ebeff3 55%,#d9dfe6);
+}
+.veil {
+  content:""; position:absolute; inset:0; opacity:0; will-change:opacity; pointer-events:none;
+  background:linear-gradient(to bottom,#f5f8fcfa,#f5f8fce8 calc(var(--bar)*.72),transparent calc(var(--bar)*1.95),transparent 80%,#eef3f8d9 95%,#eef3f8ed);
+}
+.wash { content:""; background:linear-gradient(115deg,#f7f9fc,#e3e9ef); opacity:0; will-change:opacity; }
+/* Continue the cyclorama behind the resting mark, including the soft
+   diagonal falloff of the key. The strip itself only covers the object. */
+.paper-light {
+  position:absolute; inset:0; opacity:0; pointer-events:none;
+  background:radial-gradient(ellipse calc(var(--mark)*.91) calc(var(--mark)*.69)
+    at calc(50% - var(--mark)*.206) calc(42% - var(--mark)*.055),
+    #f6f7f8 4%,rgba(242,244,245,.78) 32%,transparent 92%),
+    linear-gradient(132deg,#f7f9fb 2%,#ebedf0 36%,#dce1e5 68%,#d8e1e9 100%);
+}
+.mechanism,.distribution,.notes {
+  position:absolute; left:0; top:0; width:100%; aspect-ratio:5/4; transform-origin:0 0; will-change:transform;
+}
+.mechanism { mask:url("assets/close-edge.png?v=b4d818692c26") center / 100% 100% no-repeat; }
+.studio canvas,.studio picture,.studio video,.mechanism > img { position:absolute; inset:0; }
+.studio canvas,.studio img,.studio video,.studio picture { display:block; width:100%; height:100%; object-fit:fill; }
+.distribution {
+  opacity:0; aspect-ratio:2.4;
+  mask:url("assets/columns-edge.png?v=d0fec72aa841") 0 0 / 800% 800% no-repeat;
+}
+/* The 3D punctuation is in the camera plate. Type remains selectable HTML.
+   The layout unit is the width of the typeset page, before the camera bleed. */
+.letterpress { position:absolute; left:0; top:0; width:100%; transform-origin:0 0; aspect-ratio:1904/1218; will-change:transform,opacity; }
+/* Extend real cast shadows into the side margins of wide monitors. */
+.letterpress::before { content:""; position:absolute; inset:-30.1% -40%; background:center/100% 100% no-repeat url("assets/overscan.webp?v=28491378cc40"); opacity:var(--surround,1); mask-image:linear-gradient(to bottom,transparent 6%,black 26% 75%,transparent 96%),linear-gradient(to right,transparent 8%,black 21% 80%,transparent 95%); mask-composite:intersect; }
+.exposure { position:absolute; inset:0; mask:url("assets/spread-edge.png?v=c1bcd33300aa") 0 0 / 800% 400% no-repeat; }
+.intro { position:relative; height:100%; pointer-events:none; }
+.opening { position:absolute; inset:0; text-align:center; will-change:opacity,transform; }
+h1 { position:absolute; right:calc(50% - var(--page) * .246); top:calc(50% - var(--page) * .026); transform:translateY(-50%); font-family:WoranSong,"Songti SC",serif; font-size:min(var(--page) * .044, 56px + var(--page) * .012); font-weight:605; line-height:1.28; letter-spacing:max(.04em,var(--page) * .0455 - 1em); color:#111d2b; white-space:nowrap; }
+h1 i { font-style:normal; margin-right:-.28em; }
+.opening p { position:absolute; top:calc(50% + var(--page) * .014); left:0; right:0; color:#384656; font-size:clamp(14px,1.16vw,18px); line-height:1.75; letter-spacing:.025em; }
+.opening br { display:none; }
+.jump { pointer-events:auto; position:absolute; top:calc(50% + min(var(--page) * .056,94px)); transform:translateX(-50%); left:50%; gap:12px; min-height:42px; color:#152231; font-size:clamp(14px,1.05vw,16px); font-weight:540; white-space:nowrap; }
+.jump .icon { width:16px; height:16px; }
+.jump::after { position:absolute; content:""; inset:auto 0 0; height:1px; background:currentColor; }
+.jump::before { position:absolute; content:""; inset:auto 0 0; z-index:1; height:2px; background:#ed7929; transform:scaleX(0); transform-origin:left; transition:transform .38s var(--ease); }
+@media (max-aspect-ratio:39/50) {
+  .letterpress { aspect-ratio:1044/1572; }
+  .letterpress::before { display:none; }
+  .exposure { mask:linear-gradient(transparent,black calc(13% + 8% * var(--edge-blend,0)) calc(87% - 8% * var(--edge-blend,0)),transparent) 0 0 / 100% 100% no-repeat; }
+  h1 { right:calc(50% - var(--page) * .252); top:calc(50% - var(--page) * .119); font-size:calc(var(--page) * .082); line-height:1.35; letter-spacing:.025em; }
+  h1 span:not(.sr) { display:block; }
+  h1 i { margin-right:-.75em; }
+  .opening p { top:calc(50% + var(--page) * .024); font-size:clamp(13px,var(--page) * .034,17px); }
+  .opening br { display:block; }
+  .jump { top:calc(50% + var(--page) * .159); font-size:clamp(13px,var(--page) * .032,16px); min-height:36px; }
+}
+.explore { touch-action:pan-y pinch-zoom; user-select:none; position:absolute; left:0; top:0; width:100px; height:100px; transform-origin:0 0; cursor:pointer; border-radius:38%; }
+/* The two glyphs and the physical mark share a single optical centre. */
+.identity { position:absolute; inset:0; pointer-events:none; visibility:hidden; opacity:0; --axis:40.4%; color:#192736; }
+.identity .name {
+  position:absolute; top:var(--axis); left:50%; width:min(63vw,105svh,1350px); transform:translate(-50%,-50%);
+  display:flex; align-items:center; justify-content:space-between; line-height:1.12;
+  font:485 min(8.3vw,13svh,164px)/1.12 WoranSong,STSong,serif; letter-spacing:0;
+}
+.name span { display:block; }
+.name span:first-child { transform:translateX(calc(30% * var(--arrival,0))); }
+.name span:last-child { transform:translateX(calc(-30% * var(--arrival,0))); }
+.still-mark { display:none; }
+.inscription { position:absolute; top:calc(var(--axis) + var(--mark) * .339 + clamp(12px,2.4svh,34px)); width:100%; text-align:center; }
+.inscription p { font:535 clamp(19px,min(1.72vw,2.82svh),34px)/1.6 WoranSong,STSong,serif; letter-spacing:.14em; white-space:nowrap; }
+.inscription p em { position:relative; font-weight:650; }
+.inscription p em::after {
+  position:absolute; content:""; inset:auto .10em -.13em .04em; height:max(1px,.065em);
+  background:#ea883e; transform:scaleX(var(--ink-one,1)); transform-origin:left;
+}
+.inscription p em + em::after { transform:scaleX(var(--ink-two,1)); }
+.inscription .meaning {
+  display:block; font-size:clamp(13px,1.06vw,17px); margin-top:clamp(8px,1.53svh,21px);
+  line-height:1.7; letter-spacing:.04em; color:#465565; text-wrap:balance;
+}
+.inscription p i { font-style:normal; margin-right:-.72em; }
+.reveal-link { display:inline-flex; align-items:center; pointer-events:auto; position:relative; min-height:42px; margin-top:clamp(7px,2.12svh,32px); gap:12px; font-size:clamp(14px,1.05vw,16px); font-weight:510; border-bottom:1px solid currentColor; }
+.reveal-link .icon { width:16px; height:16px; }
+.reveal-link::before { content:""; position:absolute; inset:auto 0 -1px; height:2px; background:#ed7929; transform:scaleX(0); transform-origin:left; transition:transform .38s var(--ease); }
+.reveal-link:hover::before { transform:scaleX(1); }
+@media (max-aspect-ratio:6/5) {
+  .identity .name { width:83vw; font-size:10vw; }
+  .inscription p { font-size:clamp(16px,3.5vw,26px); }
+}
+@media (max-width:600px) {
+  .identity .name { width:87vw; font-size:11vw; }
+  .inscription p { font-size:clamp(15px,4.2vw,21px); letter-spacing:.13em; }
+  .inscription .meaning { font-size:clamp(12px,3.34vw,14px); letter-spacing:.016em; padding:0 12px; }
+  .reveal-link { font-size:13px; min-height:36px; }
+}
+.method { position:absolute; inset:0; opacity:0; pointer-events:none; text-align:center; }
+#method-name,#method-text { position:absolute; left:50%; width:92%; transform:translate(-50%,-50%); text-wrap:balance; }
+#method-name { top:16.5%; font-size:clamp(23px,min(2.12vw,3.4svh),34px); }
+#method-text { top:85.5%; font-size:clamp(14px,1.12vw,18px); line-height:1.7; color:#344759; }
+.simple .method { top:calc(2 * var(--screen)); height:var(--screen); }
+.notes { pointer-events:none; }
+.notes > svg { display:block; width:100%; height:100%; overflow:visible; }
+.notes > .paths-small { display:none; }
+.notes button span { font:500 .70em/1 Arial,sans-serif; letter-spacing:.06em; color:#55677b; }
+.notes button::after { content:""; position:absolute; left:0; bottom:7px; width:100%; height:2px; background:#ec781d; transform:scaleX(0); transform-origin:left; transition:transform .25s var(--ease); }
+.notes button[aria-pressed=true]::after { transform:scaleX(1); }
+.notes button[aria-pressed=true] span { color:#a44605; }
+.notes path.current { stroke:#cb6116; stroke-width:1.55; }
+@media (hover:hover) { .notes button:hover { color:#a44605; } }
+.notes[inert] button { pointer-events:none; }
+.notes path { stroke:#546273; stroke-width:1.1; fill:none; opacity:.78; stroke-dasharray:1; stroke-dashoffset:var(--draw,1); }
+.notes g { fill:var(--gold); stroke:white; stroke-width:2; }
+.notes button { display:flex; align-items:center; justify-content:center; gap:8px; padding-block:12px; pointer-events:auto; position:absolute; font-weight:500; letter-spacing:.04em; font-size:clamp(14px,1.2vw,20px); transform:translateY(-50%); white-space:nowrap; }
+.notes button:nth-of-type(1) { right:104%; top:25.6%; }
+.notes button:nth-of-type(3) { right:104%; top:73%; }
+.notes button:nth-of-type(2) { left:104%; top:32.5%; }
+.notes button:nth-of-type(4) { left:104%; top:74.5%; }
+.wayfinding { position:absolute; inset:auto 0 0; height:var(--bar); display:flex; align-items:center; justify-content:space-between; font-size:13px; font-weight:450; line-height:1.4; }
+.next { display:flex; align-items:center; gap:12px; padding:10px 0; color:#364656; }
+.scroll-icon { width:17px; height:26px; border:1.45px solid currentColor; border-radius:11px; display:grid; justify-items:center; padding-top:5px; }
+.scroll-icon::after { content:""; width:3px; height:6px; background:#f67b23; border-radius:3px; animation:prompt 1.7s ease-in-out 3; }
+@keyframes prompt { 0%,100% { transform:translateY(0); } 48% { transform:translateY(6px); } }
+.wayfinding nav { display:flex; align-items:center; gap:3px; margin-right:-7px; }
+.wayfinding nav a { padding:12px 7px; line-height:1; font-family:Arial,sans-serif; font-size:13px; letter-spacing:.06em; color:#536172; transition:color .3s; position:relative; }
+.wayfinding nav a[aria-current] { color:var(--ink); font-weight:700; }
+.wayfinding nav a[aria-current]::after { content:""; width:5px; height:5px; background:var(--gold); position:absolute; bottom:0; left:calc(50% - 3px); }
+.wayfinding nav i { width:clamp(22px,3.1vw,56px); height:1px; background:#243c5745; position:relative; }
+.wayfinding nav i::after { content:""; position:absolute; inset:0; background:var(--ink); transform-origin:left; transform:scaleX(var(--fill,0)); }
+.solutions { position:absolute; inset:0; pointer-events:none; visibility:hidden; }
+#question { position:absolute; top:23%; left:0; width:100%; text-align:center; font-size:clamp(26px,2.42vw,38px); }
+.topics { position:absolute; width:var(--grid); left:50%; top:50%; transform:translate(-50%,-50%); display:grid; grid-template-columns:repeat(4,1fr); }
+.topics button { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; height:calc(var(--grid) * .2 + 82px); padding-top:calc(var(--grid) * .182 + 40px); position:relative; pointer-events:auto; line-height:1.5; }
+.choice-type { font-size:13px; color:#526172; letter-spacing:.02em; }
+.choice-title { display:flex; align-items:center; gap:12px; margin-top:10px; font-size:clamp(17px,1.37vw,22px); font-weight:550; white-space:nowrap; border-bottom:2px solid transparent; padding-bottom:8px; transition:border-color .25s; }
+.choice-title .icon { width:17px; }
+@media (hover:hover) {
+  .jump:hover::before { transform:scaleX(1); }
+  .topics button:hover .choice-title { border-color:var(--gold); }
+  .wayfinding nav a:hover,.next:hover { color:#a44e10; }
+}
+
+@media (max-width:1199px) {
+  .choice-title { gap:8px; font-size:16px; }
+}
+@media (max-width:800px), (max-aspect-ratio:1/1) {
+  .exhibit { --grid:min(100vw,max(360px,68svh)); --journey:calc(var(--screen) * 3); }
+  .studio { background:radial-gradient(ellipse 89% 56% at 11% 35%,#fff 5%,transparent),linear-gradient(155deg,#f9fafc,#e9edf2 56%,#dde4ea); }
+  .distribution { aspect-ratio:1; mask:linear-gradient(transparent,black 13% 88%,transparent),linear-gradient(to right,transparent,black 8% 92%,transparent); mask-size:100% 100%; mask-composite:intersect; }
+  .wayfinding { font-size:12px; }
+  .wayfinding nav a { font-size:12px; }
+  .wayfinding nav i { width:3.5vw; }
+  .wayfinding nav { gap:1px; }
+  .wayfinding nav a { padding-inline:5px; }
+  .next { gap:8px; }
+  .scroll-icon { width:14px; height:22px; padding-top:4px; }
+  #method-name { top:16%; font-size:clamp(19px,min(5.7vw,3.45svh),29px); }
+  #method-text span { display:block; }
+  #method-text { top:84.5%; max-width:31em; width:87%; line-height:1.62; font-size:clamp(13px,2.1vw,16px); }
+  .notes > .paths-wide { display:none; }
+  .notes > .paths-small { display:block; }
+  .notes > .paths-small path { stroke-width:1.9; }
+  .notes button { font-size:clamp(13px,2.6vw,17px); gap:4px; }
+  .notes button:nth-of-type(1),.notes button:nth-of-type(2) { top:-6%; }
+  .notes button:nth-of-type(3),.notes button:nth-of-type(4) { top:107%; }
+  .notes button:nth-of-type(1),.notes button:nth-of-type(3) { right:auto; left:16%; }
+  .notes button:nth-of-type(2),.notes button:nth-of-type(4) { left:auto; right:18%; }
+  .topics { grid-template-columns:repeat(2,1fr); height:var(--grid); grid-template-rows:repeat(2,minmax(0,1fr)); }
+  .topics button { height:100%; min-height:0; padding-top:calc(var(--grid) * .393 + 6px); }
+  .topics button span { flex:none; position:relative; z-index:1; }
+  .choice-title { font-size:clamp(14px,3.7vw,18px); margin-top:5px; gap:7px; }
+  .choice-title .icon { width:15px; }
+  .choice-type { font-size:12px; }
+  #question { top:max(102px,calc(50% - var(--grid) * .5 - 5%)); transform:translateY(-100%); font-size:clamp(23px,5.3vw,31px); }
+}
+@media (max-height:740px) and (max-width:800px) {
+  .choice-type { font-size:11px; }
+  .choice-title { margin-top:1px; }
+}
+.exhibit.simple { --journey:calc(3 * var(--screen)); }
+@media (max-width:420px) {
+  .wayfinding nav a { padding-inline:4px; font-size:11px; }
+  .wayfinding nav i { width:2.7vw; }
+  .wayfinding { font-size:11px; }
+}
+@media (max-width:355px) {
+  .wayfinding nav i { width:6px; }
+  .wayfinding .next { gap:5px; }
+  .wayfinding .scroll-icon { display:none; }
+}
+.simple .stage,.simple .studio { position:relative; height:100%; }
+.simple .studio { position:absolute; }
+.simple .intro,.simple .identity,.simple .solutions { height:var(--screen); visibility:visible; }
+.simple .identity { top:var(--screen); }
+.simple .still-mark { display:block; width:var(--mark); position:absolute; top:var(--axis); left:50%; transform:translate(-50%,-50%); mask:url("assets/close-edge.png?v=b4d818692c26") center / 100% 100% no-repeat; }
+.simple .solutions { top:calc(var(--screen) * 3); }
+.simple .distribution { opacity:1; }
+.simple .wayfinding { top:calc(var(--screen) - var(--bar)); bottom:auto; }
+.simple .wayfinding nav { display:none; }
+@media (max-height:540px) and (max-width:800px) {
+  .simple .stage { --grid:min(360px,100vw); }
+  .simple .next { visibility:hidden; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .team.in-view img { animation:land .75s var(--ease) backwards; }
+  .team.in-view article:nth-child(2) img { animation-delay:.075s; }
+  .team.in-view article:nth-child(3) img { animation-delay:.15s; }
+  .team.in-view article:nth-child(4) img { animation-delay:.225s; }
+  @keyframes land { from { opacity:.2; translate:0 -29px; } 74% { translate:0 3px; } }
+}
+
+
+/* Keep the suspended parts in the same optical plane during both handovers. */
+#suspension,canvas[data-for=suspension] { z-index:1; }
+
+</style>
+  <link rel="preload" href="assets/page-wide.webp?v=d84a2465c49f" as="image" media="(aspect-ratio > 39/50)" fetchpriority="high">
+  <link rel="preload" href="assets/page-tall.webp?v=dece15669ede" as="image" media="(max-aspect-ratio:39/50)" fetchpriority="high">
+  
+  
+  
+  
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+    <symbol id="ne" viewBox="0 0 24 24"><path d="M4.5 19.5 19 5M5.6 5H19v13.4"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-7-7 7 7 7-7"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4"/></symbol>
+    <symbol id="menu-icon" viewBox="0 0 24 24"><path d="M2 8h20M7 16h15"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 1 1 10 0v3m-5 5v2"/></symbol>
+  </svg>
+  <a class="skip" href="#top">跳至主要内容</a>
+  <header id="header">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="我然科技首页"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCI+DQo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0IDQpIHNjYWxlKDAuOTk5KSI+DQogIDxwYXRoIGQ9Ik0xLjE5IDI5LjM0TDE3LjQ1IDI5LjM0QzE4LjExIDI5LjM0IDE4LjY0IDI4LjgxIDE4LjY0IDI4LjE1TDE4LjY0IDE1LjUxQzE4LjY0IDE0Ljg1IDE4LjExIDE0LjMyIDE3LjQ1IDE0LjMyTDEuMTkgMTQuMzJDMC41MyAxNC4zMiAwIDE0Ljg1IDAgMTUuNTFMMCAyOC4xNUMwIDI4LjgxIDAuNTMgMjkuMzQgMS4xOSAyOS4zNFoiIGZpbGw9IiMxNTE1MTMiLz4NCiAgPHBhdGggZD0iTTQ3LjEgNzAuOUw0Ny4xIDU3LjA3TDQ3LjEgNTAuNzJMNDcuMSAzNi44OUM0Ny4xIDM2LjIzIDQ2LjU3IDM1LjcgNDUuOTEgMzUuN0wyNi4xOCAzNS43QzI1LjUzIDM1LjcgMjQuOTkgMzYuMjMgMjQuOTkgMzYuODlMMjQuOTkgNDkuNTNDMjQuOTkgNTAuMTggMjUuNTMgNTAuNzIgMjYuMTggNTAuNzJMMzkuNTUgNTAuNzJDNDAuMjEgNTAuNzIgNDAuNzQgNTEuMjUgNDAuNzQgNTEuOTFMNDAuNzQgNTUuODhDNDAuNzQgNTYuNTQgNDAuMjEgNTcuMDcgMzkuNTUgNTcuMDdMMjYuMTggNTcuMDdDMjUuNTMgNTcuMDcgMjQuOTkgNTcuNiAyNC45OSA1OC4yNkwyNC45OSA3MC45QzI0Ljk5IDcxLjU2IDI1LjUzIDcyLjA5IDI2LjE4IDcyLjA5TDQ1LjkxIDcyLjA5QzQ2LjU3IDcyLjA5IDQ3LjEgNzEuNTYgNDcuMSA3MC45WiIgZmlsbD0iIzE1MTUxMyIvPg0KICA8cGF0aCBkPSJNMS4xOSA3Ljk2TDM5LjU1IDcuOTZDNDAuMjEgNy45NiA0MC43NCA4LjUgNDAuNzQgOS4xNUw0MC43NCAxMy4xM0M0MC43NCAxMy43OSA0MC4yMSAxNC4zMiAzOS41NSAxNC4zMkwyNi4xOCAxNC4zMkMyNS41MyAxNC4zMiAyNC45OSAxNC44NSAyNC45OSAxNS41MUwyNC45OSAyOC4xNUMyNC45OSAyOC44MSAyNS41MyAyOS4zNCAyNi4xOCAyOS4zNEw0NS45MSAyOS4zNEM0Ni41NyAyOS4zNCA0Ny4xIDI4LjgxIDQ3LjEgMjguMTVMNDcuMSA5LjE1QzQ3LjEgOC41IDQ3LjYzIDcuOTYgNDguMjkgNy45Nkw1Mi4yNiA3Ljk2QzUyLjkyIDcuOTYgNTMuNDUgOC41IDUzLjQ1IDkuMTVMNTMuNDUgMjguMTVDNTMuNDUgMjguODEgNTMuOTkgMjkuMzQgNTQuNjQgMjkuMzRMNzAuOSAyOS4zNEM3MS41NiAyOS4zNCA3Mi4wOSAyOC44MSA3Mi4wOSAyOC4xNUw3Mi4wOSAxNS41MUM3Mi4wOSAxNC44NSA3MS41NiAxNC4zMiA3MC45IDE0LjMyTDYxIDE0LjMyQzYwLjM0IDE0LjMyIDU5LjgxIDEzLjc5IDU5LjgxIDEzLjEzTDU5LjgxIDkuMTVDNTkuODEgOC41IDYwLjM0IDcuOTYgNjEgNy45Nkw3MC45IDcuOTZDNzEuNTYgNy45NiA3Mi4wOSA3LjQzIDcyLjA5IDYuNzdMNzIuMDkgMS4xOUM3Mi4wOSAwLjUzIDcxLjU2IDAgNzAuOSAwTDEuMTkgMEMwLjUzIDAgMCAwLjUzIDAgMS4xOUwwIDYuNzdDMCA3LjQzIDAuNTMgNy45NiAxLjE5IDcuOTZaIiBmaWxsPSIjMTUxNTEzIi8+DQogIDxwYXRoIGQ9Ik0xLjE5IDUwLjcyTDE3LjQ1IDUwLjcyQzE4LjExIDUwLjcyIDE4LjY0IDUwLjE4IDE4LjY0IDQ5LjUzTDE4LjY0IDM2Ljg5QzE4LjY0IDM2LjIzIDE4LjExIDM1LjcgMTcuNDUgMzUuN0wxLjE5IDM1LjdDMC41MyAzNS43IDAgMzYuMjMgMCAzNi44OUwwIDQ5LjUzQzAgNTAuMTggMC41MyA1MC43MiAxLjE5IDUwLjcyWiIgZmlsbD0iIzE1MTUxMyIvPg0KICA8cGF0aCBkPSJNNzAuOSAzNS43TDU0LjY0IDM1LjdDNTMuOTkgMzUuNyA1My40NSAzNi4yMyA1My40NSAzNi44OUw1My40NSA0OS41M0M1My40NSA1MC4xOCA1My45OSA1MC43MiA1NC42NCA1MC43Mkw3MC45IDUwLjcyQzcxLjU2IDUwLjcyIDcyLjA5IDUwLjE4IDcyLjA5IDQ5LjUzTDcyLjA5IDM2Ljg5QzcyLjA5IDM2LjIzIDcxLjU2IDM1LjcgNzAuOSAzNS43WiIgZmlsbD0iIzE1MTUxMyIvPg0KICA8cGF0aCBkPSJNNzIuMDkgNzAuOUw3Mi4wOSA1OC4yNkM3Mi4wOSA1Ny42IDcxLjU2IDU3LjA3IDcwLjkgNTcuMDdMNTQuNjQgNTcuMDdDNTMuOTkgNTcuMDcgNTMuNDUgNTcuNiA1My40NSA1OC4yNkw1My40NSA3MC45QzUzLjQ1IDcxLjU2IDUzLjk5IDcyLjA5IDU0LjY0IDcyLjA5TDcwLjkgNzIuMDlDNzEuNTYgNzIuMDkgNzIuMDkgNzEuNTYgNzIuMDkgNzAuOVoiIGZpbGw9IiNGQkIwM0IiLz4NCiAgPHBhdGggZD0iTTEuMTkgNzIuMDlMMTcuNDUgNzIuMDlDMTguMTEgNzIuMDkgMTguNjQgNzEuNTYgMTguNjQgNzAuOUwxOC42NCA1OC4yNkMxOC42NCA1Ny42IDE4LjExIDU3LjA3IDE3LjQ1IDU3LjA3TDEuMTkgNTcuMDdDMC41MyA1Ny4wNyAwIDU3LjYgMCA1OC4yNkwwIDcwLjlDMCA3MS41NiAwLjUzIDcyLjA5IDEuMTkgNzIuMDlaIiBmaWxsPSIjMTUxNTEzIi8+DQo8L2c+DQo8L3N2Zz4NCg0KDQo=" width="44" height="44" alt=""><span>我然科技<small>WORAN TECH</small></span></a>
+      <nav aria-label="主导航"><a href="#scenarios">业务场景</a><a href="#services">业务能力</a><a href="#about">关于我然</a><a href="#quality">品质承诺</a><a href="#team">团队</a></nav>
+      <a class="header-cta pill" href="#contact">聊聊项目 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+      <button id="burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="menu" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#menu-icon"/></svg></button>
+    </div>
+  </header>
+  <dialog id="menu" aria-label="网站导航">
+    <div class="wrap">
+      <div class="bar"><a class="brand" href="#top" aria-label="我然科技首页"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCI+DQo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0IDQpIHNjYWxlKDAuOTk5KSI+DQogIDxwYXRoIGQ9Ik0xLjE5IDI5LjM0TDE3LjQ1IDI5LjM0QzE4LjExIDI5LjM0IDE4LjY0IDI4LjgxIDE4LjY0IDI4LjE1TDE4LjY0IDE1LjUxQzE4LjY0IDE0Ljg1IDE4LjExIDE0LjMyIDE3LjQ1IDE0LjMyTDEuMTkgMTQuMzJDMC41MyAxNC4zMiAwIDE0Ljg1IDAgMTUuNTFMMCAyOC4xNUMwIDI4LjgxIDAuNTMgMjkuMzQgMS4xOSAyOS4zNFoiIGZpbGw9IiNGNEYzRjEiLz4NCiAgPHBhdGggZD0iTTQ3LjEgNzAuOUw0Ny4xIDU3LjA3TDQ3LjEgNTAuNzJMNDcuMSAzNi44OUM0Ny4xIDM2LjIzIDQ2LjU3IDM1LjcgNDUuOTEgMzUuN0wyNi4xOCAzNS43QzI1LjUzIDM1LjcgMjQuOTkgMzYuMjMgMjQuOTkgMzYuODlMMjQuOTkgNDkuNTNDMjQuOTkgNTAuMTggMjUuNTMgNTAuNzIgMjYuMTggNTAuNzJMMzkuNTUgNTAuNzJDNDAuMjEgNTAuNzIgNDAuNzQgNTEuMjUgNDAuNzQgNTEuOTFMNDAuNzQgNTUuODhDNDAuNzQgNTYuNTQgNDAuMjEgNTcuMDcgMzkuNTUgNTcuMDdMMjYuMTggNTcuMDdDMjUuNTMgNTcuMDcgMjQuOTkgNTcuNiAyNC45OSA1OC4yNkwyNC45OSA3MC45QzI0Ljk5IDcxLjU2IDI1LjUzIDcyLjA5IDI2LjE4IDcyLjA5TDQ1LjkxIDcyLjA5QzQ2LjU3IDcyLjA5IDQ3LjEgNzEuNTYgNDcuMSA3MC45WiIgZmlsbD0iI0Y0RjNGMSIvPg0KICA8cGF0aCBkPSJNMS4xOSA3Ljk2TDM5LjU1IDcuOTZDNDAuMjEgNy45NiA0MC43NCA4LjUgNDAuNzQgOS4xNUw0MC43NCAxMy4xM0M0MC43NCAxMy43OSA0MC4yMSAxNC4zMiAzOS41NSAxNC4zMkwyNi4xOCAxNC4zMkMyNS41MyAxNC4zMiAyNC45OSAxNC44NSAyNC45OSAxNS41MUwyNC45OSAyOC4xNUMyNC45OSAyOC44MSAyNS41MyAyOS4zNCAyNi4xOCAyOS4zNEw0NS45MSAyOS4zNEM0Ni41NyAyOS4zNCA0Ny4xIDI4LjgxIDQ3LjEgMjguMTVMNDcuMSA5LjE1QzQ3LjEgOC41IDQ3LjYzIDcuOTYgNDguMjkgNy45Nkw1Mi4yNiA3Ljk2QzUyLjkyIDcuOTYgNTMuNDUgOC41IDUzLjQ1IDkuMTVMNTMuNDUgMjguMTVDNTMuNDUgMjguODEgNTMuOTkgMjkuMzQgNTQuNjQgMjkuMzRMNzAuOSAyOS4zNEM3MS41NiAyOS4zNCA3Mi4wOSAyOC44MSA3Mi4wOSAyOC4xNUw3Mi4wOSAxNS41MUM3Mi4wOSAxNC44NSA3MS41NiAxNC4zMiA3MC45IDE0LjMyTDYxIDE0LjMyQzYwLjM0IDE0LjMyIDU5LjgxIDEzLjc5IDU5LjgxIDEzLjEzTDU5LjgxIDkuMTVDNTkuODEgOC41IDYwLjM0IDcuOTYgNjEgNy45Nkw3MC45IDcuOTZDNzEuNTYgNy45NiA3Mi4wOSA3LjQzIDcyLjA5IDYuNzdMNzIuMDkgMS4xOUM3Mi4wOSAwLjUzIDcxLjU2IDAgNzAuOSAwTDEuMTkgMEMwLjUzIDAgMCAwLjUzIDAgMS4xOUwwIDYuNzdDMCA3LjQzIDAuNTMgNy45NiAxLjE5IDcuOTZaIiBmaWxsPSIjRjRGM0YxIi8+DQogIDxwYXRoIGQ9Ik0xLjE5IDUwLjcyTDE3LjQ1IDUwLjcyQzE4LjExIDUwLjcyIDE4LjY0IDUwLjE4IDE4LjY0IDQ5LjUzTDE4LjY0IDM2Ljg5QzE4LjY0IDM2LjIzIDE4LjExIDM1LjcgMTcuNDUgMzUuN0wxLjE5IDM1LjdDMC41MyAzNS43IDAgMzYuMjMgMCAzNi44OUwwIDQ5LjUzQzAgNTAuMTggMC41MyA1MC43MiAxLjE5IDUwLjcyWiIgZmlsbD0iI0Y0RjNGMSIvPg0KICA8cGF0aCBkPSJNNzAuOSAzNS43TDU0LjY0IDM1LjdDNTMuOTkgMzUuNyA1My40NSAzNi4yMyA1My40NSAzNi44OUw1My40NSA0OS41M0M1My40NSA1MC4xOCA1My45OSA1MC43MiA1NC42NCA1MC43Mkw3MC45IDUwLjcyQzcxLjU2IDUwLjcyIDcyLjA5IDUwLjE4IDcyLjA5IDQ5LjUzTDcyLjA5IDM2Ljg5QzcyLjA5IDM2LjIzIDcxLjU2IDM1LjcgNzAuOSAzNS43WiIgZmlsbD0iI0Y0RjNGMSIvPg0KICA8cGF0aCBkPSJNNzIuMDkgNzAuOUw3Mi4wOSA1OC4yNkM3Mi4wOSA1Ny42IDcxLjU2IDU3LjA3IDcwLjkgNTcuMDdMNTQuNjQgNTcuMDdDNTMuOTkgNTcuMDcgNTMuNDUgNTcuNiA1My40NSA1OC4yNkw1My40NSA3MC45QzUzLjQ1IDcxLjU2IDUzLjk5IDcyLjA5IDU0LjY0IDcyLjA5TDcwLjkgNzIuMDlDNzEuNTYgNzIuMDkgNzIuMDkgNzEuNTYgNzIuMDkgNzAuOVoiIGZpbGw9IiNGQkIwM0IiLz4NCiAgPHBhdGggZD0iTTEuMTkgNzIuMDlMMTcuNDUgNzIuMDlDMTguMTEgNzIuMDkgMTguNjQgNzEuNTYgMTguNjQgNzAuOUwxOC42NCA1OC4yNkMxOC42NCA1Ny42IDE4LjExIDU3LjA3IDE3LjQ1IDU3LjA3TDEuMTkgNTcuMDdDMC41MyA1Ny4wNyAwIDU3LjYgMCA1OC4yNkwwIDcwLjlDMCA3MS41NiAwLjUzIDcyLjA5IDEuMTkgNzIuMDlaIiBmaWxsPSIjRjRGM0YxIi8+DQo8L2c+DQo8L3N2Zz4NCg0K" width="44" height="44" alt=""><span>我然科技<small>WORAN TECH</small></span></a><button class="round close" type="button" aria-label="关闭菜单" autofocus><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button></div>
+      <nav><a href="#scenarios">业务场景</a><a href="#services">业务能力</a><a href="#about">关于我然</a><a href="#quality">品质承诺</a><a href="#team">团队</a><a href="#contact">聊聊项目 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a></nav>
+    </div>
+  </dialog>
+
+  <main id="top">
+    <div class="exhibit">
+      <div class="stage">
+        <div class="studio" aria-hidden="true">
+          <div class="wash"></div>
+          <div class="paper-light"></div>
+          <div class="mechanism">
+            <img decoding="async" fetchpriority="low" id="folded" src="assets/assembly.webp?v=5045c46bd238" alt="">
+            <img decoding="async" fetchpriority="low" id="signature" hidden src="assets/signature.webp?v=15cdcf25301d" alt="">
+            <img decoding="async" fetchpriority="low" id="unfolded" hidden src="assets/open.webp?v=12217f9b923c" alt="">
+            <video id="suspension" hidden data-src="assets/suspension.mp4?v=91645d83adee" tabindex="-1" preload="none" muted playsinline disablepictureinpicture></video>
+            <video id="assembly" hidden data-src="assets/mechanism.mp4?v=edc2f1004feb" tabindex="-1" preload="auto" muted playsinline disablepictureinpicture></video>
+            <video id="reflection" hidden data-src="assets/glint.mp4?v=3c89368fdf2e" loop tabindex="-1" preload="none" muted playsinline disablepictureinpicture></video>
+          </div>
+          <div class="letterpress">
+            <div class="exposure">
+              <picture>
+                <source media="(max-aspect-ratio: 39/50)" srcset="assets/page-tall.webp?v=dece15669ede">
+                <img src="assets/page-wide.webp?v=d84a2465c49f" alt="" fetchpriority="high">
+              </picture>
+              <video id="compose" data-tall="assets/page-tall.mp4?v=e25fd89793c9" data-wide="assets/page-wide.mp4?v=6e3286b81275" hidden muted playsinline disablepictureinpicture tabindex="-1" preload="auto"></video>
+              <video id="halfAngle" data-tall="assets/angle-tall.mp4?v=f2942b7d2a11" data-wide="assets/angle-wide.mp4?v=52d2f74c6f44" hidden muted playsinline disablepictureinpicture tabindex="-1" preload="auto"></video>
+            </div>
+          </div>
+          <div class="distribution">
+            <picture>
+              <source media="(max-width: 800px), (max-aspect-ratio: 1/1)" srcset="assets/square.webp?v=9cf35d7798c2">
+              <img decoding="async" fetchpriority="low" src="assets/row.webp?v=77cb85dec86e" alt="">
+            </picture>
+            <video id="arrange" hidden data-wide="assets/row.mp4?v=3809c015bfa1" data-phone="assets/square.mp4?v=9edb5b9342f7" tabindex="-1" preload="auto" muted playsinline disablepictureinpicture></video>
+          </div>
+          <div class="veil"></div>
+        </div>
+        <a class="explore" href="#woran" aria-label="拼合我然标志"></a>
+        <section class="intro" aria-labelledby="headline">
+          <div class="opening">
+            <h1 id="headline"><span>好的技术<i>，</i></span><span>从不喧宾夺主</span><span class="sr">。</span></h1>
+            <p>我然科技为企业定制软件、打通数据，<br>让 AI 自然融入团队的日常工作。</p>
+            <a class="jump" href="#woran">为什么是我然？<svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          </div>
+        </section>
+        <section class="identity" aria-label="我然科技" inert>
+          <img decoding="async" fetchpriority="low" class="still-mark" src="assets/signature.webp?v=15cdcf25301d" alt="">
+          <h2 class="name"><span>我</span><span>然</span></h2>
+          <div class="inscription">
+            <p>功成事遂，百姓皆谓<em>我</em>自<em>然</em><i>。</i></p>
+            <span class="meaning">好的技术，让人觉得事情本来就该这么顺手。</span>
+            <a class="reveal-link" href="#unfold">看看我们怎么做<svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          </div>
+        </section>
+        <section class="method" aria-labelledby="method-name" inert>
+          <h2 id="method-name">怎样让系统用起来更顺手？</h2>
+          <div class="notes" role="group" aria-label="选择一个步骤，看看订单改期的例子" inert>
+          <svg aria-hidden="true" class="paths-wide" viewBox="0 0 1000 800" preserveAspectRatio="none">
+            <path d="M233 326 127 205H-16"/><path d="M303 628 181 584H-16"/>
+            <path d="M277 451 360 388H626L753 260H1016"/><path d="M783 527 897 596H1016"/>
+            <g><circle cx="233" cy="326" r="5"/><circle cx="303" cy="628" r="5"/><circle cx="277" cy="451" r="5"/><circle cx="783" cy="527" r="5"/></g>
+          </svg>
+          <svg aria-hidden="true" class="paths-small" viewBox="0 0 1000 800" preserveAspectRatio="none">
+            <path d="M233 326 95 201V-48H148"/><path d="M303 628 112 791V856H148"/>
+            <path d="M277 451 360 388H626L870 256V-48H828"/><path d="M783 527 900 682V856H828"/>
+            <g><circle cx="233" cy="326" r="9"/><circle cx="303" cy="628" r="9"/><circle cx="277" cy="451" r="9"/><circle cx="783" cy="527" r="9"/></g>
+          </svg>
+            <button type="button" aria-pressed="true" aria-controls="method-text"><span>01</span>梳理流程</button>
+            <button type="button" aria-pressed="false" aria-controls="method-text"><span>02</span>试用原型</button>
+            <button type="button" aria-pressed="false" aria-controls="method-text"><span>03</span>对接系统</button>
+            <button type="button" aria-pressed="false" aria-controls="method-text"><span>04</span>业务验收</button>
+          </div>
+          <p id="method-text" aria-live="polite" aria-atomic="true">跟着销售改一次交期，看看同一个日期要填几遍、通知多少人。</p>
+        </section>
+        <div class="wayfinding wrap">
+          <a class="next" href="#woran"><span class="scroll-icon"></span><span>向下滚动，让句号归位</span></a>
+          <nav aria-label="首屏进度"><a href="#top" aria-label="回到首屏">01</a><i></i><a href="#woran" aria-label="我然标志">02</a><i></i><a href="#unfold" aria-label="查看工作方法">03</a><i></i><a href="#scenarios" aria-label="进入业务场景">04</a></nav>
+        </div>
+        <section class="solutions" aria-labelledby="question">
+          <h2 id="question">你想先解决哪件事？</h2>
+          <div class="topics">
+              <button type="button" aria-haspopup="dialog" aria-controls="proposal" data-option="0">
+                <span class="choice-type">业务系统</span>
+                <span class="choice-title">订单进度总要催 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></span>
+              </button>
+              <button type="button" aria-haspopup="dialog" aria-controls="proposal" data-option="1">
+                <span class="choice-type">数据平台</span>
+                <span class="choice-title">几张报表对不上 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></span>
+              </button>
+              <button type="button" aria-haspopup="dialog" aria-controls="proposal" data-option="2">
+                <span class="choice-type">AI 工作流</span>
+                <span class="choice-title">客服总在重复答 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></span>
+              </button>
+              <button type="button" aria-haspopup="dialog" aria-controls="proposal" data-option="3">
+                <span class="choice-type">品牌与内容</span>
+                <span class="choice-title">产品卖点讲不清 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></span>
+              </button>
+          </div>
+        </section>
+      </div>
+      <div id="woran" class="cue" aria-hidden="true"></div>
+      <div id="unfold" class="cue" aria-hidden="true"></div>
+      <div id="scenarios" class="cue" aria-hidden="true"></div>
+    </div>
+
+    <section class="paper block" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <p class="eyebrow"><span lang="en">Services</span><i></i>业务能力</p>
+        <h2 class="sr" id="services-title">业务能力</h2>
+        <div class="capabilities">
+          <details id="service-saas">
+            <summary><span class="index">01</span><span class="service-name">SaaS 系统定制开发</span><span class="tags"><span>会员</span> · <span>订单</span> · <span>CRM</span> · <span>ERP</span> · <span>数据看板</span> · <span>业务中台</span></span><span class="switch" aria-hidden="true"></span></summary>
+            <div class="expanded">
+              <p>按实际经营流程搭建模块，让员工更快上手。还可接入 AI，帮团队完成重复的统计、对账与检索工作。</p>
+              <a class="inquire" href="#inquiry" data-service="SaaS 系统定制开发">咨询此业务 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+            </div>
+          </details>
+          <details id="service-miniapp">
+            <summary><span class="index">02</span><span class="service-name">小程序定制开发</span><span class="tags"><span>微信小程序</span> · <span>点餐商城</span> · <span>预约报名</span> · <span>会员营销</span> · <span>门店服务</span></span><span class="switch" aria-hidden="true"></span></summary>
+            <div class="expanded">
+              <p>一对一梳理需求，按门店和顾客的使用习惯定制。报价透明，交付完整独立源码，产权归客户所有，并提供长期运维。</p>
+              <a class="inquire" href="#inquiry" data-service="小程序定制开发">咨询此业务 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+            </div>
+          </details>
+          <details id="service-software">
+            <summary><span class="index">03</span><span class="service-name">软件定制开发</span><span class="tags"><span>Web 应用</span> · <span>桌面端</span> · <span>移动端</span> · <span>后台管理系统</span></span><span class="switch" aria-hidden="true"></span></summary>
+            <div class="expanded">
+              <p>先完成需求调研、方案设计与原型确认，再动手写代码。缩短交付周期，兼顾系统的兼容性与稳定性。</p>
+              <a class="inquire" href="#inquiry" data-service="软件定制开发">咨询此业务 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+            </div>
+          </details>
+          <details id="service-website">
+            <summary><span class="index">04</span><span class="service-name">品牌网站定制</span><span class="tags"><span>品牌表达</span> · <span>内容展示</span> · <span>客户转化</span> · <span>后台管理</span></span><span class="switch" aria-hidden="true"></span></summary>
+            <div class="expanded">
+              <p>从访客了解品牌到发起咨询，逐步设计内容与交互，让产品价值一目了然，让有需求的客户更容易找到您。</p>
+              <a class="inquire" href="#inquiry" data-service="品牌网站定制">咨询此业务 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+            </div>
+          </details>
+          <details id="service-media">
+            <summary><span class="index">05</span><span class="service-name">AIGC 影音服务</span><span class="tags"><span>AI 宣传片</span> · <span>产品视频</span> · <span>数字人讲解</span> · <span>视觉海报</span> · <span>创意素材</span></span><span class="switch" aria-hidden="true"></span></summary>
+            <div class="expanded">
+              <p>从品牌调性出发策划创意，用 AI 制作视频与平面素材，缩短拍摄和修改周期，适应不同渠道的传播需求。</p>
+              <a class="inquire" href="#inquiry" data-service="AIGC 影音服务">咨询此业务 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+            </div>
+          </details>
+          <details id="service-workflow">
+            <summary><span class="index">06</span><span class="service-name">AIGC 企业流程搭建</span><span class="tags"><span>智能客服</span> · <span>知识库</span> · <span>文档处理</span> · <span>线索整理</span> · <span>数据分析</span></span><span class="switch" aria-hidden="true"></span></summary>
+            <div class="expanded">
+              <p>将 AI 接入团队每天使用的业务系统，从流程搭建、效果评估到持续运营，减少信息整理和跨系统操作的时间。</p>
+              <a class="inquire" href="#inquiry" data-service="AIGC 企业流程搭建">咨询此业务 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="block dark" aria-labelledby="about-title">
+      <div class="wrap about-layout">
+        <div class="about-art">
+          <p class="eyebrow"><span lang="en">About</span><i></i>关于我然</p>
+          <h2 id="about-title">为什么叫「我然」？</h2>
+          <p>“功成事遂，百姓皆谓我自然。”</p>
+        </div>
+        <div class="story">
+          <p>一套系统上线后，如果仓库照常发货，销售照常接单，大家却很少再到群里问「这单到哪了」，这就是我们想做的技术。</p>
+          <p>「我然」取自《道德经》。我们从团队熟悉的工作方式出发，保留顺手的部分。上线后，系统也要跟得上业务的变化。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quality" class="block" aria-labelledby="quality-title">
+      <div class="wrap">
+        <p class="eyebrow"><span lang="en">Quality</span><i></i>品质承诺</p>
+        <h2 id="quality-title">开工之前，说清四件事。</h2>
+        <div class="pledges">
+          <article>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="5" width="25" height="30" rx="1"/><rect x="16" y="13" width="25" height="30" rx="1"/><path d="M21 22h15m-15 6h15m-15 6h8"/></svg>
+            <div><h3>报价包含什么</h3><p>启动前讲清项目范围、周期、报价与潜在成本。提前列明每一项费用，避免低价签约后层层加项。</p></div>
+            <span class="index">01</span>
+          </article>
+          <article>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 11v13l10 6M3 24h6m30 0h6M24 39v6M24 3v6"/></svg>
+            <div><h3>延期由谁负责</h3><p>提前明确项目排期与沟通机制。若因我方原因导致核心节点延期，及时说明成因、出具补救方案并按约担责。</p></div>
+            <span class="index">02</span>
+          </article>
+          <article>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 4 16 6v11c0 11-6 18-16 23C14 39 8 32 8 21V10Z"/><path d="m16 23 6 6 11-12"/></svg>
+            <div><h3>如何交付和验收</h3><p>项目范围、验收标准、知识产权、保密要求与售后边界均提前写入约定，双方按约交付和验收。</p></div>
+            <span class="index">03</span>
+          </article>
+          <article>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 24C16 12 14 12 11 12a9.5 12 0 0 0 0 24c4 0 7-3 13-12s9-12 13-12a9.5 12 0 0 1 0 24c-4 0-7-3-13-12Z" transform="translate(2 0) scale(.92 1)"/></svg>
+            <div><h3>上线后谁来维护</h3><p>系统上线后，我们会根据业务的变化，持续调整功能与流程，让今天的技术投入，明天依然能派上用场。</p></div>
+            <span class="index">04</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="team" class="paper block" aria-labelledby="team-title">
+      <div class="wrap">
+        <p class="eyebrow"><span lang="en">Team</span><i></i>团队</p>
+        <div class="section-head">
+          <h2 id="team-title">和你一起做项目的人</h2>
+          <p>核心技术团队拥有 10 年以上经验，一对一梳理业务与定制开发。</p>
+        </div>
+        <div class="team">
+          <article>
+            <img loading="lazy" alt="" src="assets/unit-0.webp?v=e53bf0b74d0f" width="536" height="438">
+            <div>
+              <h3>Maj</h3><p class="role">CEO / 数据技术负责人</p>
+              <p>统筹业务方向与数据技术方案，将复杂的业务需求拆解为可执行的系统方案。</p>
+            </div>
+          </article>
+          <article>
+            <img loading="lazy" alt="" src="assets/unit-1.webp?v=e8e968b08118" width="536" height="438">
+            <div>
+              <h3>Ben</h3><p class="role">首席开发工程师</p>
+              <p>负责软件架构与工程交付，将业务需求转化为稳定、易维护、可持续迭代的产品系统。</p>
+            </div>
+          </article>
+          <article>
+            <img loading="lazy" alt="" src="assets/unit-2.webp?v=fd0d18738f9c" width="536" height="438">
+            <div>
+              <h3>Lucas</h3><p class="role">系统优化专家</p>
+              <p>负责性能、稳定性与功耗优化，定位复杂链路中的瓶颈，确保系统在真实场景下又快又稳。</p>
+            </div>
+          </article>
+          <article>
+            <img loading="lazy" alt="" src="assets/unit-3.webp?v=7122ed88fdf1" width="536" height="438">
+            <div>
+              <h3>秋</h3><p class="role">AIGC 创意负责人</p>
+              <p>负责 AIGC 内容策划、视觉创意与影音生成，为不同传播目标设计品牌视觉方案。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block dark" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <p class="eyebrow"><span lang="en">Contact</span><i></i>预约沟通</p>
+        <div class="contact-body">
+          <div class="contact-copy">
+            <h2 id="contact-title">聊聊你的项目。</h2>
+            <p>一段现在的工作流程，或是一个反复遇到的麻烦，都可以是起点。我们会一起梳理需求，看看哪一步最值得先做。</p>
+            <dl>
+              <div><dt>服务范围</dt><dd>软件定制 · 数据系统 · AIGC</dd></div>
+              <div><dt>沟通方式</dt><dd>需求梳理 → 方案建议</dd></div>
+              <div><dt>响应时效</dt><dd id="response-time">1 个工作日内</dd></div>
+              <div><dt>公司地址</dt><dd>上海市奉贤区金海公路 6055 号 11 幢 5 层</dd></div>
+            </dl>
+          </div>
+          <form id="inquiry" method="dialog" aria-labelledby="invitation">
+            <h3 id="invitation">留下联系方式</h3>
+            <div id="selection" hidden>咨询方向 <span></span><button type="button" aria-label="清除所选服务"><svg class="icon"><use href="#x"/></svg></button></div>
+            <label>您的称呼 <em>*</em><input name="name" autocomplete="name" placeholder="怎么称呼您" required maxlength="50"></label>
+            <label>公司 / 品牌名称（选填）<input name="company" autocomplete="organization" placeholder="公司或品牌名称" maxlength="120"></label>
+            <label class="wide">联系方式（微信 / 手机号）<em>*</em><input name="contact" placeholder="方便联系到您的方式" required maxlength="100"></label>
+            <label class="wide">您希望解决的问题 <em>*</em><textarea name="problem" placeholder="简单描述一下您的业务场景、目标或目前遇到的困难" required maxlength="3000" rows="4"></textarea></label>
+            <label>预计项目启动时间
+              <select name="timeline"><option value="">请选择</option><option>1 个月内</option><option>1 - 3 个月</option><option>3 - 6 个月</option><option>暂无明确时间</option></select>
+            </label>
+            <label>预算范围（选填）
+              <select name="budget"><option value="">请选择</option><option>1 万以内</option><option>1 - 3 万</option><option>3 - 10 万</option><option>10 万以上</option><option>希望先沟通再定</option></select>
+            </label>
+            <input type="text" name="website" hidden tabindex="-1" autocomplete="off" aria-label="请留空">
+            <button class="wide pill fill" type="submit"><span>提交需求，获取初步方案</span> <svg class="icon"><use href="#arrow"/></svg></button>
+            <p id="status" class="wide" role="status"></p>
+            <p class="privacy wide"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>我们将妥善保护您的联系信息，仅用于本次业务沟通。</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dark">
+    <div class="wrap">
+      <div class="footer-main">
+        <div class="foot-brand">
+          <a class="brand" href="#top" aria-label="我然科技首页"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCI+DQo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0IDQpIHNjYWxlKDAuOTk5KSI+DQogIDxwYXRoIGQ9Ik0xLjE5IDI5LjM0TDE3LjQ1IDI5LjM0QzE4LjExIDI5LjM0IDE4LjY0IDI4LjgxIDE4LjY0IDI4LjE1TDE4LjY0IDE1LjUxQzE4LjY0IDE0Ljg1IDE4LjExIDE0LjMyIDE3LjQ1IDE0LjMyTDEuMTkgMTQuMzJDMC41MyAxNC4zMiAwIDE0Ljg1IDAgMTUuNTFMMCAyOC4xNUMwIDI4LjgxIDAuNTMgMjkuMzQgMS4xOSAyOS4zNFoiIGZpbGw9IiNGNEYzRjEiLz4NCiAgPHBhdGggZD0iTTQ3LjEgNzAuOUw0Ny4xIDU3LjA3TDQ3LjEgNTAuNzJMNDcuMSAzNi44OUM0Ny4xIDM2LjIzIDQ2LjU3IDM1LjcgNDUuOTEgMzUuN0wyNi4xOCAzNS43QzI1LjUzIDM1LjcgMjQuOTkgMzYuMjMgMjQuOTkgMzYuODlMMjQuOTkgNDkuNTNDMjQuOTkgNTAuMTggMjUuNTMgNTAuNzIgMjYuMTggNTAuNzJMMzkuNTUgNTAuNzJDNDAuMjEgNTAuNzIgNDAuNzQgNTEuMjUgNDAuNzQgNTEuOTFMNDAuNzQgNTUuODhDNDAuNzQgNTYuNTQgNDAuMjEgNTcuMDcgMzkuNTUgNTcuMDdMMjYuMTggNTcuMDdDMjUuNTMgNTcuMDcgMjQuOTkgNTcuNiAyNC45OSA1OC4yNkwyNC45OSA3MC45QzI0Ljk5IDcxLjU2IDI1LjUzIDcyLjA5IDI2LjE4IDcyLjA5TDQ1LjkxIDcyLjA5QzQ2LjU3IDcyLjA5IDQ3LjEgNzEuNTYgNDcuMSA3MC45WiIgZmlsbD0iI0Y0RjNGMSIvPg0KICA8cGF0aCBkPSJNMS4xOSA3Ljk2TDM5LjU1IDcuOTZDNDAuMjEgNy45NiA0MC43NCA4LjUgNDAuNzQgOS4xNUw0MC43NCAxMy4xM0M0MC43NCAxMy43OSA0MC4yMSAxNC4zMiAzOS41NSAxNC4zMkwyNi4xOCAxNC4zMkMyNS41MyAxNC4zMiAyNC45OSAxNC44NSAyNC45OSAxNS41MUwyNC45OSAyOC4xNUMyNC45OSAyOC44MSAyNS41MyAyOS4zNCAyNi4xOCAyOS4zNEw0NS45MSAyOS4zNEM0Ni41NyAyOS4zNCA0Ny4xIDI4LjgxIDQ3LjEgMjguMTVMNDcuMSA5LjE1QzQ3LjEgOC41IDQ3LjYzIDcuOTYgNDguMjkgNy45Nkw1Mi4yNiA3Ljk2QzUyLjkyIDcuOTYgNTMuNDUgOC41IDUzLjQ1IDkuMTVMNTMuNDUgMjguMTVDNTMuNDUgMjguODEgNTMuOTkgMjkuMzQgNTQuNjQgMjkuMzRMNzAuOSAyOS4zNEM3MS41NiAyOS4zNCA3Mi4wOSAyOC44MSA3Mi4wOSAyOC4xNUw3Mi4wOSAxNS41MUM3Mi4wOSAxNC44NSA3MS41NiAxNC4zMiA3MC45IDE0LjMyTDYxIDE0LjMyQzYwLjM0IDE0LjMyIDU5LjgxIDEzLjc5IDU5LjgxIDEzLjEzTDU5LjgxIDkuMTVDNTkuODEgOC41IDYwLjM0IDcuOTYgNjEgNy45Nkw3MC45IDcuOTZDNzEuNTYgNy45NiA3Mi4wOSA3LjQzIDcyLjA5IDYuNzdMNzIuMDkgMS4xOUM3Mi4wOSAwLjUzIDcxLjU2IDAgNzAuOSAwTDEuMTkgMEMwLjUzIDAgMCAwLjUzIDAgMS4xOUwwIDYuNzdDMCA3LjQzIDAuNTMgNy45NiAxLjE5IDcuOTZaIiBmaWxsPSIjRjRGM0YxIi8+DQogIDxwYXRoIGQ9Ik0xLjE5IDUwLjcyTDE3LjQ1IDUwLjcyQzE4LjExIDUwLjcyIDE4LjY0IDUwLjE4IDE4LjY0IDQ5LjUzTDE4LjY0IDM2Ljg5QzE4LjY0IDM2LjIzIDE4LjExIDM1LjcgMTcuNDUgMzUuN0wxLjE5IDM1LjdDMC41MyAzNS43IDAgMzYuMjMgMCAzNi44OUwwIDQ5LjUzQzAgNTAuMTggMC41MyA1MC43MiAxLjE5IDUwLjcyWiIgZmlsbD0iI0Y0RjNGMSIvPg0KICA8cGF0aCBkPSJNNzAuOSAzNS43TDU0LjY0IDM1LjdDNTMuOTkgMzUuNyA1My40NSAzNi4yMyA1My40NSAzNi44OUw1My40NSA0OS41M0M1My40NSA1MC4xOCA1My45OSA1MC43MiA1NC42NCA1MC43Mkw3MC45IDUwLjcyQzcxLjU2IDUwLjcyIDcyLjA5IDUwLjE4IDcyLjA5IDQ5LjUzTDcyLjA5IDM2Ljg5QzcyLjA5IDM2LjIzIDcxLjU2IDM1LjcgNzAuOSAzNS43WiIgZmlsbD0iI0Y0RjNGMSIvPg0KICA8cGF0aCBkPSJNNzIuMDkgNzAuOUw3Mi4wOSA1OC4yNkM3Mi4wOSA1Ny42IDcxLjU2IDU3LjA3IDcwLjkgNTcuMDdMNTQuNjQgNTcuMDdDNTMuOTkgNTcuMDcgNTMuNDUgNTcuNiA1My40NSA1OC4yNkw1My40NSA3MC45QzUzLjQ1IDcxLjU2IDUzLjk5IDcyLjA5IDU0LjY0IDcyLjA5TDcwLjkgNzIuMDlDNzEuNTYgNzIuMDkgNzIuMDkgNzEuNTYgNzIuMDkgNzAuOVoiIGZpbGw9IiNGQkIwM0IiLz4NCiAgPHBhdGggZD0iTTEuMTkgNzIuMDlMMTcuNDUgNzIuMDlDMTguMTEgNzIuMDkgMTguNjQgNzEuNTYgMTguNjQgNzAuOUwxOC42NCA1OC4yNkMxOC42NCA1Ny42IDE4LjExIDU3LjA3IDE3LjQ1IDU3LjA3TDEuMTkgNTcuMDdDMC41MyA1Ny4wNyAwIDU3LjYgMCA1OC4yNkwwIDcwLjlDMCA3MS41NiAwLjUzIDcyLjA5IDEuMTkgNzIuMDlaIiBmaWxsPSIjRjRGM0YxIi8+DQo8L2c+DQo8L3N2Zz4NCg0K" width="44" height="44" alt=""><span>我然科技<small>WORAN TECH</small></span></a>
+          <p>让企业的想法，<br>成为可持续生长的业务系统。</p>
+        </div>
+        <nav aria-label="业务能力">
+          <h3>业务能力</h3>
+          <a href="#service-saas">SaaS 系统定制开发</a>
+          <a href="#service-miniapp">小程序定制开发</a>
+          <a href="#service-software">软件定制开发</a>
+          <a href="#service-website">品牌网站定制</a>
+          <a href="#service-media">AIGC 影音服务</a>
+          <a href="#service-workflow">AIGC 企业流程搭建</a>
+        </nav>
+        <nav aria-label="了解我们">
+          <h3>了解我们</h3>
+          <a href="#about">关于我然</a>
+          <a href="#quality">品质承诺</a>
+          <a href="#scenarios">业务场景</a>
+          <a href="#team">团队</a>
+        </nav>
+        <div class="signoff"><span>WORAN TECHNOLOGY</span><p>好的技术，从不喧宾夺主。</p></div>
+      </div>
+      <div class="legal">
+        <div>
+          <p>© <span id="year">2026</span> 上海我然科技有限公司 · 保留所有权利</p>
+          <p><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">沪ICP备2026058371号-1</a>　·　<a href="https://beian.mps.gov.cn/#/query/webSearch?code=31012002007443" target="_blank" rel="noopener noreferrer">沪公网安备31012002007443号</a></p>
+          <p>上海市奉贤区金海公路6055号11幢5层　·　<a href="assets/business-license.jpg?v=1abae966698a" id="open-license">营业执照</a></p>
+        </div>
+        <a href="#top" class="round back" aria-label="回到顶部"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="proposal" aria-labelledby="situation">
+    <div class="dialog-bar">
+      <p class="eyebrow"><span lang="en">Approach</span><i></i>解决思路</p>
+      <button class="round close" type="button" aria-label="关闭解决思路" autofocus><svg class="icon " aria-hidden="true"><use href="#x"/></svg></button>
+    </div>
+    <div class="plan">
+      <h2 id="situation"></h2>
+      <dl>
+        <div><dt>从哪开始</dt><dd></dd></div>
+        <div><dt>首期建议</dt><dd></dd></div>
+        <div><dt>怎么验收</dt><dd></dd></div>
+      </dl>
+      <div class="actions">
+        <a class="pill" data-service="" href="#inquiry">聊聊这个需求 <svg class="icon " aria-hidden="true"><use href="#ne"/></svg></a>
+        <button type="button" class="close">看看其他问题</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="license" aria-label="营业执照">
+    <div class="dialog-bar">上海我然科技有限公司 · 营业执照<button class="round close" type="button" aria-label="关闭营业执照" autofocus><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button></div>
+    <img alt="上海我然科技有限公司营业执照">
+  </dialog>
+  <dialog id="draft" aria-labelledby="preview-heading">
+    <div class="dialog-bar"><h3 id="preview-heading">预约需求单</h3><button class="round close" type="button" aria-label="关闭预览" autofocus><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button></div>
+    <p>当前为本地预览，信息未发送。可以复制需求单，或返回修改。</p>
+    <textarea rows="8" readonly aria-label="预约需求内容"></textarea>
+    <div class="actions"><button type="button" class="pill fill" id="copy">复制需求单</button><button type="button" class="pill ghost close">返回修改</button></div>
+    <p class="copy-result" role="status"></p>
+  </dialog>
+<script>
+// Projected by suspension.py in the 1000 by 800 diagram.
+const woranAnchors = {"arc":[[233.13,346.72,314.65,624.18,276.72,454.51,793.13,482.34],[232.99,346.14,314.46,624.08,276.68,454.2,793.1,482.78],[232.85,345.57,314.27,623.97,276.64,453.89,793.06,483.23],[232.72,344.99,314.08,623.86,276.6,453.59,793.03,483.68],[232.58,344.42,313.89,623.74,276.56,453.3,792.99,484.13],[232.44,343.85,313.7,623.61,276.52,453.01,792.95,484.58],[232.31,343.29,313.51,623.47,276.48,452.72,792.91,485.03],[232.18,342.73,313.31,623.33,276.44,452.45,792.87,485.49],[232.05,342.17,313.11,623.17,276.41,452.19,792.83,485.94],[231.92,341.63,312.92,623.01,276.37,451.93,792.78,486.4],[231.8,341.09,312.71,622.84,276.34,451.69,792.74,486.85],[231.68,340.56,312.51,622.66,276.3,451.47,792.69,487.3],[231.56,340.04,312.3,622.47,276.27,451.26,792.63,487.76],[231.44,339.53,312.1,622.27,276.24,451.06,792.58,488.21],[231.33,339.04,311.88,622.07,276.21,450.88,792.52,488.66],[231.23,338.55,311.67,621.85,276.19,450.72,792.46,489.11],[231.13,338.08,311.45,621.62,276.16,450.57,792.39,489.56],[231.03,337.62,311.23,621.39,276.14,450.45,792.32,490.0],[230.93,337.17,311.01,621.14,276.12,450.34,792.25,490.45],[230.84,336.74,310.79,620.89,276.11,450.25,792.17,490.89],[230.76,336.33,310.56,620.62,276.09,450.18,792.09,491.33],[230.68,335.93,310.33,620.35,276.08,450.13,792.01,491.76],[230.6,335.54,310.09,620.07,276.07,450.1,791.92,492.2],[230.53,335.17,309.85,619.78,276.07,450.1,791.82,492.63],[230.47,334.81,309.61,619.48,276.06,450.11,791.72,493.06],[230.41,334.47,309.37,619.17,276.06,450.14,791.62,493.48],[230.35,334.15,309.12,618.85,276.06,450.19,791.51,493.91],[230.3,333.84,308.87,618.53,276.07,450.27,791.4,494.33],[230.25,333.54,308.62,618.2,276.08,450.36,791.28,494.74],[230.21,333.26,308.36,617.86,276.09,450.47,791.16,495.16],[230.17,333.0,308.1,617.51,276.1,450.6,791.03,495.57],[230.14,332.75,307.84,617.15,276.11,450.75,790.9,495.98],[230.11,332.51,307.58,616.79,276.13,450.92,790.77,496.38],[230.08,332.29,307.31,616.42,276.15,451.11,790.63,496.78],[230.06,332.08,307.04,616.05,276.18,451.31,790.49,497.18],[230.04,331.88,306.77,615.67,276.2,451.53,790.34,497.58],[230.03,331.69,306.49,615.28,276.23,451.76,790.19,497.97],[230.02,331.51,306.21,614.89,276.26,452.0,790.03,498.36],[230.01,331.35,305.94,614.5,276.29,452.26,789.87,498.75],[230.0,331.19,305.66,614.1,276.32,452.53,789.71,499.14],[230.0,331.04,305.37,613.69,276.36,452.81,789.54,499.53],[230.0,330.9,305.09,613.29,276.4,453.1,789.37,499.91],[230.0,330.77,304.81,612.88,276.43,453.4,789.2,500.29],[230.0,330.64,304.52,612.47,276.47,453.7,789.03,500.67],[230.01,330.52,304.23,612.05,276.51,454.01,788.85,501.05],[230.01,330.4,303.95,611.64,276.56,454.33,788.67,501.43],[230.02,330.28,303.66,611.22,276.6,454.65,788.49,501.81],[230.03,330.17,303.37,610.8,276.64,454.97,788.31,502.18],[230.03,330.06,303.08,610.38,276.68,455.29,788.13,502.56],[230.04,329.94,302.8,609.97,276.72,455.61,787.94,502.94],[230.05,329.83,302.51,609.55,276.77,455.93,787.76,503.32],[230.05,329.71,302.22,609.14,276.81,456.24,787.57,503.69],[230.06,329.59,301.94,608.72,276.85,456.55,787.39,504.07],[230.06,329.47,301.66,608.31,276.89,456.86,787.2,504.45],[230.07,329.34,301.37,607.9,276.93,457.15,787.02,504.83],[230.07,329.2,301.09,607.5,276.97,457.44,786.84,505.21],[230.07,329.06,300.81,607.1,277.01,457.73,786.65,505.59],[230.06,328.91,300.53,606.7,277.05,458.0,786.47,505.97],[230.06,328.75,300.26,606.31,277.08,458.26,786.3,506.36],[230.05,328.58,299.99,605.92,277.12,458.5,786.12,506.75],[230.04,328.4,299.72,605.53,277.15,458.74,785.95,507.13],[230.02,328.21,299.45,605.15,277.18,458.96,785.77,507.52],[230.01,328.01,299.18,604.78,277.21,459.16,785.61,507.92],[229.99,327.79,298.92,604.41,277.24,459.35,785.44,508.31],[229.96,327.56,298.66,604.05,277.26,459.53,785.28,508.71],[229.93,327.32,298.41,603.7,277.29,459.68,785.12,509.11],[229.9,327.07,298.16,603.35,277.31,459.82,784.96,509.51],[229.86,326.8,297.91,603.01,277.33,459.94,784.81,509.92],[229.82,326.52,297.66,602.68,277.34,460.04,784.67,510.33],[229.78,326.22,297.42,602.35,277.36,460.13,784.52,510.74],[229.73,325.91,297.18,602.04,277.37,460.19,784.39,511.15],[229.68,325.58,296.95,601.73,277.38,460.23,784.25,511.57],[229.62,325.23,296.72,601.42,277.38,460.26,784.12,511.99],[229.56,324.87,296.49,601.13,277.39,460.27,784.0,512.41],[229.49,324.5,296.27,600.84,277.39,460.25,783.88,512.84],[229.42,324.11,296.05,600.57,277.38,460.22,783.76,513.26],[229.35,323.71,295.84,600.3,277.38,460.17,783.65,513.69],[229.27,323.28,295.62,600.04,277.37,460.1,783.54,514.13],[229.19,322.85,295.41,599.78,277.36,460.01,783.44,514.56],[229.1,322.4,295.21,599.54,277.35,459.9,783.34,515.0],[229.02,321.94,295.01,599.3,277.34,459.78,783.25,515.44],[228.92,321.46,294.81,599.08,277.32,459.64,783.16,515.88],[228.83,320.97,294.61,598.86,277.3,459.48,783.07,516.32],[228.73,320.47,294.42,598.64,277.28,459.31,782.99,516.77],[228.62,319.96,294.22,598.44,277.25,459.12,782.91,517.21],[228.52,319.43,294.03,598.24,277.23,458.92,782.84,517.66],[228.41,318.89,293.85,598.06,277.2,458.71,782.76,518.11],[228.3,318.35,293.66,597.87,277.17,458.48,782.7,518.56],[228.19,317.79,293.48,597.7,277.14,458.24,782.63,519.01],[228.07,317.23,293.3,597.53,277.1,458.0,782.57,519.46],[227.95,316.66,293.12,597.37,277.07,457.74,782.5,519.91],[227.84,316.09,292.94,597.22,277.03,457.48,782.44,520.36],[227.72,315.51,292.76,597.07,276.99,457.21,782.39,520.82],[227.6,314.92,292.58,596.93,276.95,456.93,782.33,521.27],[227.48,314.33,292.4,596.79,276.91,456.65,782.27,521.72],[227.36,313.74,292.22,596.66,276.87,456.37,782.22,522.17],[227.24,313.14,292.04,596.54,276.83,456.08,782.16,522.62]],"release":[[227.82,353.89,336.83,628.97,289.75,479.75,804.16,489.59],[227.75,351.53,332.03,628.16,288.26,477.11,801.93,491.93],[227.94,349.01,327.57,627.03,286.69,474.31,799.81,493.99],[228.27,346.28,323.45,625.57,285.05,471.4,797.8,495.77],[228.63,343.39,319.7,623.79,283.52,468.63,795.94,497.29],[228.95,340.71,316.31,621.73,282.12,466.03,794.26,498.58],[229.25,338.29,313.24,619.4,280.87,463.65,792.76,499.64],[229.49,336.15,310.53,617.13,279.78,461.52,791.47,500.51],[229.69,334.3,308.23,615.14,278.84,459.66,790.39,501.19],[229.84,332.78,306.36,613.47,278.06,458.11,789.53,501.72],[229.94,331.59,304.91,612.13,277.46,456.88,788.88,502.11],[230.0,330.74,303.88,611.16,277.03,456.0,788.45,502.37],[230.03,330.23,303.28,610.58,276.77,455.46,788.2,502.52],[230.03,330.06,303.08,610.38,276.68,455.29,788.13,502.56]]};
+
+// Generated by frames.py from the matching MP4 files.
+const woranFrames={"angle-tall":{"w":1044,"h":1572,"length":441284,"config":[551,603],"pos":[991,34276,46610,59057,71901,85500,99186,147275,160185,173348,186999,199985,213071,260272,272850,285985,299338,313529,328599,375715,389803,403975,417930,430558,441284],"key":[0,6,12,18]},"angle-wide":{"w":1904,"h":1218,"length":535021,"config":[551,603],"pos":[991,45531,60984,76656,91941,108785,126612,190513,205584,220986,236327,252010,267571,332960,347204,362167,377428,393033,408811,471613,485594,499349,513050,525193,535021],"key":[0,6,12,18]},"mechanism":{"w":1400,"h":1120,"length":1970614,"config":[551,601],"pos":[1417,37212,48772,60417,72295,84443,96949,109232,122184,167561,179993,193326,207049,221098,236053,251575,267919,317422,332795,349037,365670,382026,398670,415219,431690,485777,499436,514081,528651,542936,557020,570818,584458,624773,636020,647704,659069,670786,681877,692213,702443,735224,743426,751725,760185,768550,776835,784290,791045,825561,826844,829263,833448,838053,843430,849666,857021,884917,892473,901637,911902,922934,934179,945626,957748,996263,1008932,1024170,1039111,1054256,1069696,1085457,1101138,1149925,1165154,1181748,1198331,1215117,1232142,1249784,1266910,1308798,1324573,1341601,1358549,1375271,1392321,1409517,1426922,1475611,1491703,1508365,1525495,1542735,1560199,1577606,1595237,1643637,1659483,1675919,1692985,1710136,1727064,1743382,1759480,1807288,1821213,1835438,1849493,1863550,1876881,1889095,1902335,1949056,1957918,1964488,1970614],"key":[0,8,16,24,32,40,48,56,64,72,80,88,96,104,112]},"page-tall":{"w":1044,"h":1572,"length":1377396,"config":[551,603],"pos":[1279,35543,48193,60966,74099,87657,101281,115782,129740,179615,192888,206250,218997,232856,246654,260491,274209,321037,334925,349858,365159,380291,395752,410746,425258,466222,495201,506391,518118,530867,543871,557490,571555,614604,628634,644021,659729,675529,691035,706101,720991,752682,765545,779360,792962,806446,819438,832303,844858,875018,885862,897167,908526,919701,930772,942012,953498,982870,994021,1006319,1019013,1031611,1044584,1057694,1070570,1101459,1113723,1127170,1140822,1154576,1168335,1181842,1195132,1231275,1242590,1254604,1266686,1278646,1290040,1300674,1311252,1352725,1360590,1367675,1372455,1377396],"key":[0,8,16,24,32,40,48,56,64,72,80]},"page-wide":{"w":1904,"h":1218,"length":1725878,"config":[551,603],"pos":[1279,46575,62806,79310,95338,111664,129122,146336,162583,228144,243231,258554,274030,290366,306739,322529,338162,403011,417900,433458,449298,464865,480756,495962,510148,564879,599790,609937,621009,633132,645615,658635,672669,729025,743184,759171,776945,794914,813872,832956,852407,900922,918159,937049,955359,973252,990692,1007986,1024756,1069054,1083543,1099575,1115490,1130936,1145783,1159874,1174232,1214559,1228015,1243161,1258795,1274328,1290259,1306437,1322446,1363598,1378431,1394788,1411090,1427703,1444598,1461345,1478464,1526503,1541348,1557662,1574156,1590199,1606308,1621603,1635713,1693797,1703826,1713239,1719380,1725878],"key":[0,8,16,24,32,40,48,56,64,72,80]},"row":{"w":1920,"h":800,"length":795005,"config":[551,601],"pos":[1085,38714,46079,55203,66745,79860,94255,109231,125788,165395,182993,200685,217452,234437,250234,284764,302642,317000,331055,344422,357286,391461,404803,418966,431990,445845,459771,473077,486624,524226,537701,552365,567155,582761,597653,613015,628422,678491,692449,706914,720457,732928,744028,753155,759314,795005],"key":[0,8,14,20,28,36,44]},"square":{"w":960,"h":960,"length":595190,"config":[551,601],"pos":[1081,29738,35275,43116,52971,64015,76288,89453,103478,133625,148100,163316,178721,194505,209081,222020,234116,259930,270341,281191,292058,302895,313546,324913,335916,362028,372284,383144,394582,405858,416959,428034,439577,469693,479759,490520,501519,512319,522425,532025,541081,579030,585224,590628,594278,595190],"key":[0,8,16,24,32,40]},"suspension":{"w":1250,"h":1000,"length":2265476,"config":[551,603],"pos":[1387,43979,58148,72208,86246,138988,152438,165737,179146,233988,247535,261172,274979,331378,344646,358088,371131,429066,442008,454915,467819,525876,538323,550689,562968,622437,634586,646849,659227,718897,731165,743083,755576,814801,827132,839629,852088,910408,923244,935583,948161,1005602,1018548,1031480,1043978,1100901,1113435,1125829,1138006,1191603,1206615,1219964,1232993,1289802,1302573,1315185,1328065,1384502,1397367,1410130,1422580,1477742,1490171,1502208,1514302,1568942,1580591,1592180,1603673,1658016,1668833,1680897,1692028,1745846,1756753,1767943,1779395,1833050,1844473,1856232,1868039,1921906,1933658,1945381,1957413,2011826,2023514,2035461,2047419,2102143,2114080,2126032,2138175,2193597,2205616,2216698,2226311,2265476],"key":[0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84,88,92,96]}};
+
+// This function also ships inside the standalone, offline HTML export.
+function renderPlate() {
+  let ctx;
+  self.onmessage=({data:{surface,frame}})=>{
+    if (surface) {
+      ctx=surface.getContext('2d',{alpha:false});
+      surface.oncontextlost=()=>self.postMessage(null);
+    }
+    const start=performance.now();
+    try {
+      ctx.drawImage(frame,0,0);
+      self.postMessage({timestamp:frame.timestamp,ms:performance.now()-start});
+    } finally { frame.close(); }
+  };
+}
+
+// Native seeking is the fallback. On compatible browsers a single MP4 download
+// also gives us random access to its H.264 samples, without any transcoding.
+// Cache only the current keyframe interval and one neighbour in travel direction.
+function makeTrack(video, fallback, redraw, sampleCost) {
+  if (!window.VideoDecoder || !window.EncodedVideoChunk || typeof woranFrames==='undefined' ||
+      !window.isSecureContext || location.protocol==='file:' && !video.dataset.src?.startsWith('data:') && !video.dataset.wide?.startsWith('data:')) return fallback;
+
+  let canvas=document.createElement('canvas');
+  canvas.dataset.for=video.id;
+  canvas.hidden=true;
+  video.before(canvas);
+  let ctx, worker, surface, outstanding=0, timeout=0, painted=false;
+  const frames=new Map(), batches=new Set();
+  const primary=video.id==='compose' || video.id==='assembly';
+  let automatic=primary, watchdog=0;
+  let threaded=primary && window.Worker && window.OffscreenCanvas && canvas.transferControlToOffscreen;
+  let received=0, file, data, config, source, controller, decoder, release;
+  let goal=0, shown=-1, direction=1, low=0, high=-1, legacy=false;
+  function stopPainter() {
+    clearTimeout(timeout);
+    worker?.terminate();
+    worker=surface=null;
+    outstanding=0;
+    painted=false;
+  }
+  function useCanvas() {
+    stopPainter();
+    threaded=false;
+    // A transferred canvas cannot be reclaimed by the main thread.
+    const fresh=canvas.cloneNode();
+    canvas.replaceWith(fresh);
+    canvas=fresh;
+    ctx=canvas.getContext('2d',{alpha:false});
+    if (!ctx) { fail(); return; }
+    canvas.addEventListener('contextlost',fail);
+    shown=-1;
+    prepare();
+    redraw();
+  }
+  function initPainter() {
+    stopPainter();
+    if (threaded) {
+      const fresh=canvas.cloneNode();
+      canvas.replaceWith(fresh);
+      canvas=fresh;
+    }
+    canvas.width=file.w; canvas.height=file.h;
+    if (!threaded) {
+      ctx=canvas.getContext('2d',{alpha:false});
+      if (!ctx) throw Error('Canvas unavailable');
+      canvas.addEventListener('contextlost',fail);
+      return;
+    }
+    try {
+      const blob=new Blob(['('+renderPlate.toString()+')()'],{type:'text/javascript'});
+      const url=URL.createObjectURL(blob);
+      try { worker=new Worker(url,{name:'woran-'+video.id}); }
+      finally { URL.revokeObjectURL(url); }
+      const active=worker;
+      worker.onerror=e=>{
+        e.preventDefault();
+        if (worker===active) useCanvas();
+      };
+      worker.onmessage=({data:ack})=>{
+        if (worker!==active) return;
+        if (!ack) { useCanvas(); return; }
+        outstanding--;
+        clearTimeout(timeout);
+        if (outstanding) timeout=setTimeout(useCanvas,500);
+        if (!painted) { painted=true; redraw(); }
+        else sampleCost?.(ack.ms);
+        if (shown!==goal && frames.has(goal)) paint(frames.get(goal));
+      };
+      surface=canvas.transferControlToOffscreen();
+    } catch { useCanvas(); }
+  }
+  function cancelWatch() {
+    clearTimeout(watchdog);
+    watchdog=0;
+  }
+  function clear() {
+    cancelWatch();
+    clearTimeout(release);
+    if (decoder && decoder.state!=='closed') decoder.close();
+    decoder=null;
+    for(const frame of frames.values()) frame.close();
+    frames.clear();
+    batches.clear();
+  }
+  function fail() {
+    if (legacy) return;
+    legacy=true;
+    stopPainter();
+    controller?.abort();
+    clear();
+    data=null;
+    canvas.remove();
+    fallback.load(source);
+    fallback.seek(goal);
+    redraw();
+  }
+  // A device may accept the profile but run out of decoder surfaces. Retry
+  // the same bytes and pose once in software, keeping the painted frame live.
+  function recover() {
+    if (!automatic || !config) { fail(); return; }
+    clear();
+    automatic=false;
+    config.hardwareAcceleration='prefer-software';
+    prepare();
+    redraw();
+  }
+  function paint(frame) {
+    cancelWatch();
+    if (shown===goal || outstanding>=2) return;
+    if (worker) {
+      // Keep one in flight and one queued. A new gesture never builds a
+      // backlog of obsolete poses. The cache retains its own frame handle.
+      const copy=frame.clone();
+      try {
+        worker.postMessage({surface,frame:copy},surface ? [surface,copy] : [copy]);
+        surface=null;
+        shown=goal;
+        outstanding++;
+        if (outstanding===1) timeout=setTimeout(useCanvas,500);
+      } catch { copy.close(); useCanvas(); }
+      return;
+    }
+    const first=shown<0;
+    const start=primary && !first ? performance.now() : 0;
+    try { ctx.drawImage(frame,0,0); }
+    catch { recover(); return; }
+    if (start) sampleCost?.(performance.now()-start);
+    shown=goal;
+    painted=true;
+    if (first) redraw();
+  }
+  function decode(group) {
+    if (batches.has(group)) return;
+    const start=file.key[group],end=file.key[group+1] ?? file.pos.length-1;
+    if (start==null || file.pos[end]>received) return;
+    batches.add(group);
+    for (let n=start;n<end;n++) {
+      decoder.decode(new EncodedVideoChunk({
+        type:n===start ? 'key' : 'delta',timestamp:Math.round(n*1000000/30),
+        data:data.subarray(file.pos[n],file.pos[n+1])
+      }));
+    }
+  }
+  function prepare() {
+    if (!config || legacy) return;
+    try {
+      const group=file.key.findLastIndex(n=>n<=goal);
+      const start=file.key[group], end=file.key[group+1] ?? file.pos.length-1;
+      const ahead=automatic ? 3 : 4;
+      const neighbour=direction>0 ? (goal>=end-ahead ? group+1 : group) : (goal<start+ahead ? group-1 : group);
+      const oldLow=low, oldHigh=high;
+      low=file.key[Math.max(0,Math.min(group,neighbour))];
+      high=(file.key[Math.max(group,neighbour)+1] ?? file.pos.length-1)-1;
+      // Release consumed hardware surfaces as we go. On reversal the
+      // partially evicted group must be read again from its keyframe.
+      if (automatic) {
+        if (direction>0) low=Math.max(low,goal-1);
+        else high=Math.min(high,goal+1);
+      }
+      if (!batches.has(group) && decoder && decoder.decodeQueueSize>8) clear();
+      for (const i of batches) {
+        const a=file.key[i], b=(file.key[i+1] ?? file.pos.length-1)-1;
+        if (b<low || a>high || (low<oldLow && a<oldLow) || (high>oldHigh && b>oldHigh)) batches.delete(i);
+      }
+      for (const [n,frame] of frames) {
+        if (n<low || n>high) { frame.close(); frames.delete(n); }
+      }
+      if (!decoder) {
+        const current=new VideoDecoder({
+          output(frame) {
+            const n=Math.round(frame.timestamp*30/1000000);
+            if (current!==decoder || n<low || n>high || frames.has(n)) {frame.close();return;}
+            frames.set(n,frame);
+            if (n===goal) paint(frame);
+          },
+          error() { if (current===decoder) recover(); }
+        });
+        decoder=current;
+        decoder.configure(config);
+      }
+      decode(group);
+      if (neighbour!==group) decode(neighbour);
+      if (frames.has(goal)) paint(frames.get(goal));
+      if (shown===goal) cancelWatch();
+      // Count only waits for submitted data. A slow download is not a
+      // failed decoder. Changing the requested frame must not reset the clock.
+      else if (automatic && !watchdog && batches.has(group)) {
+        watchdog=setTimeout(()=>{
+          watchdog=0;
+          if (goal!==shown && !document.hidden) recover();
+        },350);
+      }
+      clearTimeout(release);
+      // The canvas keeps the displayed frame. Drop all decoded surfaces on a
+      // long pause or while another scene is active.
+      release=setTimeout(clear,1250);
+    } catch { recover(); }
+  }
+  document.addEventListener('visibilitychange',()=>{if (document.hidden) clear();});
+  return {
+    load(url,name) {
+      if (source===url) return;
+      source=url;
+      if (legacy) return fallback.load(url);
+      controller?.abort();
+      stopPainter();
+      clear();
+      file=woranFrames[name];
+      received=0; config=data=null; shown=-1;
+      if (!file || !Array.prototype.findLastIndex) return fail();
+      const job=controller=new AbortController();
+      // Serve the first angles while the remainder of the file is in flight.
+      // Only submit complete groups of samples; a stale asset falls back to native playback.
+      const stream=async()=>{
+        const response=await fetch(url,{signal:job.signal,priority:video.id==='compose'?'auto':'low'});
+        if (!response.ok || job.signal.aborted) throw Error('Track not available');
+        const buffer=new Uint8Array(file.length);
+        const reader=response.body.getReader();
+        for (;;) {
+          const {done,value}=await reader.read();
+          if (job.signal.aborted) return;
+          if (done) break;
+          buffer.set(value,received);
+          const before=received;
+          received+=value.length;
+          if (before<file.config[1] && received>=file.config[1]) {
+            const desc=buffer.slice(...file.config);
+            const codec='avc1.'+Array.from(desc.slice(1,4),v=>v.toString(16).padStart(2,'0')).join('');
+            // Only the two large moving plates compete for accelerated decoding.
+            config={codec,description:desc,hardwareAcceleration:automatic?'no-preference':'prefer-software',optimizeForLatency:true};
+            data=buffer;
+            initPainter();
+          }
+          if (config && file.key.some(i=>file.pos[i]>before && file.pos[i]<=received)) prepare();
+        }
+        if(received!==file.length) throw Error('Different revision');
+        prepare();
+        redraw();
+      };
+      stream().catch(()=>{if (!job.signal.aborted) fail();});
+    },
+    seek(frame) {
+      if (legacy) return fallback.seek(frame);
+      const n=Math.round(frame);
+      if (goal!==n) {
+        direction=n>goal?1:-1;
+        goal=n;
+        prepare();
+      } else if (data && !decoder && shown!==goal) prepare();
+      return !!data;
+    },
+    // An individual sample may have arrived before its GOP can be decoded.
+    // Only signal readiness when the complete group is in memory.
+    buffered(frame) {
+      if (legacy) return fallback.buffered(frame);
+      if (!file || !config) return false;
+      const end=file.key.find(i=>i>frame) ?? file.pos.length-1;
+      return received>=file.pos[end];
+    },
+    primePose() {
+      if (!legacy && config && !decoder) prepare();
+    },
+    get pending() {
+      if (legacy) return fallback.pending;
+      return !!decoder && shown>=0 && goal!==shown && received>=file.pos[goal+1];
+    },
+    get ready() { return legacy ? fallback.ready : !!file && received===file.length; },
+    get hasPose() { return legacy ? fallback.hasPose : painted; },
+    get surface() { return legacy ? video : canvas; }
+  };
+}
+
+(() => {
+  'use strict';
+  const $ = (selector, parent = document) => parent.querySelector(selector);
+  const all = (selector, parent = document) => Array.from(parent.querySelectorAll(selector));
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  $('#year').textContent = new Date().getFullYear();
+  const header = $('#header');
+  const menu = $('#menu');
+  const burger = $('#burger');
+  const links = all('#header nav a');
+  const sections = all('main section[id], #scenarios');
+  let ticking = false, storyEnd=0;
+  function updateNav() {
+    ticking = false;
+    if (scrollY<storyEnd && !header.classList.contains("compact") && !header.querySelector("[aria-current]")) return;
+    header.classList.toggle('compact', $('#scenarios').getBoundingClientRect().top < -28);
+    const active = sections.filter(s => s.getBoundingClientRect().top <= Math.max(110, innerHeight * .32)).pop();
+    for (const link of links) {
+      if (active && link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  function onScroll() {
+    if (!ticking) requestAnimationFrame(updateNav);
+    ticking = true;
+  }
+  addEventListener('scroll', onScroll, {passive:true});
+  addEventListener('resize', onScroll);
+  updateNav();
+
+  // A service link in the footer opens the appropriate explanation.
+  function revealService(hash) {
+    const row = document.getElementById(hash.slice(1));
+    if (row && row.matches('.capabilities details')) row.open = true;
+  }
+  all('footer a[href^="#service-"]').forEach(link => {
+    link.addEventListener('click', () => revealService(link.hash));
+  });
+  addEventListener('hashchange', () => revealService(location.hash));
+  revealService(location.hash);
+
+  burger.addEventListener('click', () => {
+    burger.setAttribute('aria-expanded','true');
+    menu.showModal();
+  });
+  menu.addEventListener('close', () => burger.setAttribute('aria-expanded','false'));
+  matchMedia('(min-width:961px)').addEventListener('change', e => {
+    if (e.matches && menu.open) menu.close();
+  });
+  for (const dialog of all('dialog')) {
+    dialog.addEventListener('click', event => {
+      if (event.target.closest('.close, a')) return dialog.close();
+      if (event.target !== dialog) return;
+      const box = dialog.getBoundingClientRect();
+      const {clientX:x,clientY:y} = event;
+      if (x < box.left || x > box.right || y < box.top || y > box.bottom) dialog.close();
+    });
+  }
+  $('#open-license').addEventListener('click', e => {
+    e.preventDefault();
+    $('#license img').src = e.currentTarget.href;
+    $('#license').showModal();
+  });
+  // Filmstrip timing is in frames, not seconds. Scroll position is the single
+  // source of truth for the two cameras and the accessible HTML hit targets.
+  const exhibit = $('.exhibit');
+  const stage = $('.stage');
+  const mainPlate = $('.mechanism');
+  const finalPlate = $('.distribution');
+  const mainVideo = $('#assembly');
+  const lastVideo = $('#arrange');
+  const staticView = $('#folded');
+  const initialView = $('#unfolded');
+  const logoView = $('#signature');
+  const landingImage = $('picture img', finalPlate);
+  const page = $('.letterpress');
+  const compose = $('#compose');
+  const halfAngle = $('#halfAngle');
+  const jacket = $('picture',page);
+  const exposure = $('.exposure',page);
+  const portrait = matchMedia('(max-aspect-ratio:39/50)');
+  const opening = $('.opening');
+  const notes = $('.notes');
+  const method = $('.method');
+  const copy = $('#method-text');
+  const stages = all('button',notes);
+  const examples = [
+    copy.textContent,
+    '让销售先在原型里改一次交期，看看能不能一眼找到入口。',
+    '销售改一次日期，仓库和客服就能看到同一个交期。',
+    '试着把交期改回去，看看旧提醒是否撤销、改动记录还在不在。'
+  ];
+  const leaders = all('svg',notes).map(svg=>all('path',svg));
+  function selectStage(i) {
+    stages.forEach((button,n)=>button.setAttribute('aria-pressed',String(n===i)));
+    // The projected pins are stored left-column first. Read the steps row by row.
+    leaders.forEach(paths=>paths.forEach((path,n)=>path.classList.toggle('current',[0,2,1,3][i]===n)));
+    const text=examples[i];
+    const split=text.indexOf('，')+1;
+    const detail=document.createElement('span');
+    detail.textContent=text.slice(split);
+    copy.replaceChildren(text.slice(0,split),detail);
+  }
+  stages.forEach((button,i)=>button.addEventListener('click',()=>selectStage(i)));
+  selectStage(0);
+  const identity = $('.identity');
+  const paperLight = $('.paper-light');
+  const wash=$('.wash'), veil=$('.veil');
+  const inscription = $('.inscription');
+  const quotation = $('p',inscription);
+  const meaning = $('.meaning',inscription);
+  const continueLink = $('.reveal-link',inscription);
+  const reflection = $('#reflection');
+  const showName = $('.name');
+  const markStop=1/3, diagramStop=2/3;
+  let markWidth;
+  const topics = $('.solutions');
+  const explore = $('.explore');
+  const next = $('.next');
+  const nextText = $('span:last-child', next);
+  const steps = all('.wayfinding nav a');
+  const lines = all('.wayfinding nav i');
+  const narrow = matchMedia('(max-width:800px), (max-aspect-ratio:1/1)');
+  const tiny = matchMedia('(max-height:540px)');
+  const clamp = x => Math.max(0,Math.min(1,x));
+  const blend = (a,b,t) => a+(b-a)*t;
+  const smooth = (a,b,x) => {
+    const v = clamp((x-a)/(b-a));
+    return v*v*(3-2*v);
+  };
+  for(const path of all('path',notes)) path.setAttribute('pathLength',1);
+
+  // Decide from the cost of the actual page, not the GPU name or core count.
+  // A lone slow frame (font swap, first decode, etc.) must not switch cadence.
+  const frameMs=1000/60;
+  let paintPressure=0, lateFrames=0, paced=false, nextFrame=0;
+  function sampleCost(ms) {
+    paintPressure=Math.max(0,Math.min(6,paintPressure+(ms>9 ? 1 : -1)));
+  }
+  function deferLogoFrame(now,delta) {
+    const moving=progress<markStop && (trip || target!==progress) &&
+      Math.abs((trip ? trip.to : target)-progress)<=.35;
+    if (!moving) {
+      lateFrames=0;
+      paced=false;
+      nextFrame=0;
+      return false;
+    }
+    if (!paced) {
+      lateFrames=Math.max(0,lateFrames+(delta>24 && delta<100 ? 2 : -1));
+      if (paintPressure<4 && lateFrames<7) return false;
+      // Hold a steady 30 Hz cadence for the rest of this leg. Keep the
+      // same duration, full resolution and endpoint, even on reversal.
+      paced=true;
+      paintPressure=0;
+    }
+    if (now<nextFrame-2) return true;
+    nextFrame=Math.max(nextFrame,now-2)+frameMs*2;
+    return false;
+  }
+
+  // Keep at most one outstanding seek per decoder. If a trackpad races ahead,
+  // skip the intermediate requests, not the final pose.
+  function deck(video, optional=false) {
+    const native=nativeDeck(video,optional);
+    return typeof makeTrack==='function' ? makeTrack(video,native,redraw,sampleCost) : native;
+  }
+  function nativeDeck(video, optional) {
+    let goal = 0;
+    let sent = -1;
+    let loaded = false, primed = false;
+    function flush() {
+      if (!loaded || video.seeking || sent === goal) return;
+      sent = goal;
+      video.currentTime = (goal+.12)/30;
+    }
+    video.addEventListener('seeked', () => {
+      if (!primed && loaded && sent>=0) {
+        primed=true;
+        redraw();
+      }
+      flush();
+    });
+    video.addEventListener('loadeddata', () => {
+      loaded = true;
+      flush();
+      redraw();
+    });
+    video.addEventListener('error', () => {
+      loaded=primed=false;
+      if (!optional && video.error && !simple) setup(true);
+      else redraw();
+    });
+    return {
+      load(url) {
+        if (video.getAttribute('src') === url) return;
+        sent = -1;
+        loaded = primed = false;
+        video.src = url;
+        video.load();
+      },
+      seek(frame) {
+        goal = Math.round(frame);
+        flush();
+        return loaded;
+      },
+      buffered(frame) {
+        if (!loaded) return false;
+        const t=(frame+.12)/30;
+        for(let i=0;i<video.buffered.length;i++) {
+          if (video.buffered.start(i)<=t && video.buffered.end(i)>t) return true;
+        }
+        return video.readyState>=4;
+      },
+      get pending() { return loaded && primed && (video.seeking || sent!==goal); },
+      get surface() { return video; },
+      get ready() { return loaded; },
+      get hasPose() { return primed; }
+    };
+  }
+  const book = deck(compose), halves = deck(halfAngle,true);
+  const one = deck(mainVideo), two = deck(lastVideo);
+  // The camera is locked at frame 48. The optional softbox pass runs
+  // on the media clock, with no pointer tracking or animation loop.
+  let lightActive=false, lightReady=false, lightMix=0;
+  function loadLight() {
+    if (reflection.hasAttribute('src')) return;
+    reflection.preload='auto';
+    reflection.src=reflection.dataset.src;
+  }
+  reflection.addEventListener('playing',()=>{
+    if (!lightActive) return;
+    lightReady=true;
+    reflection.style.opacity=lightMix;
+  });
+  reflection.addEventListener('error',()=>{ reflection.hidden=true; });
+  function showLight(mix) {
+    const active=mix>0 && !simple && !obscured && !document.hidden;
+    lightMix=mix;
+    if (active && lightReady) reflection.style.opacity=mix;
+    if (active===lightActive) return;
+    lightActive=active;
+    lightReady=false;
+    reflection.style.opacity=0;
+    reflection.hidden=!active;
+    if (active) {
+      loadLight();
+      reflection.muted=true;
+      reflection.play().catch(()=>{
+        // The static portrait underneath remains visible if autoplay is blocked.
+        if (reflection.paused) reflection.hidden=true;
+      });
+    } else {
+      reflection.pause();
+      if (reflection.readyState>0) reflection.currentTime=0;
+    }
+  }
+  // Face centres were projected in Blender. Move only the pin and the first
+  // segment of its leader. The text and the hit area stay in viewport space.
+  const pins = ['.paths-wide','.paths-small'].map(selector => {
+    const svg = $(selector,notes);
+    const points = all('circle',svg);
+    return all('path',svg).map((path,i)=>({
+      path, point:points[i], rest:path.getAttribute('d').replace(/^M[\d.]+ [\d.]+/,'')
+    }));
+  });
+  function connect(points,cx,cy,size) {
+    const scale=size/midW;
+    const left=500+(cx-w*.5)*1000/midW;
+    const top=400+(cy-h*.51)*1000/midW;
+    pins[small ? 1 : 0].forEach(({path,point,rest},i)=>{
+      const x=(left+(points[2*i]-500)*scale).toFixed(2);
+      const y=(top+(points[2*i+1]-400)*scale).toFixed(2);
+      path.setAttribute('d','M'+x+' '+y+rest);
+      point.setAttribute('cx',x);
+      point.setAttribute('cy',y);
+    });
+  }
+  const hoverVideo=$('#suspension');
+  const middle=deck(hoverVideo,true);
+  let hoverPose=0, phase=0, pointerX=0, pointerY=0, aimX=0, aimY=0, warm=false;
+  let obscured=false;
+  const dialogChanges=new MutationObserver(()=>{
+    obscured=Boolean(document.querySelector('dialog[open]'));
+    if (obscured) { interrupt(); showLight(0); }
+    else { planSettle(); redraw(); }
+  });
+  for(const modal of all('dialog')) dialogChanges.observe(modal,{attributes:true,attributeFilter:['open']});
+  const floating = () => !simple && !obscured && progress>.598 && progress<.778;
+  let simple = false, failed = false, w,h,journey,small,grid,firstX,firstY,firstW,midW;
+  const reading = () => !simple && !obscured && progress<.0165 && target<.0165 && book.ready;
+  let paperWidth, plateWidth, plateAspect, sway = 0;
+  let progress = 0, target = 0, view = 0, viewGoal = 0;
+  let timer = 0, previous = 0;
+  let currentStop = -1;
+  // A sidebar resize can change the height of the story, the number of
+  // columns and both videos. Keep the visitor on the same beat across it.
+  let previousY=0, lastSimple=false;
+  function layout(keep=false) {
+    if (!stage.clientWidth || !stage.clientHeight) return;
+    const oldLength=journey;
+    const remap=keep && oldLength>0 && previousY<=oldLength+1;
+    const at=remap ? clamp(previousY/oldLength) : 0;
+    small = narrow.matches;
+    w = stage.clientWidth;
+    h = simple ? stage.clientHeight/4 : stage.clientHeight;
+    grid = $('.topics').getBoundingClientRect().width;
+    journey = exhibit.offsetHeight-h;
+    storyEnd=journey-Math.max(110,h*.32)-1;
+
+    if (remap && (journey!==oldLength || simple!==lastSimple)) {
+      const normalized=simple && !lastSimple ? Math.round(at*3)/3 : at;
+      window.scrollTo({top:normalized*journey, behavior:'instant'});
+      if (drag) drag=null;
+    }
+    lastSimple=simple;
+    // The projected landing matches the first frame of signature.py.
+    const tall = portrait.matches;
+    paperWidth = tall ? Math.max(w*.867,Math.min(w*1.08,h*.650)) : Math.min(w*(1+.058*(1-smooth(1.03,1.42,w/h))),h*1.605);
+    plateWidth = paperWidth*(tall ? 1.16 : 17/15);
+    plateAspect = tall ? 1044/1572 : 1904/1218;
+    stage.style.setProperty('--page',paperWidth+'px');
+    firstX = w/2;
+    firstY = h/2;
+    firstW = (tall ? 1.18 : .74)*paperWidth;
+    midW = small ? Math.min(w*1.07,h*(h<690 ? .58 : .65)) : Math.min(w*.68,h*.93,1650);
+    markWidth=Math.min(w*(w/h<=1.20 ? .89 : .54),h*.697,920);
+    stage.style.setProperty('--mark',markWidth+'px');
+    notes.style.width=midW+'px';
+    notes.style.transform='translate3d('+(w*.5-midW*.5)+'px,'+(h*.51-midW*.4)+'px,0)';
+    // Font swaps and pageshow can arrive during the first gesture. Refit
+    // the stage without jumping the rendered frame to the scrollbar position.
+    const preserve=oldLength && !simple && (trip || gesture || drag?.active || waitingSince);
+    measure();
+    if (!preserve) progress=target;
+    draw();
+  }
+  function setup(fallback=false) {
+    interrupt();
+    failed ||= fallback;
+    simple = failed || reduced.matches || tiny.matches || !!navigator.connection?.saveData;
+    exhibit.classList.toggle('simple',simple);
+    viewGoal=view=0;
+    currentStop=-1;
+    layout(true);
+  }
+  // Begin with the chapter in view, even for a deep link. Fetch only the
+  // matching aspect ratio. Only the next transition should compete for bandwidth.
+  let bookMode,halfMode,rowMode,started=false;
+  function prime(at) {
+    if (simple) return;
+    if (at<.24) {
+      const mode=portrait.matches?'tall':'wide';
+      if (mode!==bookMode) {
+        bookMode=mode;
+        book.load(compose.dataset[mode],'page-'+mode);
+      }
+      if (book.ready && one.buffered(48) && at<.04 && !trip && halfMode!==mode) {
+        halfMode=mode;
+        halves.load(halfAngle.dataset[mode],'angle-'+mode);
+      }
+    }
+    if (!started && at<.84 && (book.buffered(56) || at>=.24 && (!bookMode || progress>=.23))) {
+      started=true;
+      one.load(mainVideo.dataset.src,'mechanism');
+    }
+    if (at>.16 && at<.45 && one.ready) loadLight();
+    if (!warm && at>.31 && at<.82 && (one.ready || at>.58)) {
+      warm=true;
+      hoverVideo.preload='auto';
+      middle.load(hoverVideo.dataset.src,'suspension');
+    }
+    if (at>.5 && (middle.buffered(48) || at>.72)) {
+      const mode=small?'phone':'wide';
+      if (rowMode!==mode) {
+        rowMode=mode;
+        two.load(lastVideo.dataset[mode],small?'square':'row');
+      }
+    }
+  }
+  function measure() {
+    if (!journey) return;
+    const from=previousY;
+    previousY=scrollY;
+    target=clamp(scrollY/journey);
+    prime(target);
+    if (!trip) {
+      planSettle(from);
+      if (Math.abs(target-progress)<.0007) {
+        waitingSince=0;
+        stage.removeAttribute('aria-busy');
+      }
+    }
+    if (scrollY>10) viewGoal=0;
+    redraw();
+  }
+  function place(node,x,y,size,aspect=1.25) {
+    node.style.transform='translate3d('+(x-size/2)+'px,'+(y-size/aspect/2)+'px,0) scale('+(size/w)+')';
+  }
+  function setStop(stop) {
+    if (stop===currentStop) return;
+    currentStop=stop;
+    steps.forEach((a,i) => {
+      if (i===stop) a.setAttribute('aria-current','step');
+      else a.removeAttribute('aria-current');
+    });
+    const href=['#woran','#unfold','#scenarios','#services'][stop];
+    next.href=href;
+    nextText.textContent=['向下滚动，让句号归位','继续滚动，看看我们怎么做','继续滚动，选择业务场景','继续了解业务能力'][stop];
+    explore.href=href;
+    explore.setAttribute('aria-label',['拼合我然标志','展开标志，查看工作方法','查看业务场景','了解业务能力'][stop]);
+  }
+  let edgeCell=-1;
+  function printPage(p,gather,bridge,cx,cy,size) {
+    // Let the actual cube finish the sentence. Settle the reading angle
+    // before scrubbing the parts into the closed mark. No autoplay intro.
+    const idle=1-smooth(0,.018,p);
+    const tilt=idle*(.50*Math.sin(sway)+.09*Math.sin(sway*1.77)+.41*view);
+    // The main strip stores 25 angular poses (centre = 12) followed by
+    // assembly frames 1..60. Frame 24 is a side view, NOT assembly frame 0.
+    // The interleaved strip holds the 24 half-angles. Each channel switches
+    // to its next pose only as its contribution to the image reaches zero.
+    const key=12+12*tilt;
+    const assembly=Math.round(60*gather);
+    const pageFrame=assembly ? 24+assembly : Math.round(key);
+    if (!simple && !trip && book.ready && p<.018 && halfMode!==bookMode) prime(target);
+    const showInk=!simple && book.seek(pageFrame) && book.hasPose && bridge<1;
+    const idleAngle=!simple && p<.018 && halfMode===bookMode;
+    if (idleAngle) halves.seek(Math.min(23,Math.floor(key)));
+    const dissolve=idleAngle && showInk && halves.hasPose;
+    halves.surface.hidden=!dissolve;
+    if (dissolve) halves.surface.style.opacity=Math.abs(key-pageFrame)*2;
+    book.surface.hidden=!showInk;
+    // The video is opaque. Only composite the poster while priming or
+    // recovering, never two full-bleed plates behind the same soft mask.
+    jacket.hidden=bridge===1 || showInk;
+    page.style.opacity=1-bridge;
+    if (bridge<1) {
+      const driftX=paperWidth*.0017*tilt;
+      const driftY=paperWidth*.001*idle*Math.sin(sway*1.32);
+      // Ease the long upper bar under the masthead during its turn.
+      const liftOff=portrait.matches ? 0 : smooth(.031,.089,p)*(1-smooth(.116,.161,p));
+      page.style.setProperty('--surround',1-smooth(.025,.076,p));
+      const feather=smooth(.055,.111,p);
+      if (portrait.matches) page.style.setProperty('--edge-blend',feather);
+      else {
+        // One precomputed texture replaces three full-screen mask passes.
+        const cell=Math.round(31*feather);
+        if (cell!==edgeCell) {
+          exposure.style.maskPosition=(cell%8)*100/7+'% '+Math.floor(cell/8)*100/3+'%';
+          edgeCell=cell;
+        }
+      }
+      place(page,cx+driftX,cy+driftY+.046*h*liftOff,plateWidth*(1-.14*liftOff)*size/firstW,plateAspect);
+    }
+  }
+  function showLine(node,level,lift) {
+    node.style.opacity=level;
+    node.style.transform='translateY('+((1-level)*lift)+'px)';
+  }
+  function draw(diagramIdle=false) {
+    // One native scroll interval per chapter. A generous band on both
+    // sides of #woran holds the entire portrait, including its caption.
+    const act=simple ? 0 : progress*3;
+    const arrive=clamp(act), unfold=clamp(act-1), depart=clamp(act-2);
+    const paper=arrive*.365;
+    const gather=clamp((paper-.018)/.162);
+    const bridge=smooth(.17,.186,paper);
+    const turn=clamp((paper-.18)/.1296);
+    // The light leaves first. Start pulling away as the caption recedes,
+    // leaving the last fifth of the leg for the hanging parts to take over.
+    const open=clamp((unfold-.064)/.724);
+    const key=simple ? 115 : 48*turn+67*open;
+    const frame=Math.max(0,key-64);
+    const captions=simple ? 1 : smooth(.649,.858,unfold)*(1-smooth(.098,.257,depart));
+    const exit=clamp((depart-.239)/.696);
+    const handoff=smooth(.185,.239,depart);
+    const finish=simple ? 1 : smooth(.642,.939,depart);
+    const disappear=smooth(.003,.052,paper);
+    const portraitEase=smooth(.263,.842,arrive)*(1-smooth(.014,.786,unfold));
+    paperLight.style.opacity=portraitEase;
+    // The name opens out from the joined mark. Read the line first, then
+    // pick out the two characters in the quotation. All cues are reversible.
+    const name=simple ? 1 : smooth(.573,.802,arrive)*(1-smooth(.064,.254,unfold));
+    const text=simple ? 1 : smooth(.718,.865,arrive)*(1-smooth(.042,.194,unfold));
+    const explanation=simple ? 1 : smooth(.803,.946,arrive)*(1-smooth(.048,.176,unfold));
+    const link=simple ? 1 : smooth(.874,.990,arrive)*(1-smooth(.008,.122,unfold));
+    identity.style.visibility=name>.001 ? 'visible' : 'hidden';
+    identity.style.opacity=name>.001 ? 1 : 0;
+    identity.style.setProperty('--arrival',1-name);
+    showName.style.opacity=name;
+    quotation.style.setProperty('--ink-one',simple ? 1 : smooth(.787,.889,arrive)*(1-smooth(.09,.19,unfold)));
+    quotation.style.setProperty('--ink-two',simple ? 1 : smooth(.831,.933,arrive)*(1-smooth(.054,.161,unfold)));
+    showLine(quotation,text,10);
+    showLine(meaning,explanation,8);
+    showLine(continueLink,link,6);
+    identity.inert=link<.65;
+    // Both ends of the light dissolve lie inside the square-on camera hold.
+    const glow=smooth(.849,.978,arrive)*(1-smooth(.001,.063,unfold));
+    const drift=smooth(.707,.955,unfold)*(1-smooth(.11,.326,depart));
+    const lift=smooth(.788,.996,unfold)*(1-smooth(.078,.185,depart));
+    const angle=.75*Math.sin(phase)+.105*Math.sin(.58*phase+.67)+.135*pointerX;
+    // The last release pose mates with suspension frame 48. A late
+    // suspension download must also start at 48, never at an arbitrary angle.
+    const desiredPose=middle.hasPose ? Math.round(lift*angle*48) : 0;
+    const offset=hoverPose=lift===0 ? 0 :
+      hoverPose+Math.max(-1,Math.min(1,desiredPose-hoverPose));
+    const lens=1.058-.160*smooth(.36,1.48,act-1)+drift*(.004*Math.sin(phase*1.34)+.006*pointerY);
+    const trackSize=midW*lens;
+    const panX=midW*drift*(.0046*Math.cos(phase)+.009*pointerX);
+    const panY=midW*drift*(.003*Math.sin(phase*1.47)+.006*pointerY);
+    const size=simple ? midW : blend(blend(firstW,trackSize,smooth(.1,.83,unfold)),markWidth,portraitEase);
+    const cx=firstX+panX;
+    const cy=simple ? h*2.51 : blend(blend(firstY,h*.51,unfold),h*.404,portraitEase)+panY;
+    // When the labels are fully drawn, only the suspended parts and the
+    // four endpoints change. Keep text, hit regions and other plates at rest.
+    if (diagramIdle && !middle.surface.hidden && middle.hasPose) {
+      place(mainPlate,cx,cy,size);
+      middle.seek(48+offset);
+      connect(woranAnchors.arc[48+offset],cx,cy,size);
+      return;
+    }
+    const openingVisible=disappear<.998;
+    opening.style.opacity=1-disappear;
+    opening.style.visibility=openingVisible ? 'visible' : 'hidden';
+    opening.style.transform='scale('+(1-disappear*.062)+')';
+    if (simple) printPage(0,0,0,firstX,firstY,firstW);
+    else printPage(paper,gather,bridge,cx,cy,size);
+    if (paper>.15 || simple) place(mainPlate,cx,cy,size);
+    mainPlate.style.opacity=bridge>0 || simple ? 1-smooth(.75,1,handoff) : 0;
+    wash.style.opacity=smooth(.24,2.09,act);
+    method.style.opacity=captions;
+    method.inert=captions<.56;
+    notes.style.setProperty('--draw',1-captions);
+    notes.inert=captions<.56;
+    veil.style.opacity=(1-smooth(.128,.252,paper))*(.36+.64*smooth(.04,.128,paper));
+    const ratio=small ? 1 : 2.4;
+    const change=smooth(0,.98,exit);
+    const spread=blend(trackSize*Math.max(1,ratio/1.25),grid,change);
+    place(finalPlate,w*.5+panX,simple ? 3.5*h : h*blend(.51,.5,change)+panY,simple ? grid : spread,ratio);
+    finalPlate.style.opacity=simple ? 1 : Math.min(1,handoff*1.3334);
+    if (!small) {
+      const cell=simple ? 63 : Math.round(63*clamp(exit/.73));
+      finalPlate.style.maskPosition=(cell%8)*100/7+'% '+Math.floor(cell/8)*100/7+'%';
+    }
+    topics.style.visibility=finish>.02 ? 'visible' : 'hidden';
+    topics.style.opacity=finish;
+    topics.style.transform='translateY('+(1-finish)*26+'px)';
+    explore.style.visibility=!simple && (drag?.active || depart<.14) ? 'visible' : 'hidden';
+    const boxW=blend(Math.min(paperWidth*1.04,w),size*.752,bridge);
+    const boxH=blend(Math.min(h*.8,plateWidth/plateAspect*.79),size*.626,bridge);
+    explore.style.transform='translate3d('+(cx-boxW/2)+'px,'+(cy-boxH/2)+'px,0) scale('+(boxW/100)+','+(boxH/100)+')';
+    setStop(act<.68 ? 0 : act<1.56 ? 1 : act<2.55 ? 2 : 3);
+    lines.forEach((line,i)=>line.style.setProperty('--fill',clamp(act-i)));
+    if (!reflection.hasAttribute('src') && !simple && one.ready && progress>.16 && progress<.45) loadLight();
+    const mainReady=!simple && one.seek(key) && one.hasPose;
+    const finalReady=!simple && two.seek(44*exit) && two.hasPose;
+    const hovering=!simple && middle.seek(48+offset) && middle.hasPose && unfold>=.788 && depart<=.185;
+    // Stack the two sources absolutely on the same plate. A few frames of
+    // dissolve at the matching poses avoid a codec/lighting seam.
+    const mix=hovering ? smooth(.788,.828,unfold)*(1-smooth(.152,.185,depart)) : 0;
+    one.surface.hidden=!mainReady || mix===1 || bridge===0 || handoff===1;
+    showLight(glow);
+    middle.surface.hidden=mix===0;
+    middle.surface.style.opacity=mix;
+    const videoVisible=!one.surface.hidden;
+    staticView.hidden=videoVisible || key>=22;
+    logoView.hidden=videoVisible || key<22 || key>=88;
+    initialView.hidden=videoVisible || key<88;
+    if (captions>0) {
+      const positions=hovering ? woranAnchors.arc[48+offset] :
+        woranAnchors.release[Math.max(0,Math.min(13,Math.round(frame)-38))];
+      connect(positions,cx,cy,size);
+    }
+    // The final still is the same Blender exposure as key 44. Keep it
+    // painted even when the host suspends decoding a hidden or paused tab.
+    two.surface.hidden=handoff===0 && !simple || !finalReady || (exit===1 && landingImage.naturalWidth>0);
+  }
+  // A browser anchor jump spends most of its distance in the first few frames.
+  // Direct links use the full scene clock. Free scrolling can hand off to
+  // a shorter ease-out after the gesture ends.
+  const stops=new Map([['#top',0],['#woran',markStop],['#unfold',diagramStop],['#scenarios',1]]);
+  const durations=[2560,1800,1450];
+  function focusChapter(index) {
+    const destination=['.jump','.reveal-link','.notes button','.topics button'][index];
+    $(destination).focus({preventScroll:true});
+  }
+  let trip=null;
+  // Native scroll owns the gesture. After the last wheel/momentum event,
+  // finish the partial chapter from the rendered pose, not the raw scrollbar.
+  let settleTimer=0, gesture=null, pressed=false, touching=false;
+  function clearSettle() {
+    clearTimeout(settleTimer);
+    settleTimer=0;
+    gesture=null;
+  }
+  function canSettle(y) {
+    return !simple && !trip && !obscured && !document.hidden && journey>0 && y>0 && y<journey;
+  }
+  function planSettle(from=scrollY) {
+    clearTimeout(settleTimer);
+    settleTimer=0;
+    const y=scrollY, step=journey/3;
+    if (!canSettle(y) || Math.abs(y-Math.round(y/step)*step)<.9) {
+      gesture=null;
+      return;
+    }
+    // Keep the turning point so a deliberate reversal beats the prior fling.
+    // Small trackpad tails do not get to change the intended direction.
+    if (!gesture) gesture={origin:from,peak:from,dir:0};
+    const g=gesture;
+    const threshold=Math.min(80,step*.11);
+    if (!g.dir && y!==g.origin) g.dir=Math.sign(y-g.origin);
+    if ((y-g.peak)*g.dir>0) g.peak=y;
+    else if ((g.peak-y)*g.dir>=threshold) {
+      g.origin=g.peak;
+      g.peak=y;
+      g.dir=-g.dir;
+    }
+    if (!pressed && !touching && !drag?.active) settleTimer=setTimeout(settle,115);
+  }
+  function settle() {
+    const g=gesture;
+    clearSettle();
+    const y=scrollY;
+    if (!g || !canSettle(y) || pressed || touching || drag?.active) return;
+    // A compositor scroll may already be ahead of the last main-thread event.
+    if (Math.abs(y-previousY)>.9) { measure(); return; }
+    const step=journey/3, at=y/step, dir=g.dir;
+    let index=Math.round(at);
+    const threshold=Math.min(80,step*.11);
+    if (dir && Math.abs(y-g.origin)>=threshold) {
+      const base=dir>0 ? Math.floor(at) : Math.ceil(at);
+      // A full movement past a chapter plus a tiny overshoot is still one stop.
+      const crossed=(base*step-g.origin)*dir>1;
+      if (Math.abs(y-base*step)>=(crossed ? step*.32 : threshold)) index=base+dir;
+    }
+    const end=index/3;
+    const span=end-progress;
+    const dist=Math.abs(span)*3;
+    const leg=Math.min(2,Math.floor((at+index)*.5));
+    const duration=Math.min(2280,175+[2110,1540,1110][leg]*dist);
+    // Match the tail of the existing exponential follow, then decelerate
+    // into the stop. Separate document and visual starts avoid a scroll jump.
+    const speed=dist<.001 ? 0 : Math.max(0,Math.min(1.7,(target-progress)*duration/(followTime()*span)));
+    // Start from the last rendered pose's time. The timer can fire just
+    // before the next refresh, which otherwise repeats that pose for a beat.
+    const last=Math.max(previous,performance.now()-frameMs*(paced ? 2 : 1));
+    trip={settling:true,from:progress,scrollFrom:y/journey,to:end,index,
+          duration,speed,elapsed:0,last};
+    prime(end);
+    redraw();
+  }
+  // These are the steepest sections of the scroll-to-frame mappings in draw().
+  // One gesture and the automatic finish must use the same assembly speed.
+  const rates=[60*.365/.162,67/.724,44/.696];
+  function advancePose(desired,dt) {
+    const delta=desired-progress;
+    if (!delta || scrollY>journey+1) return desired;
+    const part=Math.min(2,Math.max(0,Math.floor(3*progress+(delta<0 ? -.00001 : 0))));
+    const rate=rates[part];
+    // Catch up sooner when intentionally traversing multiple chapters.
+    const finishing=trip?.settling && Math.abs(trip.from-trip.to)<.38;
+    const crossing=Math.abs(delta)>.35;
+    const assembling=part===0 && !crossing;
+    const poses=assembling ? Math.min(paced ? 2 : 1,dt/frameMs) :
+      Math.min(2,Math.max(.40,dt*(finishing ? .060 : .088)));
+    const step=poses*(crossing ? 2 : 1)/(rate*3);
+    return Math.abs(delta)<=step ? desired : progress+Math.sign(delta)*step;
+  }
+  // If the decoder is one surface behind, let it present that surface before
+  // asking for another. Never wait on a failed, hidden or still downloading file.
+  let frameWait=0;
+  function awaitingPose(now) {
+    const at=progress*3;
+    const active=at>.048 && at<.508 ? book :
+      (at>=.508 && at<.849 || at>1.064 && at<1.788) ? one :
+      at>2.235 && at<2.94 ? two : null;
+    if (!active || !active.pending || active.surface.hidden) { frameWait=0; return false; }
+    if (!frameWait) frameWait=now;
+    return now-frameWait<80;
+  }
+  function advanceSettle(now) {
+    const s=trip;
+    const dt=Math.min(34,Math.max(0,now-s.last));
+    s.elapsed+=dt;
+    s.last=now;
+    const t=clamp(s.elapsed/s.duration);
+    const pos=t*t*(3-2*t)+s.speed*t*(1-t)*(1-t);
+    progress=advancePose(t===1 ? s.to : blend(s.from,s.to,pos),dt);
+    const fraction=Math.abs(s.from-s.to)<.0001 ? pos : (progress-s.from)/(s.to-s.from);
+    target=blend(s.scrollFrom,s.to,clamp(fraction));
+    window.scrollTo({top:target*journey,behavior:'instant'});
+    if (t===1 && progress===s.to) {
+      progress=target=s.to;
+      trip=null;
+    }
+  }
+  function followTime() {
+    return 66+38*smooth(.52,.639,progress)*(1-smooth(.71,.8,progress));
+  }
+  function interrupt() {
+    clearSettle();
+    waitingSince=0;
+    stage.removeAttribute('aria-busy');
+    trip=null;
+  }
+  function playTo(event) {
+    const link=event.target.closest('a[href^="#"]');
+    if (!link || simple || event.defaultPrevented || event.button!==0 ||
+        event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (!exhibit.contains(link) && link.hash!=='#scenarios') return;
+    if (!stops.has(link.hash) || scrollY>journey+1) return;
+    event.preventDefault();
+    clearSettle();
+    const end=stops.get(link.hash);
+    const index=Math.round(end*3);
+    if (location.hash!==link.hash) history.pushState(null,'',link.hash);
+    const distance=Math.abs(progress-end)*3;
+    // The main navigation and numbered shortcuts should not force a visitor
+    // to replay unrelated chapters on the way to a specific destination.
+    if (distance>1.12 || distance<.006) {
+      interrupt();
+      progress=target=end;
+      window.scrollTo({top:end*journey,behavior:'instant'});
+      measure();
+      draw();
+      if (event.detail===0) focusChapter(index);
+      if (distance>1.12) stage.animate([{opacity:.45},{opacity:1}],{duration:270,easing:'ease-out'});
+      return;
+    }
+    const leg=Math.max(0,Math.min(2,Math.floor((progress+end)*1.5)));
+    trip={leg,from:progress,to:end,index,duration:Math.max(90,durations[leg]*distance),
+          ramp:leg===0 ? .12 : .14,elapsed:0,last:performance.now(),keyboard:event.detail===0};
+    prime([.08,.42,.69][leg]);
+    redraw();
+  }
+  function advanceTrip(now) {
+    const leg=trip;
+    // Limit lost time on a slow frame so the next frame cannot skip an act.
+    const limit=leg.leg===0 ? frameMs*(paced ? 2 : 1) : 24;
+    trip.elapsed+=Math.min(limit,Math.max(0,now-trip.last));
+    trip.last=now;
+    const t=clamp(trip.elapsed/leg.duration);
+    // Short acceleration and braking ramps preserve time for the actual
+    // assembly and release. A full ease-in-out would rush both at mid-travel.
+    // One assembly key per 60 Hz refresh in the constant-speed section.
+    const ramp=leg.ramp;
+    const edge=Math.min(t,1-t);
+    const distance=(edge<ramp ? edge*edge/(2*ramp) : edge-ramp/2)/(1-ramp);
+    progress=target=blend(leg.from,leg.to,t<.5 ? distance : 1-distance);
+    window.scrollTo({top:progress*journey,behavior:'instant'});
+    if (t<1) return;
+    if (trip.keyboard) focusChapter(leg.index);
+    interrupt();
+  }
+  document.addEventListener('click',playTo);
+  // Never prevent a wheel, touch, key or scrollbar default. Any new gesture
+  // can interrupt both kinds of travel, even in the first or last few frames.
+  function takeOver(e) {
+    if (e.type==='wheel' && e.ctrlKey) return;
+    if (trip) interrupt();
+    planSettle(previousY);
+  }
+  const passiveCapture={passive:true,capture:true};
+  for (const name of ['wheel','keydown','popstate','hashchange']) {
+    addEventListener(name,takeOver,passiveCapture);
+  }
+  addEventListener('pointerdown',e=>{
+    if (!e.isPrimary) return;
+    pressed=true;
+    takeOver(e);
+  },passiveCapture);
+  addEventListener('touchstart',e=>{
+    touching=true;
+    takeOver(e);
+  },passiveCapture);
+  for (const name of ['touchend','touchcancel']) {
+    addEventListener(name,e=>{
+      touching=e.touches.length>0;
+      if (!touching) planSettle();
+    },passiveCapture);
+  }
+  addEventListener('pagehide',interrupt);
+  // One buffer policy for mouse wheels, touch, timed clicks and settling.
+  // The old click-only check let scrolling advance the camera and typography
+  // while an incomplete group of H.264 frames was still on the wire.
+  let waitingSince=0;
+  function holdForMedia(now) {
+    const from=progress*3, to=(trip ? trip.to : target)*3;
+    const forward=to>from;
+    let hold=false;
+    if (Math.abs(to-from)<1.06 && scrollY<=journey+1 && to!==from) {
+      if (forward && from<.85 && to>.048) {
+        if (!bookMode || !started) prime(.08);
+        if (from<.048) {
+          hold=!book.buffered(67) || !one.buffered(7) || !book.hasPose;
+        } else if (from<.49) {
+          const n=24+Math.ceil(60*clamp((from*.365-.018)/.162));
+          hold=!book.buffered(Math.min(n+5,84));
+          if (from>.32) one.primePose?.();
+          if (from>.454) hold||=!one.buffered(15) || !one.hasPose;
+        } else {
+          hold=!one.buffered(Math.min(48,Math.ceil((from*.365-.18)*48/.1296)+5));
+        }
+      } else if (!forward && from<=1 && to<.85) {
+        if (!bookMode) prime(.08);
+        hold=!one.buffered(48) || (to<.51 && !book.ready);
+      } else if (forward && from>=1 && from<1.79 && to>1.05) {
+        if (from<1.065) {
+          one.primePose?.();
+          hold=!one.ready || !one.hasPose;
+        }
+        if (from>1.45) middle.primePose?.();
+      } else if (forward && from>=2 && from<2.24 && to>2.23) {
+        if (!rowMode) prime(.8);
+        hold=!two.ready;
+      }
+    }
+    if (hold) {
+      if (!waitingSince) waitingSince=now;
+      if (now-waitingSince<4600) {
+        if (now-waitingSince>140 && !stage.hasAttribute('aria-busy')) stage.setAttribute('aria-busy','true');
+        return true;
+      }
+    } else waitingSince=0;
+    if (stage.hasAttribute('aria-busy')) stage.removeAttribute('aria-busy');
+    return false;
+  }
+  function tick(now) {
+    timer=0;
+    if (!simple && !obscured && deferLogoFrame(now,now-previous)) {
+      redraw();
+      return;
+    }
+    const dt=Math.min(34,Math.max(5,now-previous));
+    previous=now;
+    if (!simple && !obscured && (trip || target!==progress) && (holdForMedia(now) || awaitingPose(now))) {
+      if (trip) trip.last=now;
+      nextFrame=0;
+      redraw();
+      return;
+    }
+    const restingDiagram=!trip && target===progress && Math.abs(progress-diagramStop)<.001;
+    const rest=!trip && progress===0 && target===0 && reading() && !book.surface.hidden;
+    if (reading()) sway+=dt*.00118;
+    const easing=followTime();
+    if (simple) progress=target;
+    else if (trip?.settling) advanceSettle(now);
+    else if (trip) advanceTrip(now);
+    else progress=advancePose(blend(progress,target,1-Math.exp(-dt/easing)),dt);
+    if (!trip && Math.abs(progress-target)<.0007) progress=target;
+    view=blend(view,viewGoal,1-Math.exp(-dt/104));
+    if (Math.abs(viewGoal-view)<.003) view=viewGoal;
+    if (floating()) {
+      phase+=dt*.00104;
+      pointerX=blend(pointerX,aimX,1-Math.exp(-dt/246));
+      pointerY=blend(pointerY,aimY,1-Math.exp(-dt/246));
+    }
+    // During reading only the opening plate needs to be drawn.
+    if (rest) printPage(0,0,0,firstX,firstY,firstW);
+    else draw(restingDiagram);
+    if (trip || reading() || target!==progress || view!==viewGoal || floating()) redraw();
+  }
+  function redraw() {
+    if (!timer && !document.hidden) timer=requestAnimationFrame(tick);
+  }
+  // The wheel and vertical touch scrolling stay native. Horizontal drags scrub
+  // the same document, so returning to an earlier pose never loses the scroll.
+  let drag=null, ignoreClick=false;
+  explore.addEventListener('pointerdown',e=>{
+    if (simple || e.button!==0 || !e.isPrimary) return;
+    ignoreClick=false;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,scroll:scrollY,active:false};
+  });
+  window.addEventListener('pointermove',e=>{
+    if (simple) return;
+    if (drag && drag.id===e.pointerId) {
+      const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+      if (!drag.active && Math.abs(dy)>Math.abs(dx) && Math.abs(dy)>6) { drag=null; return; }
+      if (!drag.active && Math.abs(dx)<7) return;
+      if (!drag.active) {
+        drag.active=true;
+        explore.setPointerCapture(e.pointerId);
+      }
+      const fraction=drag.scroll/journey;
+      const delta=(fraction<.025 ? Math.abs(dx) : dx)/Math.min(w*.69,720);
+      window.scrollTo({top:clamp(fraction+delta)*journey,behavior:'instant'});
+      return;
+    }
+    if (e.pointerType==='mouse' && floating()) {
+      aimX=clamp(e.clientX/w)*2-1;
+      aimY=clamp(e.clientY/h)*2-1;
+    }
+    if (e.pointerType==='mouse' && target<.008) {
+      viewGoal=clamp(e.clientX/w)*2-1;
+      redraw();
+    }
+  },{passive:true});
+  function release(e) {
+    if (e.isPrimary) pressed=false;
+    if (drag?.id===e.pointerId) {
+      ignoreClick=drag.active;
+      drag=null;
+    }
+    planSettle();
+    redraw();
+  }
+  window.addEventListener('pointerup',release);
+  window.addEventListener('pointercancel',release);
+  window.addEventListener('blur',()=>{pressed=touching=false;drag=null;planSettle();redraw();});
+  explore.addEventListener('dragstart',e=>e.preventDefault());
+  explore.addEventListener('click',e=>{ if(ignoreClick && e.detail) e.preventDefault(); ignoreClick=false; });
+  document.documentElement.addEventListener('pointerleave',()=>{aimX=aimY=viewGoal=0;redraw();});
+  addEventListener('scroll',measure,{passive:true});
+  addEventListener('resize',()=>layout(true));
+  addEventListener('pageshow',()=>layout());
+  reduced.addEventListener('change',()=>setup());
+  tiny.addEventListener('change',()=>setup());
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden) { pressed=touching=false;drag=null;showLight(0); interrupt(); cancelAnimationFrame(timer); timer=0; }
+    else layout(true);
+  });
+  setup();
+  document.fonts.ready.then(()=>layout(true));
+  const reveal = new IntersectionObserver(entries=>{
+    for (const entry of entries) if(entry.isIntersecting) {
+      entry.target.classList.add('in-view');
+      reveal.unobserve(entry.target);
+    }
+  }, {threshold:.1});
+  reveal.observe($('.team'));
+
+  const ideas = [
+    {
+      "name": "订单进度总要催",
+      "q": "一张订单，卡在哪一步？",
+      "steps": [
+        "跟着一张订单走一遍，从接单、备货到发货，记下每一步谁接手、什么时候该提醒。",
+        "订单进度页、待办清单和超时提醒。销售看进度，仓库只看自己要处理的单。",
+        "拿一笔改过交期的订单试跑。销售能查到最新时间，仓库收到新提醒，原来的提醒也要撤回。"
+      ],
+      "kind": "订单跟进",
+      "placeholder": "现在订单记录在哪里？最容易耽误的是哪一步？"
+    },
+    {
+      "name": "几张报表对不上",
+      "q": "同一天的销售额，为什么有两个数？",
+      "steps": [
+        "选一天的订单、退款和财务流水，逐笔核对。先弄清各张表按下单时间、收款时间还是结算时间统计。",
+        "一份指标说明和一张对账表。点开差额就能看到对应的订单和差异原因。",
+        "找一笔跨月退款，分别查两个自然月。业务和财务能从月报追到同一笔流水，解释两边相差的金额。"
+      ],
+      "kind": "数据对账",
+      "placeholder": "哪两份报表对不上？目前你们怎么查找差异？"
+    },
+    {
+      "name": "客服总在重复答",
+      "q": "常见问题，能交给 AI 答吗？",
+      "steps": [
+        "选一类高频问题，比如退换货。整理当前有效的政策，标出需要人工判断的例外。",
+        "一个供客服试用的问答助手。每条建议附上原文出处，查不到依据时转给同事确认。",
+        "用政策更新前后的问题分别测试。助手要引用现行条款，对超出规则的情况保留给人工处理。"
+      ],
+      "kind": "AI 客服助手",
+      "placeholder": "客服最常重复回答哪类问题？答案平时存在哪里？"
+    },
+    {
+      "name": "产品卖点讲不清",
+      "q": "客户打开网站，能看懂产品吗？",
+      "steps": [
+        "先听一遍销售怎么回答客户最常问的问题。用一个使用场景说明产品帮谁解决了什么麻烦。",
+        "一版可点击的产品页原型和一段产品演示分镜，串起使用情境、关键操作和咨询入口。",
+        "请第一次接触产品的人看完页面，合上电脑说出产品适合谁、能做什么，再试着找到咨询入口。"
+      ],
+      "kind": "网站与产品表达",
+      "placeholder": "想重点介绍哪款产品？客户了解产品时最常问什么？"
+    }
+  ];
+  const plan = $('#proposal');
+  all('[data-option]').forEach(button => button.addEventListener('click', () => {
+    const idea = ideas[button.dataset.option];
+    $('#situation').textContent = idea.q;
+    all('dd',plan).forEach((line, i) => { line.textContent = idea.steps[i]; });
+    const action = $('a',plan);
+    action.dataset.service = idea.kind + ' · ' + idea.name;
+    action.dataset.prompt = idea.placeholder;
+    plan.showModal();
+    plan.scrollTop = 0;
+  }));
+
+  const form = $('#inquiry');
+  const submit = $('button[type="submit"]',form);
+  const status = $('#status');
+  const choice = $('#selection');
+  const draft = $('#draft');
+  const content = $('textarea',draft);
+  const copyResult = $('.copy-result',draft);
+  const buttonLabel = submit.querySelector("span").textContent;
+  const live = false;
+  if (!live) submit.querySelector("span").textContent = '生成需求单（本地预览）';
+  const problem = form.elements.namedItem('problem');
+  const defaultPrompt = problem.placeholder;
+  function selectService(name = '', prompt = defaultPrompt) {
+    problem.placeholder = prompt;
+    choice.hidden = !name;
+    $('span',choice).textContent = name;
+    status.textContent = '';
+  }
+  all('[data-service]').forEach(a => a.addEventListener('click', () => selectService(a.dataset.service, a.dataset.prompt)));
+  $('button',choice).addEventListener('click', () => {
+    selectService();
+    form.elements.namedItem('name').focus();
+  });
+  form.addEventListener('input', event => {
+    const field = event.target;
+    field.setCustomValidity(field.required && field.value && !field.value.trim() ? '请填写有效内容' : '');
+    status.textContent = '';
+  });
+
+  // 本地预览只把本次输入显示在内存里，不写入存储、不发送网络请求。
+  function preview(data) {
+    const labels = { name:'称呼', company:'公司 / 品牌', contact:'联系方式', problem:'需求描述', timeline:'预计项目启动时间', budget:'预算范围' };
+    content.value = Object.entries(labels).filter(([k]) => data[k])
+      .map(([k,label]) => label + '　' + data[k]).join('\n\n');
+    copyResult.textContent = '';
+    draft.showModal();
+  }
+  draft.addEventListener('close', () => { content.value = ''; });
+  $('#copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(content.value);
+      copyResult.textContent = '需求单已复制。';
+    } catch {
+      content.focus();
+      content.select();
+      copyResult.textContent = '已选中需求单，请使用系统复制功能。';
+    }
+  });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    const data = {};
+    for (const [key,value] of new FormData(form)) data[key] = value.trim();
+    if (data.website) return;
+    if (!data.timeline) data.timeline = '暂无明确时间';
+    if (!choice.hidden) data.problem = '【' + $('span',choice).textContent + '】' + data.problem;
+    if (!live) return preview(data);
+
+    // 仅部署在官网域名下才使用其原有的同源接口。
+    const abort = new AbortController();
+    const timer = setTimeout(() => abort.abort(), 15000);
+    const fields = all('input,select,textarea,button',form);
+    fields.forEach(node => { node.disabled = true; });
+    submit.querySelector("span").textContent = '提交中…';
+    status.classList.remove('error');
+    status.textContent = '';
+    try {
+      const response = await fetch('/api/contact', {
+        method:'POST', credentials:'omit', redirect:'error', signal:abort.signal,
+        headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)
+      });
+      const result = await response.json();
+      if (response.status !== 200 || result.ok !== true) throw new Error();
+      form.reset();
+      selectService();
+      status.textContent = '已收到您的需求，我们会在 ' + $('#response-time').textContent + '与您联系。';
+    } catch {
+      status.classList.add('error');
+      status.textContent = '暂时无法确认提交结果，已保留填写内容。请稍后重试。';
+    } finally {
+      clearTimeout(timer);
+      submit.querySelector("span").textContent = buttonLabel;
+      fields.forEach(node => { node.disabled = false; });
+    }
+  });
+})();
+
+</script>
+</body>
+</html>
