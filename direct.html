@@ -91,11 +91,11 @@ summary::-webkit-details-marker { display:none; }
 .service-name { font-size:clamp(18px,1.54vw,24px); font-weight:510; }
 .tags { font-size:14px; color:var(--muted); }
 .tags span { white-space:nowrap; }
-.switch { width:32px; height:32px; display:grid; place-items:center; justify-self:end; border-radius:50%; transition:background .28s; }
-.switch::before,.switch::after { content:""; width:17px; height:1.5px; background:currentColor; grid-area:1/1; transition:transform .32s var(--ease); }
-.switch::after { transform:rotate(90deg); }
-[open] .switch { background:var(--gold); }
-[open] .switch::after { transform:rotate(0); }
+.switch { width:34px; height:34px; display:grid; place-items:center; justify-self:end; border:1px solid #bdc8d3; border-radius:50%; transition:color .22s,background .22s,border-color .22s; }
+.switch svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; }
+.switch path:last-child { transform-origin:center; transition:transform .32s var(--ease),opacity .22s; }
+summary:focus-visible .switch,details[open] .switch { background:var(--ink); border-color:var(--ink); color:#ffaf68; }
+details[open] .switch path:last-child { transform:scaleY(0); opacity:0; }
 .expanded { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-left:calc(7% + 7px); padding-bottom:32px; }
 .expanded p { max-width:39em; color:var(--muted); font-size:15px; }
 .inquire { font-size:14px; font-weight:550; flex:none; gap:12px; padding-block:7px; border-bottom:1px solid; }
@@ -119,30 +119,43 @@ summary::-webkit-details-marker { display:none; }
 
 
 /* Contact */
-.contact-body { display:grid; grid-template-columns:.78fr 1fr; gap:10%; }
-.contact-copy h2 { margin-bottom:20px; }
-.contact-copy { font-size:16px; }
-.contact-copy p,.contact-copy dt { color: var(--sub); }
-.contact-copy dl { margin-top:36px; font-size: .92em; }
-.contact-copy dl>div { display: grid; grid-template-columns: 6.8em 1fr; padding-block: 15px; line-height: 1.7; border-top: 1px solid var(--line); }
-form { scroll-margin-top: 36px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 30px; row-gap: 26px; }
-form h3 { font-size: 21px; margin-bottom: 4px; }
-form .wide,form h3,#selection { grid-column: 1/-1; }
-#selection { display: flex; align-items: center; gap: 14px; justify-self: start; padding: 8px 12px 8px 16px; font-size: 14px; color: var(--gold); background: #f0d29f10; }
-#selection button { display: grid; place-items: center; width: 26px; height: 26px; }
-label { display: block; font-size:15px; line-height: 1.8; }
-label em { color: var(--gold); }
-input:not([type="radio"]):not([type="range"]),textarea,select { display: block; width: 100%; margin: 3px 0 0; color: var(--text); background: none; border: none; border-radius: 0; border-bottom: 1px solid #ffffff45; font-size: inherit; line-height: 1.7; padding: 11px 0 14px; transition: border-color .25s; }
-input::placeholder,textarea::placeholder,select:has(option[value=""]:checked) { color: #a4afbc; opacity: 1; }
-textarea { resize: vertical; min-height: 96px; }
-select option { background: #152231; color: var(--white); }
-input:focus,textarea:focus,select:focus { outline: 0; border-color: var(--gold); }
-button[type="submit"] { margin-top: 8px; min-height:52px; font-size:16px; }
+.contact-body { display:flex; align-items:center; justify-content:space-between; gap:6%; }
+.contact-copy h2 { font-size:clamp(36px,4vw,64px); letter-spacing:.01em; margin-bottom:16px; }
+.contact-copy h2::after,#invitation::after { content:""; display:inline-block; width:.18em; height:.18em; background:var(--gold); margin-left:.14em; }
+.contact-copy p,.contact-action p { color:var(--sub); text-wrap:pretty; }
+.contact-action { flex:none; text-align:center; }
+.contact-action .pill { min-height:54px; font-size:16px; padding:0 28px; gap:26px; }
+.contact-action .icon { width:20px; }
+.contact-action p { font-size:13px; margin-top:12px; }
+#contact-dialog { --gutter:clamp(20px,4vw,40px); width:min(680px,92vw); color:var(--ink); background:#f8fafc; border:0; border-radius:14px; box-shadow:0 24px 84px #05122538; scroll-padding-top:94px; }
+#contact-dialog::backdrop { background:rgb(11 25 41 / 55%); backdrop-filter:none; }
+#contact-dialog .dialog-bar { padding:24px var(--gutter) 20px; }
+#invitation { font-size:clamp(22px,2.3vw,29px); letter-spacing:.02em; }
+#contact-dialog .close { border-color:#c1cbd4; }
+#inquiry,.optional>div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 26px; }
+#inquiry { padding:4px var(--gutter) 26px; }
+.optional summary { display:flex; justify-content:space-between; align-items:center; min-height:44px; padding:0; font-size:14px; color:var(--muted); }
+.optional .switch { width:28px; height:28px; }
+.optional .switch svg { width:18px; height:18px; }
+.optional>div { margin-top:15px; }
+#inquiry .wide,#selection { grid-column:1/-1; }
+#selection { display:flex; align-items:center; gap:12px; padding:8px 10px 8px 16px; background:#e9eff4; border-left:3px solid var(--gold); font-size:14px; color:var(--muted); }
+#selection span { flex:1; color:var(--ink); font-weight:540; }
+#selection button { display:grid; place-items:center; width:32px; height:32px; }
+#selection .icon { width:16px; }
+label { display:block; font-size:14px; font-weight:520; line-height:1.6; }
+label em { color:#bf5009; }
+#inquiry :is(input,textarea,select) { display:block; width:100%; padding:8px 0 10px; margin:0; color:var(--ink); background:none; border:0; border-radius:0; border-bottom:1px solid #c4cfd8; font-size:15px; line-height:1.6; transition:border-color .25s; }
+#inquiry :is(input,textarea)::placeholder,#inquiry select:has(option[value=""]:checked) { color:#657487; opacity:1; }
+textarea { resize:vertical; min-height:86px; }
+#inquiry select option { background:white; color:var(--ink); }
+#inquiry :is(input,textarea,select):focus { outline:0; border-color:#c15c15; box-shadow:0 1px #c15c15; }
+button[type="submit"] { margin-top:6px; min-height:50px; font-size:16px; }
 button:disabled { opacity: .6; cursor: wait; }
-#status { color: var(--gold); }
+#status { color:#20604e; }
 #status:empty,.copy-result:empty { display: none; }
-#status.error { color: #ffb49d; }
-.privacy { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; color: var(--sub); margin-top: -9px; }
+#status.error { color:#a33513; }
+.privacy { display:flex; align-items:center; justify-content:center; gap:8px; font-size:13px; color:var(--muted); margin-top:-9px; }
 .privacy .icon { width: 15px; }
 
 /* Colophon */
@@ -199,7 +212,9 @@ dialog[open] { animation: rise .38s var(--ease); }
   .team article:hover img { transform:translateY(-5px); }
   .jump:hover .icon,.reveal-link:hover .icon { transform:translateY(3px); }
   .topics button:hover::after,.bar nav a:hover::after { transform:scaleX(1); }
-  .pill:hover,.round:hover,summary:hover .switch { background:var(--gold); color:var(--ink); border-color:var(--gold); }
+  .pill:hover,.round:hover { background:var(--gold); color:var(--ink); border-color:var(--gold); }
+  summary:hover .switch { background:var(--ink); color:#ffaf68; border-color:var(--ink); }
+  .contact-action .pill:hover .icon { transform:translate(2px,-2px); }
   .pill.fill:hover { background:#ffae64; }
   footer nav a:hover,.legal a:not(.back):hover { color:var(--gold); }
   .plan .close:hover { color:var(--ink); text-decoration:underline; }
@@ -212,7 +227,6 @@ dialog[open] { animation: rise .38s var(--ease); }
   .tags { font-size:13px; }
   .pledges,.team { column-gap:3%; }
   .pledges h3 { font-size:18px; }
-  .contact-body { gap:6%; }
   .signoff { display:none; }
   .footer-main { grid-template-columns:1.4fr 1fr 1fr; }
 }
@@ -230,9 +244,6 @@ dialog[open] { animation: rise .38s var(--ease); }
   .section-head { display:block; }
   .section-head p { margin-top:14px; }
   .pledges,.team { grid-template-columns:repeat(2,1fr); gap:34px 7%; }
-  .contact-body { grid-template-columns:1fr; gap:55px; }
-  .contact-copy dl { margin-top:20px; }
-  form { order:-1; }
 }
 
 @media (max-width:760px) {
@@ -249,7 +260,7 @@ dialog[open] { animation: rise .38s var(--ease); }
   summary { grid-template-columns:26px 1fr 30px; padding-block:19px; }
   .service-name { font-size:17px; }
   .index { font-size:11px; }
-  .switch { grid-area:1/3; }
+  .switch { grid-area:1/3; width:30px; height:30px; }
   .tags { grid-area:2/2/3/4; font-size:12px; line-height:1.85; }
   .expanded { display:block; margin-left:33px; padding-bottom:24px; }
   .expanded p { font-size:14px; }
@@ -268,11 +279,12 @@ dialog[open] { animation: rise .38s var(--ease); }
   .team .role { font-size:12px; }
   .team img { width:min(104px,100%); margin:0 0 10px -8%; }
   .team { gap:24px 6%; margin-top:28px; }
+  .contact-body { flex-direction:column; gap:26px; align-items:flex-start; }
   .contact-copy { font-size:15px; }
-  form { row-gap:20px; column-gap:16px; scroll-margin-top:22px; }
-  form h3 { font-size:20px; }
-  label { font-size:14px; }
-  input:not([type="radio"]):not([type="range"]),textarea,select { font-size:16px; }
+  .contact-action .pill { min-height:48px; padding-inline:22px; gap:18px; font-size:15px; }
+  #contact-dialog .dialog-bar { padding-block:14px; }
+  #inquiry,.optional>div { gap:17px 16px; }
+  #inquiry :is(input,textarea,select) { font-size:16px; }
   #selection { font-size:13px; gap:8px; }
   #selection button { flex:none; }
   .privacy { font-size:12px; }
@@ -291,7 +303,7 @@ dialog[open] { animation: rise .38s var(--ease); }
   #draft { padding:6px 20px 24px; }
   #draft .pill { padding-inline:14px; min-width:0; }
 }
-@media (max-width:475px) {
+@media (max-width:540px) {
   form label { grid-column:1/-1; }
 }
 @media (max-width:370px) {
@@ -349,6 +361,24 @@ dialog[open] { animation: rise .38s var(--ease); }
 .distribution {
   opacity:0; aspect-ratio:2.4;
   mask:url("assets/columns-edge.png?v=d0fec72aa841") 0 0 / 800% 800% no-repeat;
+}
+/* Camera crops from encode_scenarios.py. Shadows stay on the plate.
+   The inner transform handles selection independently of the idle cycle. */
+.scene-parts { position:absolute; inset:0; z-index:1; pointer-events:none; }
+.scene-unit { position:absolute; top:25.625%; width:16.666667%; aspect-ratio:1; margin-left:-8.333333%; }
+.scene-unit:nth-of-type(1) { left:12.5%; --cycle:5.8s; --delay:0s; }
+.scene-unit:nth-of-type(2) { left:37.5%; --cycle:6.3s; --delay:.28s; }
+.scene-unit:nth-of-type(3) { left:62.5%; --cycle:5.5s; --delay:.56s; }
+.scene-unit:nth-of-type(4) { left:87.5%; --cycle:6.8s; --delay:.84s; }
+.scene-unit>div { position:absolute; inset:0; transition:transform .55s var(--ease); }
+@media (prefers-reduced-motion:no-preference) {
+  .scene-unit { animation:suspend-piece var(--cycle) ease-in-out var(--delay) infinite paused; }
+  .scene-parts.in-view .scene-unit { animation-play-state:running; }
+  .simple .scene-parts.in-view .scene-unit,html:has(dialog[open]) .scene-parts.in-view .scene-unit { animation-play-state:paused; }
+  .scene-unit.lifted>div { transform:translateY(calc(-5.5% * var(--lift))) scale(calc(1 + .035 * var(--lift))); }
+  .scene-unit.lifted>div::after { content:""; position:absolute; inset:0; mask:var(--silhouette) center / contain no-repeat; background:linear-gradient(115deg,transparent 38%,#ffffff65 49%,transparent 60%) 100% 0 / 300% 100%; animation:glint .84s var(--ease) forwards; }
+  @keyframes suspend-piece { 50% { transform:translateY(calc(-3.6% * var(--lift))); } }
+  @keyframes glint { to { background-position:0 0; } }
 }
 /* The 3D punctuation is in the camera plate. Type remains selectable HTML.
    The layout unit is the width of the typeset page, before the camera bleed. */
@@ -514,9 +544,12 @@ h1 i { font-style:normal; margin-right:-.28em; }
 .choice-type { font-size:13px; color:#526172; letter-spacing:.02em; }
 .choice-title { display:flex; align-items:center; gap:12px; margin-top:10px; font-size:clamp(17px,1.37vw,22px); font-weight:550; white-space:nowrap; border-bottom:2px solid transparent; padding-bottom:8px; transition:border-color .25s; }
 .choice-title .icon { width:17px; }
+.topics button:is(:focus-visible,:active) .choice-title { border-color:var(--gold); }
+.topics button:is(:focus-visible,:active) .icon { transform:translate(2px,-2px); }
 @media (hover:hover) {
   .jump:hover::before { transform:scaleX(1); }
   .topics button:hover .choice-title { border-color:var(--gold); }
+  .topics button:hover .icon { transform:translate(2px,-2px); }
   .wayfinding nav a:hover,.next:hover { color:#a44e10; }
 }
 
@@ -527,6 +560,10 @@ h1 i { font-style:normal; margin-right:-.28em; }
   .exhibit { --grid:min(100vw,max(360px,68svh)); --journey:calc(var(--screen) * 3); }
   .studio { background:radial-gradient(ellipse 89% 56% at 11% 35%,#fff 5%,transparent),linear-gradient(155deg,#f9fafc,#e9edf2 56%,#dde4ea); }
   .distribution { aspect-ratio:1; mask:linear-gradient(transparent,black 13% 88%,transparent),linear-gradient(to right,transparent,black 8% 92%,transparent); mask-size:100% 100%; mask-composite:intersect; }
+  .scene-unit { top:8.333333%; width:33.333333%; margin-left:-16.666667%; }
+  .scene-unit:nth-of-type(odd) { left:25%; }
+  .scene-unit:nth-of-type(even) { left:75%; }
+  .scene-unit:nth-of-type(n+3) { top:58.333333%; }
   .wayfinding { font-size:12px; }
   .wayfinding nav a { font-size:12px; }
   .wayfinding nav i { width:3.5vw; }
@@ -615,14 +652,14 @@ h1 i { font-style:normal; margin-right:-.28em; }
     <div class="wrap bar">
       <a class="brand" href="#top" aria-label="我然科技首页"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCI+DQo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0IDQpIHNjYWxlKDAuOTk5KSI+DQogIDxwYXRoIGQ9Ik0xLjE5IDI5LjM0TDE3LjQ1IDI5LjM0QzE4LjExIDI5LjM0IDE4LjY0IDI4LjgxIDE4LjY0IDI4LjE1TDE4LjY0IDE1LjUxQzE4LjY0IDE0Ljg1IDE4LjExIDE0LjMyIDE3LjQ1IDE0LjMyTDEuMTkgMTQuMzJDMC41MyAxNC4zMiAwIDE0Ljg1IDAgMTUuNTFMMCAyOC4xNUMwIDI4LjgxIDAuNTMgMjkuMzQgMS4xOSAyOS4zNFoiIGZpbGw9IiMxNTE1MTMiLz4NCiAgPHBhdGggZD0iTTQ3LjEgNzAuOUw0Ny4xIDU3LjA3TDQ3LjEgNTAuNzJMNDcuMSAzNi44OUM0Ny4xIDM2LjIzIDQ2LjU3IDM1LjcgNDUuOTEgMzUuN0wyNi4xOCAzNS43QzI1LjUzIDM1LjcgMjQuOTkgMzYuMjMgMjQuOTkgMzYuODlMMjQuOTkgNDkuNTNDMjQuOTkgNTAuMTggMjUuNTMgNTAuNzIgMjYuMTggNTAuNzJMMzkuNTUgNTAuNzJDNDAuMjEgNTAuNzIgNDAuNzQgNTEuMjUgNDAuNzQgNTEuOTFMNDAuNzQgNTUuODhDNDAuNzQgNTYuNTQgNDAuMjEgNTcuMDcgMzkuNTUgNTcuMDdMMjYuMTggNTcuMDdDMjUuNTMgNTcuMDcgMjQuOTkgNTcuNiAyNC45OSA1OC4yNkwyNC45OSA3MC45QzI0Ljk5IDcxLjU2IDI1LjUzIDcyLjA5IDI2LjE4IDcyLjA5TDQ1LjkxIDcyLjA5QzQ2LjU3IDcyLjA5IDQ3LjEgNzEuNTYgNDcuMSA3MC45WiIgZmlsbD0iIzE1MTUxMyIvPg0KICA8cGF0aCBkPSJNMS4xOSA3Ljk2TDM5LjU1IDcuOTZDNDAuMjEgNy45NiA0MC43NCA4LjUgNDAuNzQgOS4xNUw0MC43NCAxMy4xM0M0MC43NCAxMy43OSA0MC4yMSAxNC4zMiAzOS41NSAxNC4zMkwyNi4xOCAxNC4zMkMyNS41MyAxNC4zMiAyNC45OSAxNC44NSAyNC45OSAxNS41MUwyNC45OSAyOC4xNUMyNC45OSAyOC44MSAyNS41MyAyOS4zNCAyNi4xOCAyOS4zNEw0NS45MSAyOS4zNEM0Ni41NyAyOS4zNCA0Ny4xIDI4LjgxIDQ3LjEgMjguMTVMNDcuMSA5LjE1QzQ3LjEgOC41IDQ3LjYzIDcuOTYgNDguMjkgNy45Nkw1Mi4yNiA3Ljk2QzUyLjkyIDcuOTYgNTMuNDUgOC41IDUzLjQ1IDkuMTVMNTMuNDUgMjguMTVDNTMuNDUgMjguODEgNTMuOTkgMjkuMzQgNTQuNjQgMjkuMzRMNzAuOSAyOS4zNEM3MS41NiAyOS4zNCA3Mi4wOSAyOC44MSA3Mi4wOSAyOC4xNUw3Mi4wOSAxNS41MUM3Mi4wOSAxNC44NSA3MS41NiAxNC4zMiA3MC45IDE0LjMyTDYxIDE0LjMyQzYwLjM0IDE0LjMyIDU5LjgxIDEzLjc5IDU5LjgxIDEzLjEzTDU5LjgxIDkuMTVDNTkuODEgOC41IDYwLjM0IDcuOTYgNjEgNy45Nkw3MC45IDcuOTZDNzEuNTYgNy45NiA3Mi4wOSA3LjQzIDcyLjA5IDYuNzdMNzIuMDkgMS4xOUM3Mi4wOSAwLjUzIDcxLjU2IDAgNzAuOSAwTDEuMTkgMEMwLjUzIDAgMCAwLjUzIDAgMS4xOUwwIDYuNzdDMCA3LjQzIDAuNTMgNy45NiAxLjE5IDcuOTZaIiBmaWxsPSIjMTUxNTEzIi8+DQogIDxwYXRoIGQ9Ik0xLjE5IDUwLjcyTDE3LjQ1IDUwLjcyQzE4LjExIDUwLjcyIDE4LjY0IDUwLjE4IDE4LjY0IDQ5LjUzTDE4LjY0IDM2Ljg5QzE4LjY0IDM2LjIzIDE4LjExIDM1LjcgMTcuNDUgMzUuN0wxLjE5IDM1LjdDMC41MyAzNS43IDAgMzYuMjMgMCAzNi44OUwwIDQ5LjUzQzAgNTAuMTggMC41MyA1MC43MiAxLjE5IDUwLjcyWiIgZmlsbD0iIzE1MTUxMyIvPg0KICA8cGF0aCBkPSJNNzAuOSAzNS43TDU0LjY0IDM1LjdDNTMuOTkgMzUuNyA1My40NSAzNi4yMyA1My40NSAzNi44OUw1My40NSA0OS41M0M1My40NSA1MC4xOCA1My45OSA1MC43MiA1NC42NCA1MC43Mkw3MC45IDUwLjcyQzcxLjU2IDUwLjcyIDcyLjA5IDUwLjE4IDcyLjA5IDQ5LjUzTDcyLjA5IDM2Ljg5QzcyLjA5IDM2LjIzIDcxLjU2IDM1LjcgNzAuOSAzNS43WiIgZmlsbD0iIzE1MTUxMyIvPg0KICA8cGF0aCBkPSJNNzIuMDkgNzAuOUw3Mi4wOSA1OC4yNkM3Mi4wOSA1Ny42IDcxLjU2IDU3LjA3IDcwLjkgNTcuMDdMNTQuNjQgNTcuMDdDNTMuOTkgNTcuMDcgNTMuNDUgNTcuNiA1My40NSA1OC4yNkw1My40NSA3MC45QzUzLjQ1IDcxLjU2IDUzLjk5IDcyLjA5IDU0LjY0IDcyLjA5TDcwLjkgNzIuMDlDNzEuNTYgNzIuMDkgNzIuMDkgNzEuNTYgNzIuMDkgNzAuOVoiIGZpbGw9IiNGQkIwM0IiLz4NCiAgPHBhdGggZD0iTTEuMTkgNzIuMDlMMTcuNDUgNzIuMDlDMTguMTEgNzIuMDkgMTguNjQgNzEuNTYgMTguNjQgNzAuOUwxOC42NCA1OC4yNkMxOC42NCA1Ny42IDE4LjExIDU3LjA3IDE3LjQ1IDU3LjA3TDEuMTkgNTcuMDdDMC41MyA1Ny4wNyAwIDU3LjYgMCA1OC4yNkwwIDcwLjlDMCA3MS41NiAwLjUzIDcyLjA5IDEuMTkgNzIuMDlaIiBmaWxsPSIjMTUxNTEzIi8+DQo8L2c+DQo8L3N2Zz4NCg0KDQo=" width="44" height="44" alt=""><span>我然科技<small>WORAN TECH</small></span></a>
       <nav aria-label="主导航"><a href="#scenarios">业务场景</a><a href="#services">业务能力</a><a href="#about">关于我然</a><a href="#quality">品质承诺</a><a href="#team">团队</a></nav>
-      <a class="header-cta pill" href="#contact">聊聊项目 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+      <a class="header-cta pill" href="#inquiry" aria-haspopup="dialog" aria-controls="contact-dialog">聊聊项目 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
       <button id="burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="menu" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#menu-icon"/></svg></button>
     </div>
   </header>
   <dialog id="menu" aria-label="网站导航">
     <div class="wrap">
       <div class="bar"><a class="brand" href="#top" aria-label="我然科技首页"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCI+DQo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0IDQpIHNjYWxlKDAuOTk5KSI+DQogIDxwYXRoIGQ9Ik0xLjE5IDI5LjM0TDE3LjQ1IDI5LjM0QzE4LjExIDI5LjM0IDE4LjY0IDI4LjgxIDE4LjY0IDI4LjE1TDE4LjY0IDE1LjUxQzE4LjY0IDE0Ljg1IDE4LjExIDE0LjMyIDE3LjQ1IDE0LjMyTDEuMTkgMTQuMzJDMC41MyAxNC4zMiAwIDE0Ljg1IDAgMTUuNTFMMCAyOC4xNUMwIDI4LjgxIDAuNTMgMjkuMzQgMS4xOSAyOS4zNFoiIGZpbGw9IiNGNEYzRjEiLz4NCiAgPHBhdGggZD0iTTQ3LjEgNzAuOUw0Ny4xIDU3LjA3TDQ3LjEgNTAuNzJMNDcuMSAzNi44OUM0Ny4xIDM2LjIzIDQ2LjU3IDM1LjcgNDUuOTEgMzUuN0wyNi4xOCAzNS43QzI1LjUzIDM1LjcgMjQuOTkgMzYuMjMgMjQuOTkgMzYuODlMMjQuOTkgNDkuNTNDMjQuOTkgNTAuMTggMjUuNTMgNTAuNzIgMjYuMTggNTAuNzJMMzkuNTUgNTAuNzJDNDAuMjEgNTAuNzIgNDAuNzQgNTEuMjUgNDAuNzQgNTEuOTFMNDAuNzQgNTUuODhDNDAuNzQgNTYuNTQgNDAuMjEgNTcuMDcgMzkuNTUgNTcuMDdMMjYuMTggNTcuMDdDMjUuNTMgNTcuMDcgMjQuOTkgNTcuNiAyNC45OSA1OC4yNkwyNC45OSA3MC45QzI0Ljk5IDcxLjU2IDI1LjUzIDcyLjA5IDI2LjE4IDcyLjA5TDQ1LjkxIDcyLjA5QzQ2LjU3IDcyLjA5IDQ3LjEgNzEuNTYgNDcuMSA3MC45WiIgZmlsbD0iI0Y0RjNGMSIvPg0KICA8cGF0aCBkPSJNMS4xOSA3Ljk2TDM5LjU1IDcuOTZDNDAuMjEgNy45NiA0MC43NCA4LjUgNDAuNzQgOS4xNUw0MC43NCAxMy4xM0M0MC43NCAxMy43OSA0MC4yMSAxNC4zMiAzOS41NSAxNC4zMkwyNi4xOCAxNC4zMkMyNS41MyAxNC4zMiAyNC45OSAxNC44NSAyNC45OSAxNS41MUwyNC45OSAyOC4xNUMyNC45OSAyOC44MSAyNS41MyAyOS4zNCAyNi4xOCAyOS4zNEw0NS45MSAyOS4zNEM0Ni41NyAyOS4zNCA0Ny4xIDI4LjgxIDQ3LjEgMjguMTVMNDcuMSA5LjE1QzQ3LjEgOC41IDQ3LjYzIDcuOTYgNDguMjkgNy45Nkw1Mi4yNiA3Ljk2QzUyLjkyIDcuOTYgNTMuNDUgOC41IDUzLjQ1IDkuMTVMNTMuNDUgMjguMTVDNTMuNDUgMjguODEgNTMuOTkgMjkuMzQgNTQuNjQgMjkuMzRMNzAuOSAyOS4zNEM3MS41NiAyOS4zNCA3Mi4wOSAyOC44MSA3Mi4wOSAyOC4xNUw3Mi4wOSAxNS41MUM3Mi4wOSAxNC44NSA3MS41NiAxNC4zMiA3MC45IDE0LjMyTDYxIDE0LjMyQzYwLjM0IDE0LjMyIDU5LjgxIDEzLjc5IDU5LjgxIDEzLjEzTDU5LjgxIDkuMTVDNTkuODEgOC41IDYwLjM0IDcuOTYgNjEgNy45Nkw3MC45IDcuOTZDNzEuNTYgNy45NiA3Mi4wOSA3LjQzIDcyLjA5IDYuNzdMNzIuMDkgMS4xOUM3Mi4wOSAwLjUzIDcxLjU2IDAgNzAuOSAwTDEuMTkgMEMwLjUzIDAgMCAwLjUzIDAgMS4xOUwwIDYuNzdDMCA3LjQzIDAuNTMgNy45NiAxLjE5IDcuOTZaIiBmaWxsPSIjRjRGM0YxIi8+DQogIDxwYXRoIGQ9Ik0xLjE5IDUwLjcyTDE3LjQ1IDUwLjcyQzE4LjExIDUwLjcyIDE4LjY0IDUwLjE4IDE4LjY0IDQ5LjUzTDE4LjY0IDM2Ljg5QzE4LjY0IDM2LjIzIDE4LjExIDM1LjcgMTcuNDUgMzUuN0wxLjE5IDM1LjdDMC41MyAzNS43IDAgMzYuMjMgMCAzNi44OUwwIDQ5LjUzQzAgNTAuMTggMC41MyA1MC43MiAxLjE5IDUwLjcyWiIgZmlsbD0iI0Y0RjNGMSIvPg0KICA8cGF0aCBkPSJNNzAuOSAzNS43TDU0LjY0IDM1LjdDNTMuOTkgMzUuNyA1My40NSAzNi4yMyA1My40NSAzNi44OUw1My40NSA0OS41M0M1My40NSA1MC4xOCA1My45OSA1MC43MiA1NC42NCA1MC43Mkw3MC45IDUwLjcyQzcxLjU2IDUwLjcyIDcyLjA5IDUwLjE4IDcyLjA5IDQ5LjUzTDcyLjA5IDM2Ljg5QzcyLjA5IDM2LjIzIDcxLjU2IDM1LjcgNzAuOSAzNS43WiIgZmlsbD0iI0Y0RjNGMSIvPg0KICA8cGF0aCBkPSJNNzIuMDkgNzAuOUw3Mi4wOSA1OC4yNkM3Mi4wOSA1Ny42IDcxLjU2IDU3LjA3IDcwLjkgNTcuMDdMNTQuNjQgNTcuMDdDNTMuOTkgNTcuMDcgNTMuNDUgNTcuNiA1My40NSA1OC4yNkw1My40NSA3MC45QzUzLjQ1IDcxLjU2IDUzLjk5IDcyLjA5IDU0LjY0IDcyLjA5TDcwLjkgNzIuMDlDNzEuNTYgNzIuMDkgNzIuMDkgNzEuNTYgNzIuMDkgNzAuOVoiIGZpbGw9IiNGQkIwM0IiLz4NCiAgPHBhdGggZD0iTTEuMTkgNzIuMDlMMTcuNDUgNzIuMDlDMTguMTEgNzIuMDkgMTguNjQgNzEuNTYgMTguNjQgNzAuOUwxOC42NCA1OC4yNkMxOC42NCA1Ny42IDE4LjExIDU3LjA3IDE3LjQ1IDU3LjA3TDEuMTkgNTcuMDdDMC41MyA1Ny4wNyAwIDU3LjYgMCA1OC4yNkwwIDcwLjlDMCA3MS41NiAwLjUzIDcyLjA5IDEuMTkgNzIuMDlaIiBmaWxsPSIjRjRGM0YxIi8+DQo8L2c+DQo8L3N2Zz4NCg0K" width="44" height="44" alt=""><span>我然科技<small>WORAN TECH</small></span></a><button class="round close" type="button" aria-label="关闭菜单" autofocus><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button></div>
-      <nav><a href="#scenarios">业务场景</a><a href="#services">业务能力</a><a href="#about">关于我然</a><a href="#quality">品质承诺</a><a href="#team">团队</a><a href="#contact">聊聊项目 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a></nav>
+      <nav><a href="#scenarios">业务场景</a><a href="#services">业务能力</a><a href="#about">关于我然</a><a href="#quality">品质承诺</a><a href="#team">团队</a><a href="#inquiry" aria-haspopup="dialog" aria-controls="contact-dialog">聊聊项目 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a></nav>
     </div>
   </dialog>
 
@@ -683,6 +720,13 @@ h1 i { font-style:normal; margin-right:-.28em; }
               <source media="(max-width: 800px), (max-aspect-ratio: 1/1)" srcset="assets/square.webp?v=9cf35d7798c2">
               <img decoding="async" fetchpriority="low" src="assets/row.webp?v=77cb85dec86e" alt="">
             </picture>
+            <div class="scene-parts" hidden>
+              <img decoding="async" fetchpriority="low" data-wide="assets/direct/scene-row-floor.webp?v=7147d36e1afc" data-phone="assets/direct/scene-square-floor.webp?v=e2ae3c40b553" alt="">
+              <div class="scene-unit"><div><img decoding="async" fetchpriority="low" data-wide="assets/direct/scene-row-0.webp?v=f2e20043405a" data-phone="assets/direct/scene-square-0.webp?v=07cf3adf3148" alt=""></div></div>
+              <div class="scene-unit"><div><img decoding="async" fetchpriority="low" data-wide="assets/direct/scene-row-1.webp?v=d18e59d6bfeb" data-phone="assets/direct/scene-square-1.webp?v=cea3f41a1bc2" alt=""></div></div>
+              <div class="scene-unit"><div><img decoding="async" fetchpriority="low" data-wide="assets/direct/scene-row-2.webp?v=b0ca3779871a" data-phone="assets/direct/scene-square-2.webp?v=70cdd0ff3a9c" alt=""></div></div>
+              <div class="scene-unit"><div><img decoding="async" fetchpriority="low" data-wide="assets/direct/scene-row-3.webp?v=6bef03dae6c8" data-phone="assets/direct/scene-square-3.webp?v=b11bea998ad8" alt=""></div></div>
+            </div>
             <video id="arrange" hidden data-wide="assets/row.mp4?v=3809c015bfa1" data-phone="assets/square.mp4?v=9edb5b9342f7" tabindex="-1" preload="auto" muted playsinline disablepictureinpicture></video>
           </div>
           <div class="veil"></div>
@@ -761,45 +805,45 @@ h1 i { font-style:normal; margin-right:-.28em; }
         <h2 class="sr" id="services-title">业务能力</h2>
         <div class="capabilities">
           <details id="service-saas">
-            <summary><span class="index">01</span><span class="service-name">SaaS 系统定制开发</span><span class="tags"><span>会员</span> · <span>订单</span> · <span>CRM</span> · <span>ERP</span> · <span>数据看板</span> · <span>业务中台</span></span><span class="switch" aria-hidden="true"></span></summary>
+            <summary><span class="index">01</span><span class="service-name">SaaS 系统定制开发</span><span class="tags"><span>会员</span> · <span>订单</span> · <span>CRM</span> · <span>ERP</span> · <span>数据看板</span> · <span>业务中台</span></span><span class="switch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></summary>
             <div class="expanded">
               <p>按实际经营流程搭建模块，让员工更快上手。还可接入 AI，帮团队完成重复的统计、对账与检索工作。</p>
-              <a class="inquire" href="#inquiry" data-service="SaaS 系统定制开发">咨询此业务 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+              <a class="inquire" href="#inquiry" aria-haspopup="dialog" aria-controls="contact-dialog" data-service="SaaS 系统定制开发">咨询此业务 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
             </div>
           </details>
           <details id="service-miniapp">
-            <summary><span class="index">02</span><span class="service-name">小程序定制开发</span><span class="tags"><span>微信小程序</span> · <span>点餐商城</span> · <span>预约报名</span> · <span>会员营销</span> · <span>门店服务</span></span><span class="switch" aria-hidden="true"></span></summary>
+            <summary><span class="index">02</span><span class="service-name">小程序定制开发</span><span class="tags"><span>微信小程序</span> · <span>点餐商城</span> · <span>预约报名</span> · <span>会员营销</span> · <span>门店服务</span></span><span class="switch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></summary>
             <div class="expanded">
               <p>一对一梳理需求，按门店和顾客的使用习惯定制。报价透明，交付完整独立源码，产权归客户所有，并提供长期运维。</p>
-              <a class="inquire" href="#inquiry" data-service="小程序定制开发">咨询此业务 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+              <a class="inquire" href="#inquiry" aria-haspopup="dialog" aria-controls="contact-dialog" data-service="小程序定制开发">咨询此业务 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
             </div>
           </details>
           <details id="service-software">
-            <summary><span class="index">03</span><span class="service-name">软件定制开发</span><span class="tags"><span>Web 应用</span> · <span>桌面端</span> · <span>移动端</span> · <span>后台管理系统</span></span><span class="switch" aria-hidden="true"></span></summary>
+            <summary><span class="index">03</span><span class="service-name">软件定制开发</span><span class="tags"><span>Web 应用</span> · <span>桌面端</span> · <span>移动端</span> · <span>后台管理系统</span></span><span class="switch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></summary>
             <div class="expanded">
               <p>先完成需求调研、方案设计与原型确认，再动手写代码。缩短交付周期，兼顾系统的兼容性与稳定性。</p>
-              <a class="inquire" href="#inquiry" data-service="软件定制开发">咨询此业务 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+              <a class="inquire" href="#inquiry" aria-haspopup="dialog" aria-controls="contact-dialog" data-service="软件定制开发">咨询此业务 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
             </div>
           </details>
           <details id="service-website">
-            <summary><span class="index">04</span><span class="service-name">品牌网站定制</span><span class="tags"><span>品牌表达</span> · <span>内容展示</span> · <span>客户转化</span> · <span>后台管理</span></span><span class="switch" aria-hidden="true"></span></summary>
+            <summary><span class="index">04</span><span class="service-name">品牌网站定制</span><span class="tags"><span>品牌表达</span> · <span>内容展示</span> · <span>客户转化</span> · <span>后台管理</span></span><span class="switch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></summary>
             <div class="expanded">
               <p>从访客了解品牌到发起咨询，逐步设计内容与交互，让产品价值一目了然，让有需求的客户更容易找到您。</p>
-              <a class="inquire" href="#inquiry" data-service="品牌网站定制">咨询此业务 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+              <a class="inquire" href="#inquiry" aria-haspopup="dialog" aria-controls="contact-dialog" data-service="品牌网站定制">咨询此业务 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
             </div>
           </details>
           <details id="service-media">
-            <summary><span class="index">05</span><span class="service-name">AIGC 影音服务</span><span class="tags"><span>AI 宣传片</span> · <span>产品视频</span> · <span>数字人讲解</span> · <span>视觉海报</span> · <span>创意素材</span></span><span class="switch" aria-hidden="true"></span></summary>
+            <summary><span class="index">05</span><span class="service-name">AIGC 影音服务</span><span class="tags"><span>AI 宣传片</span> · <span>产品视频</span> · <span>数字人讲解</span> · <span>视觉海报</span> · <span>创意素材</span></span><span class="switch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></summary>
             <div class="expanded">
               <p>从品牌调性出发策划创意，用 AI 制作视频与平面素材，缩短拍摄和修改周期，适应不同渠道的传播需求。</p>
-              <a class="inquire" href="#inquiry" data-service="AIGC 影音服务">咨询此业务 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+              <a class="inquire" href="#inquiry" aria-haspopup="dialog" aria-controls="contact-dialog" data-service="AIGC 影音服务">咨询此业务 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
             </div>
           </details>
           <details id="service-workflow">
-            <summary><span class="index">06</span><span class="service-name">AIGC 企业流程搭建</span><span class="tags"><span>智能客服</span> · <span>知识库</span> · <span>文档处理</span> · <span>线索整理</span> · <span>数据分析</span></span><span class="switch" aria-hidden="true"></span></summary>
+            <summary><span class="index">06</span><span class="service-name">AIGC 企业流程搭建</span><span class="tags"><span>智能客服</span> · <span>知识库</span> · <span>文档处理</span> · <span>线索整理</span> · <span>数据分析</span></span><span class="switch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></summary>
             <div class="expanded">
               <p>将 AI 接入团队每天使用的业务系统，从流程搭建、效果评估到持续运营，减少信息整理和跨系统操作的时间。</p>
-              <a class="inquire" href="#inquiry" data-service="AIGC 企业流程搭建">咨询此业务 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+              <a class="inquire" href="#inquiry" aria-haspopup="dialog" aria-controls="contact-dialog" data-service="AIGC 企业流程搭建">咨询此业务 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
             </div>
           </details>
         </div>
@@ -894,33 +938,13 @@ h1 i { font-style:normal; margin-right:-.28em; }
         <p class="eyebrow"><span lang="en">Contact</span><i></i>预约沟通</p>
         <div class="contact-body">
           <div class="contact-copy">
-            <h2 id="contact-title">聊聊你的项目。</h2>
-            <p>一段现在的工作流程，或是一个反复遇到的麻烦，都可以是起点。我们会一起梳理需求，看看哪一步最值得先做。</p>
-            <dl>
-              <div><dt>服务范围</dt><dd>软件定制 · 数据系统 · AIGC</dd></div>
-              <div><dt>沟通方式</dt><dd>需求梳理 → 方案建议</dd></div>
-              <div><dt>响应时效</dt><dd id="response-time">1 个工作日内</dd></div>
-              <div><dt>公司地址</dt><dd>上海市奉贤区金海公路 6055 号 11 幢 5 层</dd></div>
-            </dl>
+            <h2 id="contact-title">聊聊你的项目</h2>
+            <p>从一个反复遇到的麻烦说起。我们一起梳理需求，看看哪一步最值得先做。</p>
           </div>
-          <form id="inquiry" method="dialog" aria-labelledby="invitation">
-            <h3 id="invitation">留下联系方式</h3>
-            <div id="selection" hidden>咨询方向 <span></span><button type="button" aria-label="清除所选服务"><svg class="icon"><use href="#x"/></svg></button></div>
-            <label>您的称呼 <em>*</em><input name="name" autocomplete="name" placeholder="怎么称呼您" required maxlength="50"></label>
-            <label>公司 / 品牌名称（选填）<input name="company" autocomplete="organization" placeholder="公司或品牌名称" maxlength="120"></label>
-            <label class="wide">联系方式（微信 / 手机号）<em>*</em><input name="contact" placeholder="方便联系到您的方式" required maxlength="100"></label>
-            <label class="wide">您希望解决的问题 <em>*</em><textarea name="problem" placeholder="简单描述一下您的业务场景、目标或目前遇到的困难" required maxlength="3000" rows="4"></textarea></label>
-            <label>预计项目启动时间
-              <select name="timeline"><option value="">请选择</option><option>1 个月内</option><option>1 - 3 个月</option><option>3 - 6 个月</option><option>暂无明确时间</option></select>
-            </label>
-            <label>预算范围（选填）
-              <select name="budget"><option value="">请选择</option><option>1 万以内</option><option>1 - 3 万</option><option>3 - 10 万</option><option>10 万以上</option><option>希望先沟通再定</option></select>
-            </label>
-            <input type="text" name="website" hidden tabindex="-1" autocomplete="off" aria-label="请留空">
-            <button class="wide pill fill" type="submit"><span>提交需求，获取初步方案</span> <svg class="icon"><use href="#arrow"/></svg></button>
-            <p id="status" class="wide" role="status"></p>
-            <p class="privacy wide"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>我们将妥善保护您的联系信息，仅用于本次业务沟通。</p>
-          </form>
+          <div class="contact-action">
+            <a class="pill fill" href="#inquiry" aria-haspopup="dialog" aria-controls="contact-dialog">留下联系方式 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+            <p><span id="response-time">1 个工作日内</span>回复</p>
+          </div>
         </div>
       </div>
     </section>
@@ -955,12 +979,41 @@ h1 i { font-style:normal; margin-right:-.28em; }
         <div>
           <p>© <span id="year">2026</span> 上海我然科技有限公司 · 保留所有权利</p>
           <p><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">沪ICP备2026058371号-1</a>　·　<a href="https://beian.mps.gov.cn/#/query/webSearch?code=31012002007443" target="_blank" rel="noopener noreferrer">沪公网安备31012002007443号</a></p>
-          <p>上海市奉贤区金海公路6055号11幢5层　·　<a href="assets/business-license.jpg?v=1abae966698a" id="open-license">营业执照</a></p>
+          <p><a href="assets/business-license.jpg?v=1abae966698a" id="open-license">营业执照</a></p>
         </div>
         <a href="#top" class="round back" aria-label="回到顶部"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
       </div>
     </div>
   </footer>
+
+  <dialog id="contact-dialog" aria-labelledby="invitation">
+    <div class="dialog-bar">
+      <h2 id="invitation">留下联系方式</h2>
+      <button class="round close" type="button" aria-label="关闭联系表单" autofocus><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
+    </div>
+    <form id="inquiry" method="dialog" aria-labelledby="invitation">
+      <div id="selection" hidden>咨询方向 <span></span><button type="button" aria-label="清除所选服务"><svg class="icon"><use href="#x"/></svg></button></div>
+      <label>您的称呼 <em>*</em><input name="name" autocomplete="name" placeholder="怎么称呼您" required maxlength="50"></label>
+      <label>联系方式 <em>*</em><input name="contact" placeholder="微信号或手机号" required maxlength="100"></label>
+      <label class="wide">您希望解决的问题 <em>*</em><textarea name="problem" placeholder="简单描述一下您的业务场景、目标或目前遇到的困难" required maxlength="3000" rows="3"></textarea></label>
+      <details class="wide optional">
+        <summary>补充公司、时间和预算（选填）<span class="switch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></summary>
+        <div>
+          <label class="wide">公司 / 品牌名称<input name="company" autocomplete="organization" placeholder="公司或品牌名称" maxlength="120"></label>
+          <label>预计项目启动时间
+            <select name="timeline"><option value="">请选择</option><option>1 个月内</option><option>1 - 3 个月</option><option>3 - 6 个月</option><option>暂无明确时间</option></select>
+          </label>
+          <label>预算范围
+            <select name="budget"><option value="">请选择</option><option>1 万以内</option><option>1 - 3 万</option><option>3 - 10 万</option><option>10 万以上</option><option>希望先沟通再定</option></select>
+          </label>
+        </div>
+      </details>
+      <input type="text" name="website" hidden tabindex="-1" autocomplete="off" aria-label="请留空">
+      <button class="wide pill" type="submit"><span>提交需求，获取初步方案</span> <svg class="icon"><use href="#arrow"/></svg></button>
+      <p id="status" class="wide" role="status"></p>
+      <p class="privacy wide"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>我们将妥善保护您的联系信息，仅用于本次业务沟通。</p>
+    </form>
+  </dialog>
 
   <dialog id="proposal" aria-labelledby="situation">
     <div class="dialog-bar">
@@ -975,7 +1028,7 @@ h1 i { font-style:normal; margin-right:-.28em; }
         <div><dt>怎么验收</dt><dd></dd></div>
       </dl>
       <div class="actions">
-        <a class="pill" data-service="" href="#inquiry">聊聊这个需求 <svg class="icon " aria-hidden="true"><use href="#ne"/></svg></a>
+        <a class="pill" data-service="" href="#inquiry" aria-haspopup="dialog" aria-controls="contact-dialog">聊聊这个需求 <svg class="icon " aria-hidden="true"><use href="#ne"/></svg></a>
         <button type="button" class="close">看看其他问题</button>
       </div>
     </div>
@@ -1719,8 +1772,46 @@ function makeTrack(video, fallback, redraw, sampleCost) {
   }
   // Begin with the chapter in view, even for a deep link. Fetch only the
   // matching aspect ratio. Only the next transition should compete for bandwidth.
+  const sceneBox = $('.scene-parts',finalPlate);
+  const sceneUnits = all('.scene-unit',sceneBox);
+  let sceneMode, sceneReady=false;
+  // Keep frame 44 on screen until every part, including the shadow pass,
+  // has decoded. Resizing mid-download invalidates the previous batch.
+  function loadScene(mode) {
+    if (mode===sceneMode) return;
+    sceneMode=mode;
+    sceneBox.hidden=true;
+    sceneReady=false;
+    const images=all('img',sceneBox);
+    for (const img of images) img.src=img.dataset[mode];
+    Promise.all(images.map(img=>img.decode())).then(()=>{
+      if (sceneMode!==mode) return;
+      for (const unit of sceneUnits) {
+        unit.style.setProperty('--silhouette','url("'+$('img',unit).src+'")');
+      }
+      sceneReady=true;
+      redraw();
+    }).catch(()=>{}); // Existing flat exposure remains fully interactive.
+  }
+  const sceneVisibility=new IntersectionObserver(([entry])=>{
+    sceneBox.classList.toggle('in-view',entry.isIntersecting);
+  });
+  sceneVisibility.observe(sceneBox);
+  for (const button of all('[data-option]',topics)) {
+    const unit=sceneUnits[Number(button.dataset.option)];
+    const light=()=>unit.classList.add('lifted');
+    const rest=()=>unit.classList.remove('lifted');
+    button.addEventListener('pointerenter',e=>{ if(e.pointerType!=='touch') light(); });
+    button.addEventListener('pointerleave',rest);
+    button.addEventListener('pointerdown',light);
+    button.addEventListener('pointercancel',rest);
+    button.addEventListener('pointerup',e=>{ if(e.pointerType==='touch') rest(); });
+    button.addEventListener('focus',()=>{ if(button.matches(':focus-visible')) light(); });
+    button.addEventListener('blur',rest);
+  }
   let bookMode,rowMode,started=false,bakedCamera=false;
   function prime(at) {
+    if (at>.64 && !navigator.connection?.saveData) loadScene(small?'phone':'wide');
     if (simple) return;
     if (at<.26) {
       // Keep a live projection when the final mark is size-capped or the
@@ -1964,7 +2055,10 @@ function makeTrack(video, fallback, redraw, sampleCost) {
     }
     // The final still is the same Blender exposure as key 44. Keep it
     // painted even when the host suspends decoding a hidden or paused tab.
-    two.surface.hidden=handoff===0 && !simple || !finalReady || (exit===1 && landingImage.naturalWidth>0);
+    const liveParts=sceneReady && sceneMode===(small?'phone':'wide') && (simple || exit===1);
+    if (sceneBox.hidden===liveParts) sceneBox.hidden=!liveParts;
+    if (liveParts) sceneBox.style.setProperty('--lift',simple ? 0 : smooth(.935,1,depart));
+    two.surface.hidden=handoff===0 && !simple || !finalReady || (exit===1 && (liveParts || landingImage.naturalWidth>0));
   }
   function placeExplore(cx,cy,size,gather) {
     const boxW=blend(Math.min(paperWidth*1.04,w),size*.752,gather);
@@ -2438,7 +2532,28 @@ function makeTrack(video, fallback, redraw, sampleCost) {
     $('span',choice).textContent = name;
     status.textContent = '';
   }
-  all('[data-service]').forEach(a => a.addEventListener('click', () => selectService(a.dataset.service, a.dataset.prompt)));
+  const contactDialog=$('#contact-dialog');
+  function openInquiry(link) {
+    if (contactDialog.open) return;
+    // Close the menu or proposal first so the browser can return focus to
+    // the original page control when the visitor dismisses the form.
+    link?.closest('dialog[open]')?.close();
+    if (link?.dataset.service) selectService(link.dataset.service,link.dataset.prompt);
+    contactDialog.showModal();
+    contactDialog.scrollTop=0;
+  }
+  for (const link of all('a[href="#inquiry"]')) {
+    link.addEventListener('click',event=>{
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openInquiry(link);
+    });
+  }
+  function inquiryLink() {
+    if (location.hash==='#inquiry') openInquiry();
+  }
+  addEventListener('hashchange',inquiryLink);
+  inquiryLink();
   $('button',choice).addEventListener('click', () => {
     selectService();
     form.elements.namedItem('name').focus();
