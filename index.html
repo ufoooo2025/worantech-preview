@@ -1040,6 +1040,10 @@ function makeTrack(video, fallback, redraw) {
       return !!data;
     },
     buffered(frame) { return legacy ? fallback.ready : !!file && received>=file.pos[frame+1]; },
+    get pending() {
+      if (legacy) return fallback.pending;
+      return !!decoder && shown>=0 && goal!==shown && received>=file.pos[goal+1];
+    },
     get ready() { return legacy ? fallback.ready : !!file && received===file.length; },
     get hasPose() { return legacy ? fallback.hasPose : shown>=0; },
     get surface() { return legacy ? video : canvas; }
@@ -1202,6 +1206,7 @@ function makeTrack(video, fallback, redraw) {
         return loaded;
       },
       buffered(frame) { return loaded; },
+      get pending() { return loaded && primed && (video.seeking || sent!==goal); },
       get surface() { return video; },
       get ready() { return loaded; },
       get hasPose() { return primed; }
@@ -1271,8 +1276,8 @@ function makeTrack(video, fallback, redraw) {
   let obscured=false;
   const dialogChanges=new MutationObserver(()=>{
     obscured=Boolean(document.querySelector('dialog[open]'));
-    if (obscured) showLight(0);
-    else redraw();
+    if (obscured) { interrupt(); showLight(0); }
+    else { planSettle(); redraw(); }
   });
   for(const modal of all('dialog')) dialogChanges.observe(modal,{attributes:true,attributeFilter:['open']});
   const floating = () => !simple && !obscured && progress>.598 && progress<.778;
@@ -1366,9 +1371,11 @@ function makeTrack(video, fallback, redraw) {
   }
   function measure() {
     if (!journey) return;
+    const from=previousY;
     previousY=scrollY;
     target=clamp(scrollY/journey);
     prime(target);
+    if (!trip) planSettle(from);
     if (scrollY>10) viewGoal=0;
     redraw();
   }
@@ -1546,8 +1553,8 @@ function makeTrack(video, fallback, redraw) {
     two.surface.hidden=handoff===0 && !simple || !finalReady || (exit===1 && landingImage.naturalWidth>0);
   }
   // A browser anchor jump spends most of its distance in the first few frames.
-  // Only clicks inside the story use this clock. Wheel, touch and drag still
-  // map the document position directly to the filmstrips.
+  // Direct links use the full scene clock. Free scrolling can hand off to
+  // a shorter ease-out after the gesture ends.
   const stops=new Map([['#top',0],['#woran',markStop],['#unfold',diagramStop],['#scenarios',1]]);
   const durations=[2560,1800,1450];
   function focusChapter(index) {
@@ -1555,7 +1562,114 @@ function makeTrack(video, fallback, redraw) {
     $(destination).focus({preventScroll:true});
   }
   let trip=null;
+  // Native scroll owns the gesture. After the last wheel/momentum event,
+  // finish the partial chapter from the rendered pose, not the raw scrollbar.
+  let settleTimer=0, gesture=null, pressed=false, touching=false;
+  function clearSettle() {
+    clearTimeout(settleTimer);
+    settleTimer=0;
+    gesture=null;
+  }
+  function canSettle(y) {
+    return !simple && !trip && !obscured && !document.hidden && journey>0 && y>0 && y<journey;
+  }
+  function planSettle(from=scrollY) {
+    clearTimeout(settleTimer);
+    settleTimer=0;
+    const y=scrollY, step=journey/3;
+    if (!canSettle(y) || Math.abs(y-Math.round(y/step)*step)<.9) {
+      gesture=null;
+      return;
+    }
+    // Keep the turning point so a deliberate reversal beats the prior fling.
+    // Small trackpad tails do not get to change the intended direction.
+    if (!gesture) gesture={origin:from,peak:from,dir:0};
+    const g=gesture;
+    const threshold=Math.min(80,step*.11);
+    if (!g.dir && y!==g.origin) g.dir=Math.sign(y-g.origin);
+    if ((y-g.peak)*g.dir>0) g.peak=y;
+    else if ((g.peak-y)*g.dir>=threshold) {
+      g.origin=g.peak;
+      g.peak=y;
+      g.dir=-g.dir;
+    }
+    if (!pressed && !touching && !drag?.active) settleTimer=setTimeout(settle,115);
+  }
+  function settle() {
+    const g=gesture;
+    clearSettle();
+    const y=scrollY;
+    if (!g || !canSettle(y) || pressed || touching || drag?.active) return;
+    const step=journey/3, at=y/step, dir=g.dir;
+    let index=Math.round(at);
+    const threshold=Math.min(80,step*.11);
+    if (dir && Math.abs(y-g.origin)>=threshold) {
+      const base=dir>0 ? Math.floor(at) : Math.ceil(at);
+      // A full movement past a chapter plus a tiny overshoot is still one stop.
+      const crossed=(base*step-g.origin)*dir>1;
+      if (Math.abs(y-base*step)>=(crossed ? step*.32 : threshold)) index=base+dir;
+    }
+    const end=index/3;
+    const span=end-progress;
+    const dist=Math.abs(span)*3;
+    const leg=Math.min(2,Math.floor((at+index)*.5));
+    const duration=Math.min(2190,175+[2020,1470,1110][leg]*dist);
+    // Match the tail of the existing exponential follow, then decelerate
+    // into the stop. Separate document and visual starts avoid a scroll jump.
+    const speed=dist<.001 ? 0 : Math.max(0,Math.min(1.7,(target-progress)*duration/(followTime()*span)));
+    trip={settling:true,from:progress,scrollFrom:y/journey,to:end,index,
+          duration,speed,elapsed:0,last:performance.now()};
+    prime(end);
+    redraw();
+  }
+  // These are the steepest sections of the three scroll-to-frame mappings
+  // in draw(). One refresh may consume at most two poses during a normal
+  // single-chapter gesture, even after a long task or a coarse wheel tick.
+  const rates=[60*.365/.162,67/.729,44/.696];
+  function advancePose(desired,dt) {
+    const delta=desired-progress;
+    if (!delta || scrollY>journey+1) return desired;
+    const part=Math.min(2,Math.max(0,Math.floor(3*progress+(delta<0 ? -.00001 : 0))));
+    const rate=rates[part];
+    // Catch up sooner when intentionally traversing multiple chapters.
+    const finishing=trip?.settling && Math.abs(trip.from-trip.to)<.38;
+    const step=Math.min(2,Math.max(.45,dt*(finishing ? .060 : .105)))*
+      (Math.abs(delta)>.35 ? 2 : 1)/(rate*3);
+    return Math.abs(delta)<=step ? desired : progress+Math.sign(delta)*step;
+  }
+  // If the decoder is one surface behind, let it present that surface before
+  // asking for another. Never wait on a failed, hidden or still downloading file.
+  let frameWait=0;
+  function awaitingPose(now) {
+    const at=progress*3;
+    const active=at>.048 && at<.508 ? book :
+      (at>=.508 && at<.849 || at>1.15 && at<1.88) ? one :
+      at>2.235 && at<2.94 ? two : null;
+    if (!active || !active.pending || active.surface.hidden) { frameWait=0; return false; }
+    if (!frameWait) frameWait=now;
+    return now-frameWait<80;
+  }
+  function advanceSettle(now) {
+    const s=trip;
+    const dt=Math.min(34,Math.max(0,now-s.last));
+    s.elapsed+=dt;
+    s.last=now;
+    const t=clamp(s.elapsed/s.duration);
+    const pos=t*t*(3-2*t)+s.speed*t*(1-t)*(1-t);
+    progress=advancePose(t===1 ? s.to : blend(s.from,s.to,pos),dt);
+    const fraction=Math.abs(s.from-s.to)<.0001 ? pos : (progress-s.from)/(s.to-s.from);
+    target=blend(s.scrollFrom,s.to,clamp(fraction));
+    window.scrollTo({top:target*journey,behavior:'instant'});
+    if (t===1 && progress===s.to) {
+      progress=target=s.to;
+      trip=null;
+    }
+  }
+  function followTime() {
+    return 66+38*smooth(.52,.639,progress)*(1-smooth(.71,.8,progress));
+  }
   function interrupt() {
+    clearSettle();
     if (trip) stage.removeAttribute('aria-busy');
     trip=null;
   }
@@ -1566,6 +1680,7 @@ function makeTrack(video, fallback, redraw) {
     if (!exhibit.contains(link) && link.hash!=='#scenarios') return;
     if (!stops.has(link.hash) || scrollY>journey+1) return;
     event.preventDefault();
+    clearSettle();
     const end=stops.get(link.hash);
     const index=Math.round(end*3);
     if (location.hash!==link.hash) history.pushState(null,'',link.hash);
@@ -1609,7 +1724,7 @@ function makeTrack(video, fallback, redraw) {
     }
     if (stage.hasAttribute('aria-busy')) stage.removeAttribute('aria-busy');
     // Limit lost time on a slow frame so the next frame cannot skip an act.
-    trip.elapsed+=Math.min(65,Math.max(0,now-trip.last));
+    trip.elapsed+=Math.min(30,Math.max(0,now-trip.last));
     trip.last=now;
     const t=clamp(trip.elapsed/leg.duration);
     // Short acceleration and braking ramps preserve time for the actual
@@ -1625,21 +1740,51 @@ function makeTrack(video, fallback, redraw) {
     interrupt();
   }
   document.addEventListener('click',playTo);
-  for (const name of ['wheel','pointerdown','touchstart','keydown','popstate','hashchange','pagehide']) {
-    addEventListener(name,interrupt,{passive:true,capture:true});
+  // Never prevent a wheel, touch, key or scrollbar default. Any new gesture
+  // can interrupt both kinds of travel, even in the first or last few frames.
+  function takeOver(e) {
+    if (e.type==='wheel' && e.ctrlKey) return;
+    if (trip) interrupt();
+    planSettle(previousY);
   }
+  const passiveCapture={passive:true,capture:true};
+  for (const name of ['wheel','keydown','popstate','hashchange']) {
+    addEventListener(name,takeOver,passiveCapture);
+  }
+  addEventListener('pointerdown',e=>{
+    if (!e.isPrimary) return;
+    pressed=true;
+    takeOver(e);
+  },passiveCapture);
+  addEventListener('touchstart',e=>{
+    touching=true;
+    takeOver(e);
+  },passiveCapture);
+  for (const name of ['touchend','touchcancel']) {
+    addEventListener(name,e=>{
+      touching=e.touches.length>0;
+      if (!touching) planSettle();
+    },passiveCapture);
+  }
+  addEventListener('pagehide',interrupt);
   function tick(now) {
     timer=0;
     const dt=Math.min(65,Math.max(8,now-previous));
     previous=now;
+    if (!simple && (trip || target!==progress) && awaitingPose(now)) {
+      if (trip) trip.last=now;
+      redraw();
+      return;
+    }
     const restingDiagram=!trip && target===progress && Math.abs(progress-diagramStop)<.001;
     const rest=!trip && progress===0 && target===0 && reading() && !book.surface.hidden;
     if (reading()) sway+=dt*.00118;
-    const easing=66+38*smooth(.52,.639,progress)*(1-smooth(.71,.8,progress));
+    const easing=followTime();
     if (simple) progress=target;
+    else if (trip?.settling) advanceSettle(now);
     else if (trip) advanceTrip(now);
-    else progress=blend(progress,target,1-Math.exp(-dt/easing));
-    if (Math.abs(progress-target)<.0007) progress=target;
+    else progress=advancePose(blend(progress,target,1-Math.exp(-dt/easing)),dt);
+    if (!trip && Math.abs(progress-target)<.0007) progress=target;
     view=blend(view,viewGoal,1-Math.exp(-dt/104));
     if (Math.abs(viewGoal-view)<.003) view=viewGoal;
     if (floating()) {
@@ -1688,14 +1833,17 @@ function makeTrack(video, fallback, redraw) {
     }
   },{passive:true});
   function release(e) {
-    if (drag?.id!==e.pointerId) return;
-    ignoreClick=drag.active;
-    drag=null;
+    if (e.isPrimary) pressed=false;
+    if (drag?.id===e.pointerId) {
+      ignoreClick=drag.active;
+      drag=null;
+    }
+    planSettle();
     redraw();
   }
   window.addEventListener('pointerup',release);
   window.addEventListener('pointercancel',release);
-  window.addEventListener('blur',()=>{drag=null;redraw();});
+  window.addEventListener('blur',()=>{pressed=touching=false;drag=null;planSettle();redraw();});
   explore.addEventListener('dragstart',e=>e.preventDefault());
   explore.addEventListener('click',e=>{ if(ignoreClick && e.detail) e.preventDefault(); ignoreClick=false; });
   document.documentElement.addEventListener('pointerleave',()=>{aimX=aimY=viewGoal=0;redraw();});
@@ -1705,7 +1853,7 @@ function makeTrack(video, fallback, redraw) {
   reduced.addEventListener('change',()=>setup());
   tiny.addEventListener('change',()=>setup());
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden) { showLight(0); interrupt(); cancelAnimationFrame(timer); timer=0; }
+    if(document.hidden) { pressed=touching=false;drag=null;showLight(0); interrupt(); cancelAnimationFrame(timer); timer=0; }
     else layout(true);
   });
   setup();
