@@ -360,8 +360,43 @@ dialog[open] { animation: rise .38s var(--ease); }
 }
 .exposure { position:absolute; inset:0; mask:url("assets/direct/flight-edge.png?v=dfc65f6b12ce") 0 0 / 800% 400% no-repeat; }
 .exposure.baked { mask:none; }
-.exposure picture { z-index:1; }
-.studio #reading-light { position:absolute; inset:0; z-index:2; }
+/* Camera pixel bounds from encode_float.py. Only the seven tight crops move.
+   The shadows, type and the resting camera remain fixed. */
+.drift {
+  position:absolute; inset:0; z-index:1; pointer-events:none;
+  --camera-w:3808; --camera-h:2436; --lift:clamp(2px,.29vw,6px);
+}
+.drift .piece {
+  inset:auto;
+  left:calc(100% * var(--x) / var(--camera-w)); top:calc(100% * var(--y) / var(--camera-h));
+  width:calc(100% * var(--w) / var(--camera-w)); height:calc(100% * var(--h) / var(--camera-h));
+  --offset:calc(var(--lift) * var(--amount) * var(--rest,1));
+}
+.piece-bar    { --x:248;  --y:390;  --w:1190; --h:610; --amount:.78;  --period:9.6s; }
+.piece-glass  { --x:1996; --y:370;  --w:424;  --h:436; --amount:-1.1; --period:7.6s; }
+.piece-core   { --x:2858; --y:370;  --w:636;  --h:682; --amount:.95;  --period:8.5s; }
+.piece-rib    { --x:132;  --y:1280; --w:622;  --h:600; --amount:-.9;  --period:8.8s; }
+.piece-stack  { --x:1332; --y:1680; --w:544;  --h:476; --amount:1;    --period:7.9s; }
+.piece-mirror { --x:2840; --y:1484; --w:556;  --h:524; --amount:-.86; --period:9.2s; }
+.piece-dot    { --x:2742; --y:1096; --w:116;  --h:120; --amount:.35;  --period:6.8s; }
+@media (max-aspect-ratio:39/50) {
+  .drift { --camera-w:2088; --camera-h:3144; }
+  .piece-bar    { --x:0;    --y:414;  --w:986; --h:584; }
+  .piece-glass  { --x:1112; --y:442;  --w:312; --h:268; }
+  .piece-core   { --x:1440; --y:598;  --w:648; --h:470; }
+  .piece-rib    { --x:0;    --y:1970; --w:466; --h:518; }
+  .piece-stack  { --x:586;  --y:2312; --w:478; --h:432; }
+  .piece-mirror { --x:1478; --y:2008; --w:518; --h:476; }
+  .piece-dot    { --x:1508; --y:1424; --w:120; --h:124; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .exhibit:not(.simple) .piece { animation:piece-float var(--period) ease-in-out infinite; }
+}
+@keyframes piece-float {
+  0%,100% { transform:translate3d(0,0,0); animation-timing-function:cubic-bezier(.33,.52,.67,1); }
+  25% { transform:translate3d(0,calc(-1 * var(--offset)),0); }
+  75% { transform:translate3d(0,var(--offset),0); animation-timing-function:cubic-bezier(.33,0,.67,.48); }
+}
 .intro { position:relative; height:100%; pointer-events:none; }
 .opening { position:absolute; inset:0; text-align:center; will-change:opacity,transform; }
 h1 { position:absolute; right:calc(50% - var(--page) * .246); top:calc(50% - var(--page) * .026); transform:translateY(-50%); font-family:WoranSong,"Songti SC",serif; font-size:min(var(--page) * .044, 56px + var(--page) * .012); font-weight:605; line-height:1.28; letter-spacing:max(.04em,var(--page) * .0455 - 1em); color:#111d2b; white-space:nowrap; }
@@ -551,8 +586,8 @@ h1 i { font-style:normal; margin-right:-.28em; }
 #suspension,canvas[data-for=suspension] { z-index:1; }
 
 </style>
-  <link rel="preload" as="image" imagesrcset="assets/direct/page-wide.webp?v=96e469b98340 1904w, assets/direct/detail-wide.webp?v=94b0a53bff69 3808w" imagesizes="min(114vw, 182vh)" media="(aspect-ratio > 39/50)" fetchpriority="high">
-  <link rel="preload" as="image" imagesrcset="assets/direct/page-tall.webp?v=95f89c84bbc6 1044w, assets/direct/detail-tall.webp?v=b41addb3fcda 2088w" imagesizes="max(101vw, min(126vw, 76vh))" media="(max-aspect-ratio:39/50)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/direct/float-wide-bar.webp?v=3b22290d81dc" media="(aspect-ratio > 39/50)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/direct/float-tall-bar.webp?v=bbbdec6cc6f4" media="(max-aspect-ratio:39/50)" fetchpriority="high">
   
   
   
@@ -598,13 +633,41 @@ h1 i { font-style:normal; margin-right:-.28em; }
           </div>
           <div class="letterpress">
             <div class="exposure">
-              <picture>
-                <source media="(max-aspect-ratio: 39/50)" srcset="assets/direct/page-tall.webp?v=95f89c84bbc6 1044w, assets/direct/detail-tall.webp?v=b41addb3fcda 2088w" sizes="max(101vw, min(126vw, 76vh))">
-                <img src="assets/direct/page-wide.webp?v=96e469b98340" srcset="assets/direct/page-wide.webp?v=96e469b98340 1904w, assets/direct/detail-wide.webp?v=94b0a53bff69 3808w" sizes="min(114vw, 182vh)" alt="" fetchpriority="high">
-              </picture>
-              <img id="reading-light" data-wide="assets/direct/detail-wide-light.webp?v=0b7dec6b4cfb" data-tall="assets/direct/detail-tall-light.webp?v=68654778b83e" alt="" fetchpriority="low" decoding="async" hidden>
+              <div class="drift">
+                <picture>
+                  <source media="(max-aspect-ratio: 39/50)" srcset="assets/direct/shadow-tall.webp?v=df390a2c16ec">
+                  <img src="assets/direct/shadow-wide.webp?v=6c4ad81d6019" alt="" fetchpriority="high">
+                </picture>
+                <picture class="piece piece-bar">
+                  <source media="(max-aspect-ratio: 39/50)" srcset="assets/direct/float-tall-bar.webp?v=bbbdec6cc6f4">
+                  <img src="assets/direct/float-wide-bar.webp?v=3b22290d81dc" alt="" fetchpriority="high">
+                </picture>
+                <picture class="piece piece-glass">
+                  <source media="(max-aspect-ratio: 39/50)" srcset="assets/direct/float-tall-glass.webp?v=0f18377c6f93">
+                  <img src="assets/direct/float-wide-glass.webp?v=90aedd2358fe" alt="" fetchpriority="high">
+                </picture>
+                <picture class="piece piece-core">
+                  <source media="(max-aspect-ratio: 39/50)" srcset="assets/direct/float-tall-core.webp?v=32d25854091e">
+                  <img src="assets/direct/float-wide-core.webp?v=125317d7fea1" alt="" fetchpriority="high">
+                </picture>
+                <picture class="piece piece-rib">
+                  <source media="(max-aspect-ratio: 39/50)" srcset="assets/direct/float-tall-rib.webp?v=8c2bdf7bec03">
+                  <img src="assets/direct/float-wide-rib.webp?v=5a55b622b547" alt="" fetchpriority="high">
+                </picture>
+                <picture class="piece piece-stack">
+                  <source media="(max-aspect-ratio: 39/50)" srcset="assets/direct/float-tall-stack.webp?v=ead280b0a642">
+                  <img src="assets/direct/float-wide-stack.webp?v=09af504ca562" alt="" fetchpriority="high">
+                </picture>
+                <picture class="piece piece-mirror">
+                  <source media="(max-aspect-ratio: 39/50)" srcset="assets/direct/float-tall-mirror.webp?v=42a069be4f53">
+                  <img src="assets/direct/float-wide-mirror.webp?v=6f484aa2ea80" alt="" fetchpriority="high">
+                </picture>
+                <picture class="piece piece-dot">
+                  <source media="(max-aspect-ratio: 39/50)" srcset="assets/direct/float-tall-dot.webp?v=088908cc820d">
+                  <img src="assets/direct/float-wide-dot.webp?v=d4fb05fe5e49" alt="" fetchpriority="high">
+                </picture>
+              </div>
               <video id="compose" data-tall="assets/direct/flight-tall.mp4?v=5c84d539340a" data-wide="assets/direct/flight-wide.mp4?v=936264fdd7fa" data-flat="assets/direct/flight-flat.mp4?v=fd4a9b8490fc" hidden muted playsinline disablepictureinpicture tabindex="-1" preload="auto"></video>
-              <video id="halfAngle" data-tall="assets/direct/angle-tall.mp4?v=7c8029c84ba9" data-wide="assets/direct/angle-wide.mp4?v=6fbcbbe553dc" hidden muted playsinline disablepictureinpicture tabindex="-1" preload="auto"></video>
             </div>
           </div>
           <div class="distribution">
@@ -925,7 +988,7 @@ h1 i { font-style:normal; margin-right:-.28em; }
 const woranAnchors = {"arc":[[233.13,346.72,314.65,624.18,276.72,454.51,793.13,482.34],[232.99,346.14,314.46,624.08,276.68,454.2,793.1,482.78],[232.85,345.57,314.27,623.97,276.64,453.89,793.06,483.23],[232.72,344.99,314.08,623.86,276.6,453.59,793.03,483.68],[232.58,344.42,313.89,623.74,276.56,453.3,792.99,484.13],[232.44,343.85,313.7,623.61,276.52,453.01,792.95,484.58],[232.31,343.29,313.51,623.47,276.48,452.72,792.91,485.03],[232.18,342.73,313.31,623.33,276.44,452.45,792.87,485.49],[232.05,342.17,313.11,623.17,276.41,452.19,792.83,485.94],[231.92,341.63,312.92,623.01,276.37,451.93,792.78,486.4],[231.8,341.09,312.71,622.84,276.34,451.69,792.74,486.85],[231.68,340.56,312.51,622.66,276.3,451.47,792.69,487.3],[231.56,340.04,312.3,622.47,276.27,451.26,792.63,487.76],[231.44,339.53,312.1,622.27,276.24,451.06,792.58,488.21],[231.33,339.04,311.88,622.07,276.21,450.88,792.52,488.66],[231.23,338.55,311.67,621.85,276.19,450.72,792.46,489.11],[231.13,338.08,311.45,621.62,276.16,450.57,792.39,489.56],[231.03,337.62,311.23,621.39,276.14,450.45,792.32,490.0],[230.93,337.17,311.01,621.14,276.12,450.34,792.25,490.45],[230.84,336.74,310.79,620.89,276.11,450.25,792.17,490.89],[230.76,336.33,310.56,620.62,276.09,450.18,792.09,491.33],[230.68,335.93,310.33,620.35,276.08,450.13,792.01,491.76],[230.6,335.54,310.09,620.07,276.07,450.1,791.92,492.2],[230.53,335.17,309.85,619.78,276.07,450.1,791.82,492.63],[230.47,334.81,309.61,619.48,276.06,450.11,791.72,493.06],[230.41,334.47,309.37,619.17,276.06,450.14,791.62,493.48],[230.35,334.15,309.12,618.85,276.06,450.19,791.51,493.91],[230.3,333.84,308.87,618.53,276.07,450.27,791.4,494.33],[230.25,333.54,308.62,618.2,276.08,450.36,791.28,494.74],[230.21,333.26,308.36,617.86,276.09,450.47,791.16,495.16],[230.17,333.0,308.1,617.51,276.1,450.6,791.03,495.57],[230.14,332.75,307.84,617.15,276.11,450.75,790.9,495.98],[230.11,332.51,307.58,616.79,276.13,450.92,790.77,496.38],[230.08,332.29,307.31,616.42,276.15,451.11,790.63,496.78],[230.06,332.08,307.04,616.05,276.18,451.31,790.49,497.18],[230.04,331.88,306.77,615.67,276.2,451.53,790.34,497.58],[230.03,331.69,306.49,615.28,276.23,451.76,790.19,497.97],[230.02,331.51,306.21,614.89,276.26,452.0,790.03,498.36],[230.01,331.35,305.94,614.5,276.29,452.26,789.87,498.75],[230.0,331.19,305.66,614.1,276.32,452.53,789.71,499.14],[230.0,331.04,305.37,613.69,276.36,452.81,789.54,499.53],[230.0,330.9,305.09,613.29,276.4,453.1,789.37,499.91],[230.0,330.77,304.81,612.88,276.43,453.4,789.2,500.29],[230.0,330.64,304.52,612.47,276.47,453.7,789.03,500.67],[230.01,330.52,304.23,612.05,276.51,454.01,788.85,501.05],[230.01,330.4,303.95,611.64,276.56,454.33,788.67,501.43],[230.02,330.28,303.66,611.22,276.6,454.65,788.49,501.81],[230.03,330.17,303.37,610.8,276.64,454.97,788.31,502.18],[230.03,330.06,303.08,610.38,276.68,455.29,788.13,502.56],[230.04,329.94,302.8,609.97,276.72,455.61,787.94,502.94],[230.05,329.83,302.51,609.55,276.77,455.93,787.76,503.32],[230.05,329.71,302.22,609.14,276.81,456.24,787.57,503.69],[230.06,329.59,301.94,608.72,276.85,456.55,787.39,504.07],[230.06,329.47,301.66,608.31,276.89,456.86,787.2,504.45],[230.07,329.34,301.37,607.9,276.93,457.15,787.02,504.83],[230.07,329.2,301.09,607.5,276.97,457.44,786.84,505.21],[230.07,329.06,300.81,607.1,277.01,457.73,786.65,505.59],[230.06,328.91,300.53,606.7,277.05,458.0,786.47,505.97],[230.06,328.75,300.26,606.31,277.08,458.26,786.3,506.36],[230.05,328.58,299.99,605.92,277.12,458.5,786.12,506.75],[230.04,328.4,299.72,605.53,277.15,458.74,785.95,507.13],[230.02,328.21,299.45,605.15,277.18,458.96,785.77,507.52],[230.01,328.01,299.18,604.78,277.21,459.16,785.61,507.92],[229.99,327.79,298.92,604.41,277.24,459.35,785.44,508.31],[229.96,327.56,298.66,604.05,277.26,459.53,785.28,508.71],[229.93,327.32,298.41,603.7,277.29,459.68,785.12,509.11],[229.9,327.07,298.16,603.35,277.31,459.82,784.96,509.51],[229.86,326.8,297.91,603.01,277.33,459.94,784.81,509.92],[229.82,326.52,297.66,602.68,277.34,460.04,784.67,510.33],[229.78,326.22,297.42,602.35,277.36,460.13,784.52,510.74],[229.73,325.91,297.18,602.04,277.37,460.19,784.39,511.15],[229.68,325.58,296.95,601.73,277.38,460.23,784.25,511.57],[229.62,325.23,296.72,601.42,277.38,460.26,784.12,511.99],[229.56,324.87,296.49,601.13,277.39,460.27,784.0,512.41],[229.49,324.5,296.27,600.84,277.39,460.25,783.88,512.84],[229.42,324.11,296.05,600.57,277.38,460.22,783.76,513.26],[229.35,323.71,295.84,600.3,277.38,460.17,783.65,513.69],[229.27,323.28,295.62,600.04,277.37,460.1,783.54,514.13],[229.19,322.85,295.41,599.78,277.36,460.01,783.44,514.56],[229.1,322.4,295.21,599.54,277.35,459.9,783.34,515.0],[229.02,321.94,295.01,599.3,277.34,459.78,783.25,515.44],[228.92,321.46,294.81,599.08,277.32,459.64,783.16,515.88],[228.83,320.97,294.61,598.86,277.3,459.48,783.07,516.32],[228.73,320.47,294.42,598.64,277.28,459.31,782.99,516.77],[228.62,319.96,294.22,598.44,277.25,459.12,782.91,517.21],[228.52,319.43,294.03,598.24,277.23,458.92,782.84,517.66],[228.41,318.89,293.85,598.06,277.2,458.71,782.76,518.11],[228.3,318.35,293.66,597.87,277.17,458.48,782.7,518.56],[228.19,317.79,293.48,597.7,277.14,458.24,782.63,519.01],[228.07,317.23,293.3,597.53,277.1,458.0,782.57,519.46],[227.95,316.66,293.12,597.37,277.07,457.74,782.5,519.91],[227.84,316.09,292.94,597.22,277.03,457.48,782.44,520.36],[227.72,315.51,292.76,597.07,276.99,457.21,782.39,520.82],[227.6,314.92,292.58,596.93,276.95,456.93,782.33,521.27],[227.48,314.33,292.4,596.79,276.91,456.65,782.27,521.72],[227.36,313.74,292.22,596.66,276.87,456.37,782.22,522.17],[227.24,313.14,292.04,596.54,276.83,456.08,782.16,522.62]],"release":[[227.82,353.89,336.83,628.97,289.75,479.75,804.16,489.59],[227.75,351.53,332.03,628.16,288.26,477.11,801.93,491.93],[227.94,349.01,327.57,627.03,286.69,474.31,799.81,493.99],[228.27,346.28,323.45,625.57,285.05,471.4,797.8,495.77],[228.63,343.39,319.7,623.79,283.52,468.63,795.94,497.29],[228.95,340.71,316.31,621.73,282.12,466.03,794.26,498.58],[229.25,338.29,313.24,619.4,280.87,463.65,792.76,499.64],[229.49,336.15,310.53,617.13,279.78,461.52,791.47,500.51],[229.69,334.3,308.23,615.14,278.84,459.66,790.39,501.19],[229.84,332.78,306.36,613.47,278.06,458.11,789.53,501.72],[229.94,331.59,304.91,612.13,277.46,456.88,788.88,502.11],[230.0,330.74,303.88,611.16,277.03,456.0,788.45,502.37],[230.03,330.23,303.28,610.58,276.77,455.46,788.2,502.52],[230.03,330.06,303.08,610.38,276.68,455.29,788.13,502.56]]};
 
 // Generated by frames.py from the matching MP4 files.
-const woranFrames={"angle-tall":{"w":1044,"h":1572,"length":419035,"config":[551,602],"pos":[971,33348,45680,58158,70316,83203,96032,141372,154081,167008,179715,192518,205274,251297,263384,275860,288903,302084,316068,359429,372590,385705,398409,409645,419035],"key":[0,6,12,18]},"angle-wide":{"w":1904,"h":1218,"length":527109,"config":[551,601],"pos":[970,43962,59626,75373,90795,107141,123460,185220,200074,215654,230955,246869,262306,324792,339418,354697,369829,385166,400892,462386,476546,490726,504786,517165,527109],"key":[0,6,12,18]},"flight-flat":{"w":1904,"h":1218,"length":1998156,"config":[551,601],"pos":[1426,44838,61116,77272,93229,108896,125530,141995,158405,222006,237508,253298,268819,284558,300486,315886,331796,394664,410131,425898,441613,457013,472311,487430,501947,556845,605037,613166,620292,629535,641347,652313,663845,676788,727173,739511,753001,766848,780698,795096,809101,823305,868353,880993,894897,909276,923796,938724,952996,967640,1007841,1020623,1035279,1048375,1062515,1075228,1089325,1103212,1142926,1156770,1169388,1182536,1196113,1209951,1222666,1235467,1275660,1288443,1300784,1313229,1325027,1337547,1349586,1363443,1402172,1413637,1425502,1437355,1448826,1459957,1471457,1482631,1518952,1529972,1541440,1553607,1566461,1578066,1589813,1601518,1635666,1647060,1659659,1670713,1683225,1693791,1704698,1716887,1751470,1762840,1774693,1785940,1798712,1810013,1823074,1832926,1858160,1866377,1874259,1883014,1891518,1901592,1910225,1955846,1961952,1966289,1969890,1972963,1975603,1977963,1979641,1998156],"key":[0,8,16,24,25,33,41,49,57,65,73,81,89,97,105,112,120]},"flight-tall":{"w":1044,"h":1572,"length":1828517,"config":[551,602],"pos":[1427,34227,46904,59503,71813,84541,98050,111639,124540,169895,182621,195572,208366,221221,234065,247206,260045,305416,318372,332318,346543,360618,374452,387964,401189,441405,477097,486769,497021,507731,519190,531117,543901,556629,601013,613521,627083,640447,653958,667599,681258,694930,734909,747985,761529,774819,788120,800890,813593,826087,861553,873070,885147,897131,909232,921577,933634,945715,980064,991583,1003614,1015654,1027425,1039337,1051275,1063290,1098054,1108688,1119938,1131307,1142700,1154054,1165386,1176577,1212163,1223377,1235294,1247117,1258898,1270662,1282865,1294555,1329604,1341106,1353665,1366021,1378977,1392052,1404250,1416630,1449042,1460631,1472820,1485101,1497615,1510255,1523173,1536052,1571537,1583080,1595154,1607465,1619731,1631769,1643420,1654490,1684891,1694201,1704106,1713606,1722605,1731635,1739971,1765651,1772512,1780327,1787899,1795437,1802215,1806370,1808681,1828517],"key":[0,8,16,24,25,33,41,49,57,65,73,81,89,97,105,112,120]},"flight-wide":{"w":1904,"h":1218,"length":2235430,"config":[551,601],"pos":[1442,44854,61132,77288,93245,108912,125546,142011,158421,222022,237524,253314,268835,284574,300502,315902,331812,394680,410147,425885,441562,457004,472338,487880,502497,558556,609675,618397,627395,636721,647374,658938,670487,683589,746100,759313,773478,787852,802305,816825,832038,846773,901349,915029,929617,944360,959185,973749,988453,1002996,1050293,1063430,1077213,1091334,1105552,1119897,1134542,1148855,1196387,1209740,1223495,1237052,1250945,1264678,1278179,1291844,1341742,1354109,1367285,1380129,1392736,1405512,1418648,1431940,1480327,1492718,1505962,1519244,1532678,1545829,1559131,1572818,1616602,1629533,1643810,1658407,1673520,1688466,1703309,1717966,1759763,1773043,1787065,1801515,1815845,1830158,1844850,1859272,1902903,1916198,1930602,1944856,1958773,1972789,1986388,2000082,2041273,2052208,2064104,2076129,2087582,2099269,2110332,2147419,2156112,2166308,2177063,2186976,2195368,2202761,2207645,2235430],"key":[0,8,16,24,25,33,41,49,57,65,73,81,89,97,105,112,120]},"release":{"w":1400,"h":1120,"length":1180770,"config":[551,601],"pos":[1201,35717,37000,39419,43604,48209,53586,59822,67177,95073,102629,111793,122058,133090,144335,155782,167904,206419,219088,234326,249267,264412,279852,295613,311294,360081,375310,391904,408487,425273,442298,459940,477066,518954,534729,551757,568705,585427,602477,619673,637078,685767,701859,718521,735651,752891,770355,787762,805393,853793,869639,886075,903141,920292,937220,953538,969636,1017444,1031369,1045594,1059649,1073706,1087037,1099251,1112491,1159212,1168074,1174644,1180770],"key":[0,8,16,24,32,40,48,56,64]},"row":{"w":1920,"h":800,"length":795005,"config":[551,601],"pos":[1085,38714,46079,55203,66745,79860,94255,109231,125788,165395,182993,200685,217452,234437,250234,284764,302642,317000,331055,344422,357286,391461,404803,418966,431990,445845,459771,473077,486624,524226,537701,552365,567155,582761,597653,613015,628422,678491,692449,706914,720457,732928,744028,753155,759314,795005],"key":[0,8,14,20,28,36,44]},"square":{"w":960,"h":960,"length":595190,"config":[551,601],"pos":[1081,29738,35275,43116,52971,64015,76288,89453,103478,133625,148100,163316,178721,194505,209081,222020,234116,259930,270341,281191,292058,302895,313546,324913,335916,362028,372284,383144,394582,405858,416959,428034,439577,469693,479759,490520,501519,512319,522425,532025,541081,579030,585224,590628,594278,595190],"key":[0,8,16,24,32,40]},"suspension":{"w":1250,"h":1000,"length":2265476,"config":[551,603],"pos":[1387,43979,58148,72208,86246,138988,152438,165737,179146,233988,247535,261172,274979,331378,344646,358088,371131,429066,442008,454915,467819,525876,538323,550689,562968,622437,634586,646849,659227,718897,731165,743083,755576,814801,827132,839629,852088,910408,923244,935583,948161,1005602,1018548,1031480,1043978,1100901,1113435,1125829,1138006,1191603,1206615,1219964,1232993,1289802,1302573,1315185,1328065,1384502,1397367,1410130,1422580,1477742,1490171,1502208,1514302,1568942,1580591,1592180,1603673,1658016,1668833,1680897,1692028,1745846,1756753,1767943,1779395,1833050,1844473,1856232,1868039,1921906,1933658,1945381,1957413,2011826,2023514,2035461,2047419,2102143,2114080,2126032,2138175,2193597,2205616,2216698,2226311,2265476],"key":[0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84,88,92,96]}};
+const woranFrames={"flight-flat":{"w":1904,"h":1218,"length":1998156,"config":[551,601],"pos":[1426,44838,61116,77272,93229,108896,125530,141995,158405,222006,237508,253298,268819,284558,300486,315886,331796,394664,410131,425898,441613,457013,472311,487430,501947,556845,605037,613166,620292,629535,641347,652313,663845,676788,727173,739511,753001,766848,780698,795096,809101,823305,868353,880993,894897,909276,923796,938724,952996,967640,1007841,1020623,1035279,1048375,1062515,1075228,1089325,1103212,1142926,1156770,1169388,1182536,1196113,1209951,1222666,1235467,1275660,1288443,1300784,1313229,1325027,1337547,1349586,1363443,1402172,1413637,1425502,1437355,1448826,1459957,1471457,1482631,1518952,1529972,1541440,1553607,1566461,1578066,1589813,1601518,1635666,1647060,1659659,1670713,1683225,1693791,1704698,1716887,1751470,1762840,1774693,1785940,1798712,1810013,1823074,1832926,1858160,1866377,1874259,1883014,1891518,1901592,1910225,1955846,1961952,1966289,1969890,1972963,1975603,1977963,1979641,1998156],"key":[0,8,16,24,25,33,41,49,57,65,73,81,89,97,105,112,120]},"flight-tall":{"w":1044,"h":1572,"length":1828517,"config":[551,602],"pos":[1427,34227,46904,59503,71813,84541,98050,111639,124540,169895,182621,195572,208366,221221,234065,247206,260045,305416,318372,332318,346543,360618,374452,387964,401189,441405,477097,486769,497021,507731,519190,531117,543901,556629,601013,613521,627083,640447,653958,667599,681258,694930,734909,747985,761529,774819,788120,800890,813593,826087,861553,873070,885147,897131,909232,921577,933634,945715,980064,991583,1003614,1015654,1027425,1039337,1051275,1063290,1098054,1108688,1119938,1131307,1142700,1154054,1165386,1176577,1212163,1223377,1235294,1247117,1258898,1270662,1282865,1294555,1329604,1341106,1353665,1366021,1378977,1392052,1404250,1416630,1449042,1460631,1472820,1485101,1497615,1510255,1523173,1536052,1571537,1583080,1595154,1607465,1619731,1631769,1643420,1654490,1684891,1694201,1704106,1713606,1722605,1731635,1739971,1765651,1772512,1780327,1787899,1795437,1802215,1806370,1808681,1828517],"key":[0,8,16,24,25,33,41,49,57,65,73,81,89,97,105,112,120]},"flight-wide":{"w":1904,"h":1218,"length":2235430,"config":[551,601],"pos":[1442,44854,61132,77288,93245,108912,125546,142011,158421,222022,237524,253314,268835,284574,300502,315902,331812,394680,410147,425885,441562,457004,472338,487880,502497,558556,609675,618397,627395,636721,647374,658938,670487,683589,746100,759313,773478,787852,802305,816825,832038,846773,901349,915029,929617,944360,959185,973749,988453,1002996,1050293,1063430,1077213,1091334,1105552,1119897,1134542,1148855,1196387,1209740,1223495,1237052,1250945,1264678,1278179,1291844,1341742,1354109,1367285,1380129,1392736,1405512,1418648,1431940,1480327,1492718,1505962,1519244,1532678,1545829,1559131,1572818,1616602,1629533,1643810,1658407,1673520,1688466,1703309,1717966,1759763,1773043,1787065,1801515,1815845,1830158,1844850,1859272,1902903,1916198,1930602,1944856,1958773,1972789,1986388,2000082,2041273,2052208,2064104,2076129,2087582,2099269,2110332,2147419,2156112,2166308,2177063,2186976,2195368,2202761,2207645,2235430],"key":[0,8,16,24,25,33,41,49,57,65,73,81,89,97,105,112,120]},"release":{"w":1400,"h":1120,"length":1180770,"config":[551,601],"pos":[1201,35717,37000,39419,43604,48209,53586,59822,67177,95073,102629,111793,122058,133090,144335,155782,167904,206419,219088,234326,249267,264412,279852,295613,311294,360081,375310,391904,408487,425273,442298,459940,477066,518954,534729,551757,568705,585427,602477,619673,637078,685767,701859,718521,735651,752891,770355,787762,805393,853793,869639,886075,903141,920292,937220,953538,969636,1017444,1031369,1045594,1059649,1073706,1087037,1099251,1112491,1159212,1168074,1174644,1180770],"key":[0,8,16,24,32,40,48,56,64]},"row":{"w":1920,"h":800,"length":795005,"config":[551,601],"pos":[1085,38714,46079,55203,66745,79860,94255,109231,125788,165395,182993,200685,217452,234437,250234,284764,302642,317000,331055,344422,357286,391461,404803,418966,431990,445845,459771,473077,486624,524226,537701,552365,567155,582761,597653,613015,628422,678491,692449,706914,720457,732928,744028,753155,759314,795005],"key":[0,8,14,20,28,36,44]},"square":{"w":960,"h":960,"length":595190,"config":[551,601],"pos":[1081,29738,35275,43116,52971,64015,76288,89453,103478,133625,148100,163316,178721,194505,209081,222020,234116,259930,270341,281191,292058,302895,313546,324913,335916,362028,372284,383144,394582,405858,416959,428034,439577,469693,479759,490520,501519,512319,522425,532025,541081,579030,585224,590628,594278,595190],"key":[0,8,16,24,32,40]},"suspension":{"w":1250,"h":1000,"length":2265476,"config":[551,603],"pos":[1387,43979,58148,72208,86246,138988,152438,165737,179146,233988,247535,261172,274979,331378,344646,358088,371131,429066,442008,454915,467819,525876,538323,550689,562968,622437,634586,646849,659227,718897,731165,743083,755576,814801,827132,839629,852088,910408,923244,935583,948161,1005602,1018548,1031480,1043978,1100901,1113435,1125829,1138006,1191603,1206615,1219964,1232993,1289802,1302573,1315185,1328065,1384502,1397367,1410130,1422580,1477742,1490171,1502208,1514302,1568942,1580591,1592180,1603673,1658016,1668833,1680897,1692028,1745846,1756753,1767943,1779395,1833050,1844473,1856232,1868039,1921906,1933658,1945381,1957413,2011826,2023514,2035461,2047419,2102143,2114080,2126032,2138175,2193597,2205616,2216698,2226311,2265476],"key":[0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84,88,92,96]}};
 
 // This function also ships inside the standalone, offline HTML export.
 function renderPlate() {
@@ -1318,10 +1381,7 @@ function makeTrack(video, fallback, redraw, sampleCost) {
   const landingImage = $('picture img', finalPlate);
   const page = $('.letterpress');
   const compose = $('#compose');
-  const halfAngle = $('#halfAngle');
-  const jacket = $('picture',page);
-  const readingLight = $('#reading-light');
-  let detailed=false, litMode='';
+  const jacket = $('.drift',page);
   const exposure = $('.exposure',page);
   const portrait = matchMedia('(max-aspect-ratio:39/50)');
   const extraWide = matchMedia('(min-aspect-ratio:19/10)');
@@ -1409,8 +1469,7 @@ function makeTrack(video, fallback, redraw, sampleCost) {
   const frameMs=1000/60;
   let paintPressure=0, lateFrames=0, paced=false, nextFrame=0;
   function sampleCost(ms) {
-    // Idle uses two blended angle streams. Its cost cannot predict the
-    // single precomposited layer that replaces them during the flight.
+    // Sample only the active flight, excluding idle and initial decode.
     if (progress*3<flightStart || progress*3>flightEnd) return;
     const budget=bookMode==='flat' ? 12.5 : 9;
     paintPressure=Math.max(0,Math.min(6,paintPressure+(ms>budget ? 1 : -1)));
@@ -1497,7 +1556,7 @@ function makeTrack(video, fallback, redraw, sampleCost) {
       get hasPose() { return primed; }
     };
   }
-  const book = deck(compose), halves = deck(halfAngle,true);
+  const book = deck(compose);
   const one = deck(mainVideo), two = deck(lastVideo);
   // The camera is locked at frame 48. The optional softbox pass runs
   // on the media clock, with no pointer tracking or animation loop.
@@ -1582,9 +1641,8 @@ function makeTrack(video, fallback, redraw, sampleCost) {
   for(const modal of all('dialog')) dialogChanges.observe(modal,{attributes:true,attributeFilter:['open']});
   const floating = () => !simple && !obscured && progress>.598 && progress<.778;
   let simple = false, failed = false, w,h,journey,small,grid,firstX,firstY,firstW,midW;
-  const reading = () => !simple && !obscured && progress<.0165 && target<.0165 && book.ready;
-  let paperWidth, plateWidth, plateAspect, sway = 0;
-  let progress = 0, target = 0, view = 0, viewGoal = 0;
+  let paperWidth, plateWidth, plateAspect;
+  let progress = 0, target = 0;
   let timer = 0, previous = 0;
   let currentStop = -1;
   // A sidebar resize can change the height of the story, the number of
@@ -1613,8 +1671,6 @@ function makeTrack(video, fallback, redraw, sampleCost) {
     const tall = portrait.matches;
     paperWidth = tall ? Math.max(w*.867,Math.min(w*1.08,h*.650)) : Math.min(w*(1+.058*(1-smooth(1.03,1.42,w/h))),h*1.605);
     plateWidth = paperWidth*(tall ? 1.16 : 17/15);
-    // Compare the projected image with physical pixels, including OS zoom.
-    detailed=plateWidth*window.devicePixelRatio>(tall ? 1044 : 1904);
     plateAspect = tall ? 1044/1572 : 1904/1218;
     stage.style.setProperty('--page',paperWidth+'px');
     firstX = w/2;
@@ -1637,13 +1693,12 @@ function makeTrack(video, fallback, redraw, sampleCost) {
     failed ||= fallback;
     simple = failed || reduced.matches || tiny.matches || !!navigator.connection?.saveData;
     exhibit.classList.toggle('simple',simple);
-    viewGoal=view=0;
     currentStop=-1;
     layout(true);
   }
   // Begin with the chapter in view, even for a deep link. Fetch only the
   // matching aspect ratio. Only the next transition should compete for bandwidth.
-  let bookMode,halfMode,rowMode,started=false;
+  let bookMode,rowMode,started=false;
   function prime(at) {
     if (simple) return;
     if (at<.26) {
@@ -1653,11 +1708,6 @@ function makeTrack(video, fallback, redraw, sampleCost) {
       if (mode!==bookMode) {
         bookMode=mode;
         book.load(compose.dataset[mode],'flight-'+mode);
-      }
-      if (!detailed && book.ready && one.buffered(0) && at<.04 && !trip && halfMode!==mode) {
-        halfMode=mode;
-        const angles=mode==='flat'?'wide':mode;
-        halves.load(halfAngle.dataset[angles],'angle-'+angles);
       }
     }
     if (!started && at<.84 && (book.buffered(56) || at>=.24 && (!bookMode || progress>=.23))) {
@@ -1692,7 +1742,6 @@ function makeTrack(video, fallback, redraw, sampleCost) {
         stage.removeAttribute('aria-busy');
       }
     }
-    if (scrollY>10) viewGoal=0;
     redraw();
   }
   function place(node,x,y,size,aspect=1.25) {
@@ -1713,46 +1762,20 @@ function makeTrack(video, fallback, redraw, sampleCost) {
   }
   let edgeCell=-1, coverOnly=false;
   function printPage(p,gather,landed,cx,cy,size) {
-    // Let the actual cube finish the sentence. Settle the reading angle
-    // before scrubbing the parts into the closed mark. No autoplay intro.
-    const idle=1-smooth(0,.018,p);
-    const tilt=idle*(.50*Math.sin(sway)+.09*Math.sin(sway*1.77)+.41*view);
-    // The main strip stores 25 angular poses (centre = 12) followed by
-    // flight frames 1..96. The last angle is a side view, not the takeoff.
-    // The interleaved strip holds the 24 half-angles. Each channel switches
-    // to its next pose only as its contribution to the image reaches zero.
-    const key=detailed ? 12 : 12+12*tilt;
+    // Every screen rests on the same high-resolution parts. The transition
+    // starts from their exact neutral pose (frame 12) in either direction.
     const assembly=Math.round(flightFrames*gather);
-    const pageFrame=assembly ? firstPose+assembly : Math.round(key);
-    if (!simple && !trip && book.ready && p<.018 && (!started || (!detailed && halfMode!==bookMode))) prime(target);
+    const pageFrame=assembly ? firstPose+assembly : 12;
+    if (!simple && !trip && !started && book.ready && p<.018) prime(target);
     const showInk=!simple && book.seek(pageFrame) && book.hasPose && !landed;
-    if (showInk && !assembly && pageFrame===12 && p>.010 && book.ready &&
+    if (showInk && !assembly && p>.010 && book.ready &&
         (trip ? trip.to : target)>progress) book.cueFlight?.(firstPose+1);
-    const idleAngle=!detailed && !simple && p<.018 && halfMode===bookMode;
-    if (idleAngle) halves.seek(Math.min(23,Math.floor(key)));
-    const dissolve=idleAngle && showInk && halves.hasPose;
-    if (!idleAngle && !halves.surface.hidden) halves.park?.();
-    halves.surface.hidden=!dissolve;
-    if (dissolve) halves.surface.style.opacity=Math.abs(key-pageFrame)*2;
     book.surface.hidden=!showInk;
-    // At high pixel density keep the engraved, native-resolution still
-    // above the centred video. Both lighting exposures are registered
-    // to the same physical pose, so their blend never doubles an edge.
-    const detail=detailed && !assembly && !landed;
-    const cover=detail && showInk ? 1-smooth(.008,.0178,p) : 1;
-    jacket.hidden=landed || (showInk && (!detail || !cover));
-    jacket.style.opacity=cover;
-    if (detail && !simple && cover && book.ready && !trip) {
-      const mode=portrait.matches?'tall':'wide';
-      if (litMode!==mode) {
-        litMode=mode;
-        readingLight.src=readingLight.dataset[mode];
-      }
-    }
-    readingLight.hidden=!detail || simple || !cover || litMode!==(portrait.matches?'tall':'wide');
-    if (!readingLight.hidden) {
-      const light=.27+.19*Math.sin(sway*.78)+.16*view;
-      readingLight.style.opacity=Math.max(0,light)*idle*cover;
+    const cover=showInk ? 1-smooth(.010,.0178,p) : 1;
+    jacket.hidden=landed || (showInk && (!cover || assembly>0));
+    if (!jacket.hidden) {
+      jacket.style.opacity=cover;
+      jacket.style.setProperty('--rest',1-smooth(0,.010,p));
     }
     if (landed && !page.hidden) book.park?.();
     page.hidden=landed;
@@ -1768,8 +1791,6 @@ function makeTrack(video, fallback, redraw, sampleCost) {
         place(page,firstX,firstY+.096*(fit-h)*zoom,fit*1.605*17/15,plateAspect);
         return;
       }
-      const driftX=paperWidth*(detailed ? .006 : .0017)*tilt;
-      const driftY=paperWidth*(detailed ? .0022 : .001)*idle*Math.sin(sway*1.32);
       if (extraWide.matches) page.style.setProperty('--surround',1-smooth(0,.24,gather));
       // The final mask is the same vignette, in the new camera's coordinates.
       const cell=Math.round(31*smooth(.12,.97,gather));
@@ -1777,7 +1798,7 @@ function makeTrack(video, fallback, redraw, sampleCost) {
         exposure.style.maskPosition=(cell%8)*100/7+'% '+Math.floor(cell/8)*100/3+'%';
         edgeCell=cell;
       }
-      place(page,cx+driftX,cy+driftY,plateWidth*size/firstW,plateAspect);
+      place(page,cx,cy,plateWidth*size/firstW,plateAspect);
     }
   }
   function showLine(node,level,lift) {
@@ -2230,25 +2251,19 @@ function makeTrack(video, fallback, redraw, sampleCost) {
       return;
     }
     const restingDiagram=!trip && target===progress && Math.abs(progress-diagramStop)<.001;
-    const rest=!trip && progress===0 && target===0 && reading() && !book.surface.hidden;
-    if (reading()) sway+=dt*.00118;
     const easing=followTime();
     if (simple) progress=target;
     else if (trip?.settling) advanceSettle(now);
     else if (trip) advanceTrip(now);
     else progress=advancePose(blend(progress,target,1-Math.exp(-dt/easing)),dt);
     if (!trip && Math.abs(progress-target)<.0007) progress=target;
-    view=blend(view,viewGoal,1-Math.exp(-dt/104));
-    if (Math.abs(viewGoal-view)<.003) view=viewGoal;
     if (floating()) {
       phase+=dt*.00104;
       pointerX=blend(pointerX,aimX,1-Math.exp(-dt/246));
       pointerY=blend(pointerY,aimY,1-Math.exp(-dt/246));
     }
-    // During reading only the opening plate needs to be drawn.
-    if (rest) printPage(0,0,false,firstX,firstY,firstW);
-    else draw(restingDiagram);
-    if (trip || reading() || target!==progress || view!==viewGoal || floating()) redraw();
+    draw(restingDiagram);
+    if (trip || target!==progress || floating()) redraw();
   }
   function redraw() {
     if (!timer && !document.hidden) timer=requestAnimationFrame(tick);
@@ -2280,10 +2295,6 @@ function makeTrack(video, fallback, redraw, sampleCost) {
       aimX=clamp(e.clientX/w)*2-1;
       aimY=clamp(e.clientY/h)*2-1;
     }
-    if (e.pointerType==='mouse' && target<.008) {
-      viewGoal=clamp(e.clientX/w)*2-1;
-      redraw();
-    }
   },{passive:true});
   function release(e) {
     if (e.isPrimary) pressed=false;
@@ -2299,7 +2310,7 @@ function makeTrack(video, fallback, redraw, sampleCost) {
   window.addEventListener('blur',()=>{pressed=touching=false;drag=null;planSettle();redraw();});
   explore.addEventListener('dragstart',e=>e.preventDefault());
   explore.addEventListener('click',e=>{ if(ignoreClick && e.detail) e.preventDefault(); ignoreClick=false; });
-  document.documentElement.addEventListener('pointerleave',()=>{aimX=aimY=viewGoal=0;redraw();});
+  document.documentElement.addEventListener('pointerleave',()=>{aimX=aimY=0;redraw();});
   addEventListener('scroll',measure,{passive:true});
   addEventListener('resize',()=>layout(true));
   addEventListener('pageshow',()=>layout());
