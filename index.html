@@ -30,6 +30,7 @@
   scroll-padding-top:var(--offset);
   scroll-behavior:smooth;
 }
+:root:has(.cue:target) { scroll-behavior:auto; }
 * { box-sizing:border-box; }
 [hidden],.symbols { display:none!important; }
 body,h1,h2,h3,p,dl,dd,blockquote,figure { margin:0; }
@@ -415,18 +416,27 @@ h1 i { font-style:normal; margin-right:-.28em; }
   .inscription .meaning { font-size:clamp(12px,3.34vw,14px); letter-spacing:.016em; padding:0 12px; }
   .reveal-link { font-size:13px; min-height:36px; }
 }
-.notes { opacity:0; pointer-events:none; }
+.method { position:absolute; inset:0; opacity:0; pointer-events:none; text-align:center; }
+#method-name,#method-text { position:absolute; left:50%; width:92%; transform:translate(-50%,-50%); text-wrap:balance; }
+#method-name { top:16.5%; font-size:clamp(23px,min(2.12vw,3.4svh),34px); }
+#method-text { top:85.5%; font-size:clamp(14px,1.12vw,18px); line-height:1.7; color:#344759; }
+.simple .method { top:calc(2 * var(--screen)); height:var(--screen); }
+.notes { pointer-events:none; }
 .notes > svg { display:block; width:100%; height:100%; overflow:visible; }
 .notes > .paths-small { display:none; }
-.notes button .icon { width:.95em; height:.95em; }
-.notes button:hover .icon { transform:translate(3px,-3px); }
+.notes button span { font:500 .70em/1 Arial,sans-serif; letter-spacing:.06em; color:#55677b; }
+.notes button::after { content:""; position:absolute; left:0; bottom:7px; width:100%; height:2px; background:#ec781d; transform:scaleX(0); transform-origin:left; transition:transform .25s var(--ease); }
+.notes button[aria-pressed=true]::after { transform:scaleX(1); }
+.notes button[aria-pressed=true] span { color:#a44605; }
+.notes path.current { stroke:#cb6116; stroke-width:1.55; }
+@media (hover:hover) { .notes button:hover { color:#a44605; } }
 .notes[inert] button { pointer-events:none; }
 .notes path { stroke:#546273; stroke-width:1.1; fill:none; opacity:.78; stroke-dasharray:1; stroke-dashoffset:var(--draw,1); }
 .notes g { fill:var(--gold); stroke:white; stroke-width:2; }
 .notes button { display:flex; align-items:center; justify-content:center; gap:8px; padding-block:12px; pointer-events:auto; position:absolute; font-weight:500; letter-spacing:.04em; font-size:clamp(14px,1.2vw,20px); transform:translateY(-50%); white-space:nowrap; }
 .notes button:nth-of-type(1) { right:104%; top:25.6%; }
-.notes button:nth-of-type(2) { right:104%; top:73%; }
-.notes button:nth-of-type(3) { left:104%; top:32.5%; }
+.notes button:nth-of-type(3) { right:104%; top:73%; }
+.notes button:nth-of-type(2) { left:104%; top:32.5%; }
 .notes button:nth-of-type(4) { left:104%; top:74.5%; }
 .wayfinding { position:absolute; inset:auto 0 0; height:var(--bar); display:flex; align-items:center; justify-content:space-between; font-size:13px; font-weight:450; line-height:1.4; }
 .next { display:flex; align-items:center; gap:12px; padding:10px 0; color:#364656; }
@@ -466,14 +476,17 @@ h1 i { font-style:normal; margin-right:-.28em; }
   .wayfinding nav a { padding-inline:5px; }
   .next { gap:8px; }
   .scroll-icon { width:14px; height:22px; padding-top:4px; }
+  #method-name { top:16%; font-size:clamp(19px,min(5.7vw,3.45svh),29px); }
+  #method-text span { display:block; }
+  #method-text { top:84.5%; max-width:31em; width:87%; line-height:1.62; font-size:clamp(13px,2.1vw,16px); }
   .notes > .paths-wide { display:none; }
   .notes > .paths-small { display:block; }
   .notes > .paths-small path { stroke-width:1.9; }
   .notes button { font-size:clamp(13px,2.6vw,17px); gap:4px; }
-  .notes button:nth-of-type(1),.notes button:nth-of-type(3) { top:-6%; }
-  .notes button:nth-of-type(2),.notes button:nth-of-type(4) { top:107%; }
-  .notes button:nth-of-type(1),.notes button:nth-of-type(2) { right:auto; left:16%; }
-  .notes button:nth-of-type(3),.notes button:nth-of-type(4) { left:auto; right:18%; }
+  .notes button:nth-of-type(1),.notes button:nth-of-type(2) { top:-6%; }
+  .notes button:nth-of-type(3),.notes button:nth-of-type(4) { top:107%; }
+  .notes button:nth-of-type(1),.notes button:nth-of-type(3) { right:auto; left:16%; }
+  .notes button:nth-of-type(2),.notes button:nth-of-type(4) { left:auto; right:18%; }
   .topics { grid-template-columns:repeat(2,1fr); height:var(--grid); grid-template-rows:repeat(2,minmax(0,1fr)); }
   .topics button { height:100%; min-height:0; padding-top:calc(var(--grid) * .393 + 6px); }
   .topics button span { flex:none; position:relative; z-index:1; }
@@ -566,7 +579,7 @@ h1 i { font-style:normal; margin-right:-.28em; }
             <img decoding="async" fetchpriority="low" id="signature" hidden src="assets/signature.webp?v=15cdcf25301d" alt="">
             <img decoding="async" fetchpriority="low" id="unfolded" hidden src="assets/open.webp?v=12217f9b923c" alt="">
             <video id="suspension" hidden data-src="assets/suspension.mp4?v=91645d83adee" tabindex="-1" preload="none" muted playsinline disablepictureinpicture></video>
-            <video id="assembly" hidden data-src="assets/mechanism.mp4?v=0ff8182a0d22" tabindex="-1" preload="auto" muted playsinline disablepictureinpicture></video>
+            <video id="assembly" hidden data-src="assets/mechanism.mp4?v=edc2f1004feb" tabindex="-1" preload="auto" muted playsinline disablepictureinpicture></video>
             <video id="reflection" hidden data-src="assets/glint.mp4?v=3c89368fdf2e" loop tabindex="-1" preload="none" muted playsinline disablepictureinpicture></video>
           </div>
           <div class="letterpress">
@@ -575,8 +588,8 @@ h1 i { font-style:normal; margin-right:-.28em; }
                 <source media="(max-aspect-ratio: 39/50)" srcset="assets/page-tall.webp?v=dece15669ede">
                 <img src="assets/page-wide.webp?v=d84a2465c49f" alt="" fetchpriority="high">
               </picture>
-              <video id="compose" data-tall="assets/page-tall.mp4?v=06da3534d260" data-wide="assets/page-wide.mp4?v=52f3dadb3b7c" hidden muted playsinline disablepictureinpicture tabindex="-1" preload="auto"></video>
-              <video id="halfAngle" data-tall="assets/angle-tall.mp4?v=78c326ddad03" data-wide="assets/angle-wide.mp4?v=5e86e19b0592" hidden muted playsinline disablepictureinpicture tabindex="-1" preload="auto"></video>
+              <video id="compose" data-tall="assets/page-tall.mp4?v=e25fd89793c9" data-wide="assets/page-wide.mp4?v=6e3286b81275" hidden muted playsinline disablepictureinpicture tabindex="-1" preload="auto"></video>
+              <video id="halfAngle" data-tall="assets/angle-tall.mp4?v=f2942b7d2a11" data-wide="assets/angle-wide.mp4?v=52d2f74c6f44" hidden muted playsinline disablepictureinpicture tabindex="-1" preload="auto"></video>
             </div>
           </div>
           <div class="distribution">
@@ -602,10 +615,12 @@ h1 i { font-style:normal; margin-right:-.28em; }
           <div class="inscription">
             <p>功成事遂，百姓皆谓<em>我</em>自<em>然</em><i>。</i></p>
             <span class="meaning">好的技术，让人觉得事情本来就该这么顺手。</span>
-            <a class="reveal-link" href="#unfold">看看我们能做什么<svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            <a class="reveal-link" href="#unfold">看看我们怎么做<svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
           </div>
         </section>
-        <div class="notes" role="group" aria-label="选择业务方向" inert>
+        <section class="method" aria-labelledby="method-name" inert>
+          <h2 id="method-name">怎样让系统用起来更顺手？</h2>
+          <div class="notes" role="group" aria-label="选择一个步骤，看看订单改期的例子" inert>
           <svg aria-hidden="true" class="paths-wide" viewBox="0 0 1000 800" preserveAspectRatio="none">
             <path d="M233 326 127 205H-16"/><path d="M303 628 181 584H-16"/>
             <path d="M277 451 360 388H626L753 260H1016"/><path d="M783 527 897 596H1016"/>
@@ -616,32 +631,34 @@ h1 i { font-style:normal; margin-right:-.28em; }
             <path d="M277 451 360 388H626L870 256V-48H828"/><path d="M783 527 900 682V856H828"/>
             <g><circle cx="233" cy="326" r="9"/><circle cx="303" cy="628" r="9"/><circle cx="277" cy="451" r="9"/><circle cx="783" cy="527" r="9"/></g>
           </svg>
-          <button type="button" data-option="0" aria-controls="proposal" aria-haspopup="dialog">业务系统 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></button>
-          <button type="button" data-option="1" aria-controls="proposal" aria-haspopup="dialog">数据平台 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></button>
-          <button type="button" data-option="2" aria-controls="proposal" aria-haspopup="dialog">AI 工作流 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></button>
-          <button type="button" data-option="3" aria-controls="proposal" aria-haspopup="dialog">品牌与内容 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></button>
-        </div>
+            <button type="button" aria-pressed="true" aria-controls="method-text"><span>01</span>梳理流程</button>
+            <button type="button" aria-pressed="false" aria-controls="method-text"><span>02</span>试用原型</button>
+            <button type="button" aria-pressed="false" aria-controls="method-text"><span>03</span>对接系统</button>
+            <button type="button" aria-pressed="false" aria-controls="method-text"><span>04</span>业务验收</button>
+          </div>
+          <p id="method-text" aria-live="polite" aria-atomic="true">跟着销售改一次交期，看看同一个日期要填几遍、通知多少人。</p>
+        </section>
         <div class="wayfinding wrap">
           <a class="next" href="#woran"><span class="scroll-icon"></span><span>向下滚动，让句号归位</span></a>
-          <nav aria-label="首屏进度"><a href="#top" aria-label="回到首屏">01</a><i></i><a href="#woran" aria-label="我然标志">02</a><i></i><a href="#unfold" aria-label="查看拆解图">03</a><i></i><a href="#scenarios" aria-label="进入业务场景">04</a></nav>
+          <nav aria-label="首屏进度"><a href="#top" aria-label="回到首屏">01</a><i></i><a href="#woran" aria-label="我然标志">02</a><i></i><a href="#unfold" aria-label="查看工作方法">03</a><i></i><a href="#scenarios" aria-label="进入业务场景">04</a></nav>
         </div>
         <section class="solutions" aria-labelledby="question">
           <h2 id="question">你想先解决哪件事？</h2>
           <div class="topics">
               <button type="button" aria-haspopup="dialog" aria-controls="proposal" data-option="0">
-                <span class="choice-type">01　业务系统</span>
+                <span class="choice-type">业务系统</span>
                 <span class="choice-title">订单进度总要催 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></span>
               </button>
               <button type="button" aria-haspopup="dialog" aria-controls="proposal" data-option="1">
-                <span class="choice-type">02　数据平台</span>
+                <span class="choice-type">数据平台</span>
                 <span class="choice-title">几张报表对不上 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></span>
               </button>
               <button type="button" aria-haspopup="dialog" aria-controls="proposal" data-option="2">
-                <span class="choice-type">03　AI 工作流</span>
+                <span class="choice-type">AI 工作流</span>
                 <span class="choice-title">客服总在重复答 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></span>
               </button>
               <button type="button" aria-haspopup="dialog" aria-controls="proposal" data-option="3">
-                <span class="choice-type">04　品牌与内容</span>
+                <span class="choice-type">品牌与内容</span>
                 <span class="choice-title">产品卖点讲不清 <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></span>
               </button>
           </div>
@@ -893,7 +910,7 @@ h1 i { font-style:normal; margin-right:-.28em; }
 const woranAnchors = {"arc":[[233.13,346.72,314.65,624.18,276.72,454.51,793.13,482.34],[232.99,346.14,314.46,624.08,276.68,454.2,793.1,482.78],[232.85,345.57,314.27,623.97,276.64,453.89,793.06,483.23],[232.72,344.99,314.08,623.86,276.6,453.59,793.03,483.68],[232.58,344.42,313.89,623.74,276.56,453.3,792.99,484.13],[232.44,343.85,313.7,623.61,276.52,453.01,792.95,484.58],[232.31,343.29,313.51,623.47,276.48,452.72,792.91,485.03],[232.18,342.73,313.31,623.33,276.44,452.45,792.87,485.49],[232.05,342.17,313.11,623.17,276.41,452.19,792.83,485.94],[231.92,341.63,312.92,623.01,276.37,451.93,792.78,486.4],[231.8,341.09,312.71,622.84,276.34,451.69,792.74,486.85],[231.68,340.56,312.51,622.66,276.3,451.47,792.69,487.3],[231.56,340.04,312.3,622.47,276.27,451.26,792.63,487.76],[231.44,339.53,312.1,622.27,276.24,451.06,792.58,488.21],[231.33,339.04,311.88,622.07,276.21,450.88,792.52,488.66],[231.23,338.55,311.67,621.85,276.19,450.72,792.46,489.11],[231.13,338.08,311.45,621.62,276.16,450.57,792.39,489.56],[231.03,337.62,311.23,621.39,276.14,450.45,792.32,490.0],[230.93,337.17,311.01,621.14,276.12,450.34,792.25,490.45],[230.84,336.74,310.79,620.89,276.11,450.25,792.17,490.89],[230.76,336.33,310.56,620.62,276.09,450.18,792.09,491.33],[230.68,335.93,310.33,620.35,276.08,450.13,792.01,491.76],[230.6,335.54,310.09,620.07,276.07,450.1,791.92,492.2],[230.53,335.17,309.85,619.78,276.07,450.1,791.82,492.63],[230.47,334.81,309.61,619.48,276.06,450.11,791.72,493.06],[230.41,334.47,309.37,619.17,276.06,450.14,791.62,493.48],[230.35,334.15,309.12,618.85,276.06,450.19,791.51,493.91],[230.3,333.84,308.87,618.53,276.07,450.27,791.4,494.33],[230.25,333.54,308.62,618.2,276.08,450.36,791.28,494.74],[230.21,333.26,308.36,617.86,276.09,450.47,791.16,495.16],[230.17,333.0,308.1,617.51,276.1,450.6,791.03,495.57],[230.14,332.75,307.84,617.15,276.11,450.75,790.9,495.98],[230.11,332.51,307.58,616.79,276.13,450.92,790.77,496.38],[230.08,332.29,307.31,616.42,276.15,451.11,790.63,496.78],[230.06,332.08,307.04,616.05,276.18,451.31,790.49,497.18],[230.04,331.88,306.77,615.67,276.2,451.53,790.34,497.58],[230.03,331.69,306.49,615.28,276.23,451.76,790.19,497.97],[230.02,331.51,306.21,614.89,276.26,452.0,790.03,498.36],[230.01,331.35,305.94,614.5,276.29,452.26,789.87,498.75],[230.0,331.19,305.66,614.1,276.32,452.53,789.71,499.14],[230.0,331.04,305.37,613.69,276.36,452.81,789.54,499.53],[230.0,330.9,305.09,613.29,276.4,453.1,789.37,499.91],[230.0,330.77,304.81,612.88,276.43,453.4,789.2,500.29],[230.0,330.64,304.52,612.47,276.47,453.7,789.03,500.67],[230.01,330.52,304.23,612.05,276.51,454.01,788.85,501.05],[230.01,330.4,303.95,611.64,276.56,454.33,788.67,501.43],[230.02,330.28,303.66,611.22,276.6,454.65,788.49,501.81],[230.03,330.17,303.37,610.8,276.64,454.97,788.31,502.18],[230.03,330.06,303.08,610.38,276.68,455.29,788.13,502.56],[230.04,329.94,302.8,609.97,276.72,455.61,787.94,502.94],[230.05,329.83,302.51,609.55,276.77,455.93,787.76,503.32],[230.05,329.71,302.22,609.14,276.81,456.24,787.57,503.69],[230.06,329.59,301.94,608.72,276.85,456.55,787.39,504.07],[230.06,329.47,301.66,608.31,276.89,456.86,787.2,504.45],[230.07,329.34,301.37,607.9,276.93,457.15,787.02,504.83],[230.07,329.2,301.09,607.5,276.97,457.44,786.84,505.21],[230.07,329.06,300.81,607.1,277.01,457.73,786.65,505.59],[230.06,328.91,300.53,606.7,277.05,458.0,786.47,505.97],[230.06,328.75,300.26,606.31,277.08,458.26,786.3,506.36],[230.05,328.58,299.99,605.92,277.12,458.5,786.12,506.75],[230.04,328.4,299.72,605.53,277.15,458.74,785.95,507.13],[230.02,328.21,299.45,605.15,277.18,458.96,785.77,507.52],[230.01,328.01,299.18,604.78,277.21,459.16,785.61,507.92],[229.99,327.79,298.92,604.41,277.24,459.35,785.44,508.31],[229.96,327.56,298.66,604.05,277.26,459.53,785.28,508.71],[229.93,327.32,298.41,603.7,277.29,459.68,785.12,509.11],[229.9,327.07,298.16,603.35,277.31,459.82,784.96,509.51],[229.86,326.8,297.91,603.01,277.33,459.94,784.81,509.92],[229.82,326.52,297.66,602.68,277.34,460.04,784.67,510.33],[229.78,326.22,297.42,602.35,277.36,460.13,784.52,510.74],[229.73,325.91,297.18,602.04,277.37,460.19,784.39,511.15],[229.68,325.58,296.95,601.73,277.38,460.23,784.25,511.57],[229.62,325.23,296.72,601.42,277.38,460.26,784.12,511.99],[229.56,324.87,296.49,601.13,277.39,460.27,784.0,512.41],[229.49,324.5,296.27,600.84,277.39,460.25,783.88,512.84],[229.42,324.11,296.05,600.57,277.38,460.22,783.76,513.26],[229.35,323.71,295.84,600.3,277.38,460.17,783.65,513.69],[229.27,323.28,295.62,600.04,277.37,460.1,783.54,514.13],[229.19,322.85,295.41,599.78,277.36,460.01,783.44,514.56],[229.1,322.4,295.21,599.54,277.35,459.9,783.34,515.0],[229.02,321.94,295.01,599.3,277.34,459.78,783.25,515.44],[228.92,321.46,294.81,599.08,277.32,459.64,783.16,515.88],[228.83,320.97,294.61,598.86,277.3,459.48,783.07,516.32],[228.73,320.47,294.42,598.64,277.28,459.31,782.99,516.77],[228.62,319.96,294.22,598.44,277.25,459.12,782.91,517.21],[228.52,319.43,294.03,598.24,277.23,458.92,782.84,517.66],[228.41,318.89,293.85,598.06,277.2,458.71,782.76,518.11],[228.3,318.35,293.66,597.87,277.17,458.48,782.7,518.56],[228.19,317.79,293.48,597.7,277.14,458.24,782.63,519.01],[228.07,317.23,293.3,597.53,277.1,458.0,782.57,519.46],[227.95,316.66,293.12,597.37,277.07,457.74,782.5,519.91],[227.84,316.09,292.94,597.22,277.03,457.48,782.44,520.36],[227.72,315.51,292.76,597.07,276.99,457.21,782.39,520.82],[227.6,314.92,292.58,596.93,276.95,456.93,782.33,521.27],[227.48,314.33,292.4,596.79,276.91,456.65,782.27,521.72],[227.36,313.74,292.22,596.66,276.87,456.37,782.22,522.17],[227.24,313.14,292.04,596.54,276.83,456.08,782.16,522.62]],"release":[[227.82,353.89,336.83,628.97,289.75,479.75,804.16,489.59],[227.75,351.53,332.03,628.16,288.26,477.11,801.93,491.93],[227.94,349.01,327.57,627.03,286.69,474.31,799.81,493.99],[228.27,346.28,323.45,625.57,285.05,471.4,797.8,495.77],[228.63,343.39,319.7,623.79,283.52,468.63,795.94,497.29],[228.95,340.71,316.31,621.73,282.12,466.03,794.26,498.58],[229.25,338.29,313.24,619.4,280.87,463.65,792.76,499.64],[229.49,336.15,310.53,617.13,279.78,461.52,791.47,500.51],[229.69,334.3,308.23,615.14,278.84,459.66,790.39,501.19],[229.84,332.78,306.36,613.47,278.06,458.11,789.53,501.72],[229.94,331.59,304.91,612.13,277.46,456.88,788.88,502.11],[230.0,330.74,303.88,611.16,277.03,456.0,788.45,502.37],[230.03,330.23,303.28,610.58,276.77,455.46,788.2,502.52],[230.03,330.06,303.08,610.38,276.68,455.29,788.13,502.56]]};
 
 // Generated by frames.py from the matching MP4 files.
-const woranFrames={"angle-tall":{"w":1044,"h":1572,"length":584997,"config":[551,603],"pos":[991,43415,59852,76695,93338,111412,130302,196426,212798,229455,246475,263303,280374,346641,362910,379750,396938,415401,434550,498202,516549,535002,553237,570433,584997],"key":[0,6,12,18]},"angle-wide":{"w":1904,"h":1218,"length":725396,"config":[551,603],"pos":[991,60061,81266,102796,124341,147659,171031,257596,277517,297403,317431,338492,359346,448859,467825,487331,507769,528848,550362,635138,654254,673396,693063,711375,725396],"key":[0,6,12,18]},"mechanism":{"w":1400,"h":1120,"length":2704207,"config":[551,601],"pos":[1433,47346,63530,80102,96741,113575,131023,148266,166383,225078,243326,262292,282039,301989,322790,343793,365242,428997,449839,471742,493735,516245,538396,560962,582481,650668,669725,689464,709069,728160,746751,765324,783225,836560,851934,867617,882858,898111,912888,926971,940448,986461,997451,1008981,1020539,1031858,1043107,1053686,1062875,1119245,1120462,1123933,1129509,1136019,1143843,1152292,1162507,1201934,1213067,1226310,1240335,1254859,1270440,1286079,1302622,1353892,1371648,1390619,1410898,1431321,1453067,1474819,1497264,1563430,1585744,1609616,1633336,1657423,1681528,1706752,1731310,1790640,1813985,1838839,1863080,1886831,1910860,1934567,1958524,2023734,2046258,2069378,2092949,2116975,2141423,2166225,2190312,2255430,2277658,2300656,2324128,2347888,2370698,2393264,2415177,2478200,2498185,2518458,2538464,2557783,2576677,2594589,2612530,2672562,2686555,2697245,2704207],"key":[0,8,16,24,32,40,48,56,64,72,80,88,96,104,112]},"page-tall":{"w":1044,"h":1572,"length":1998153,"config":[551,603],"pos":[1279,46017,63049,79477,96835,114608,133575,152771,170931,239925,256573,273090,289394,307242,324808,342302,360206,426297,443929,462780,482471,502108,522253,542080,561021,615553,650563,666582,683328,701342,721156,741429,762105,820014,840844,863621,886821,910130,933267,956883,980362,1030566,1052918,1076302,1099500,1121846,1143370,1163942,1184356,1232752,1251750,1270738,1289880,1309513,1328651,1348197,1367271,1417229,1436474,1457478,1478283,1499490,1519418,1539907,1559469,1606321,1625157,1645231,1664746,1684152,1703324,1721774,1739486,1788067,1804391,1821278,1838290,1855206,1872507,1888976,1904097,1957046,1973155,1985786,1994474,1998153],"key":[0,8,16,24,32,40,48,56,64,72,80]},"page-wide":{"w":1904,"h":1218,"length":2560778,"config":[551,603],"pos":[1295,60443,82138,104441,126799,149094,173040,196775,219111,309324,328743,348851,369152,390654,412791,433764,455104,544378,564426,585073,606660,628410,650169,671800,692601,765220,809755,828329,846180,865929,886150,907424,930109,1006859,1029877,1055364,1082714,1110894,1139118,1167277,1196232,1267490,1294839,1323544,1352179,1380447,1408012,1434938,1461027,1532584,1556978,1582657,1608746,1634901,1660337,1685776,1710976,1779246,1803865,1830315,1857273,1884529,1912098,1939834,1967203,2034549,2059642,2085141,2109968,2135422,2160338,2184231,2208499,2277096,2298719,2321224,2343724,2366441,2389674,2411583,2432283,2508738,2529137,2544578,2556359,2560778],"key":[0,8,16,24,32,40,48,56,64,72,80]},"row":{"w":1920,"h":800,"length":795005,"config":[551,601],"pos":[1085,38714,46079,55203,66745,79860,94255,109231,125788,165395,182993,200685,217452,234437,250234,284764,302642,317000,331055,344422,357286,391461,404803,418966,431990,445845,459771,473077,486624,524226,537701,552365,567155,582761,597653,613015,628422,678491,692449,706914,720457,732928,744028,753155,759314,795005],"key":[0,8,14,20,28,36,44]},"square":{"w":960,"h":960,"length":595190,"config":[551,601],"pos":[1081,29738,35275,43116,52971,64015,76288,89453,103478,133625,148100,163316,178721,194505,209081,222020,234116,259930,270341,281191,292058,302895,313546,324913,335916,362028,372284,383144,394582,405858,416959,428034,439577,469693,479759,490520,501519,512319,522425,532025,541081,579030,585224,590628,594278,595190],"key":[0,8,16,24,32,40]},"suspension":{"w":1250,"h":1000,"length":2265476,"config":[551,603],"pos":[1387,43979,58148,72208,86246,138988,152438,165737,179146,233988,247535,261172,274979,331378,344646,358088,371131,429066,442008,454915,467819,525876,538323,550689,562968,622437,634586,646849,659227,718897,731165,743083,755576,814801,827132,839629,852088,910408,923244,935583,948161,1005602,1018548,1031480,1043978,1100901,1113435,1125829,1138006,1191603,1206615,1219964,1232993,1289802,1302573,1315185,1328065,1384502,1397367,1410130,1422580,1477742,1490171,1502208,1514302,1568942,1580591,1592180,1603673,1658016,1668833,1680897,1692028,1745846,1756753,1767943,1779395,1833050,1844473,1856232,1868039,1921906,1933658,1945381,1957413,2011826,2023514,2035461,2047419,2102143,2114080,2126032,2138175,2193597,2205616,2216698,2226311,2265476],"key":[0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84,88,92,96]}};
+const woranFrames={"angle-tall":{"w":1044,"h":1572,"length":441284,"config":[551,603],"pos":[991,34276,46610,59057,71901,85500,99186,147275,160185,173348,186999,199985,213071,260272,272850,285985,299338,313529,328599,375715,389803,403975,417930,430558,441284],"key":[0,6,12,18]},"angle-wide":{"w":1904,"h":1218,"length":535021,"config":[551,603],"pos":[991,45531,60984,76656,91941,108785,126612,190513,205584,220986,236327,252010,267571,332960,347204,362167,377428,393033,408811,471613,485594,499349,513050,525193,535021],"key":[0,6,12,18]},"mechanism":{"w":1400,"h":1120,"length":1970614,"config":[551,601],"pos":[1417,37212,48772,60417,72295,84443,96949,109232,122184,167561,179993,193326,207049,221098,236053,251575,267919,317422,332795,349037,365670,382026,398670,415219,431690,485777,499436,514081,528651,542936,557020,570818,584458,624773,636020,647704,659069,670786,681877,692213,702443,735224,743426,751725,760185,768550,776835,784290,791045,825561,826844,829263,833448,838053,843430,849666,857021,884917,892473,901637,911902,922934,934179,945626,957748,996263,1008932,1024170,1039111,1054256,1069696,1085457,1101138,1149925,1165154,1181748,1198331,1215117,1232142,1249784,1266910,1308798,1324573,1341601,1358549,1375271,1392321,1409517,1426922,1475611,1491703,1508365,1525495,1542735,1560199,1577606,1595237,1643637,1659483,1675919,1692985,1710136,1727064,1743382,1759480,1807288,1821213,1835438,1849493,1863550,1876881,1889095,1902335,1949056,1957918,1964488,1970614],"key":[0,8,16,24,32,40,48,56,64,72,80,88,96,104,112]},"page-tall":{"w":1044,"h":1572,"length":1377396,"config":[551,603],"pos":[1279,35543,48193,60966,74099,87657,101281,115782,129740,179615,192888,206250,218997,232856,246654,260491,274209,321037,334925,349858,365159,380291,395752,410746,425258,466222,495201,506391,518118,530867,543871,557490,571555,614604,628634,644021,659729,675529,691035,706101,720991,752682,765545,779360,792962,806446,819438,832303,844858,875018,885862,897167,908526,919701,930772,942012,953498,982870,994021,1006319,1019013,1031611,1044584,1057694,1070570,1101459,1113723,1127170,1140822,1154576,1168335,1181842,1195132,1231275,1242590,1254604,1266686,1278646,1290040,1300674,1311252,1352725,1360590,1367675,1372455,1377396],"key":[0,8,16,24,32,40,48,56,64,72,80]},"page-wide":{"w":1904,"h":1218,"length":1725878,"config":[551,603],"pos":[1279,46575,62806,79310,95338,111664,129122,146336,162583,228144,243231,258554,274030,290366,306739,322529,338162,403011,417900,433458,449298,464865,480756,495962,510148,564879,599790,609937,621009,633132,645615,658635,672669,729025,743184,759171,776945,794914,813872,832956,852407,900922,918159,937049,955359,973252,990692,1007986,1024756,1069054,1083543,1099575,1115490,1130936,1145783,1159874,1174232,1214559,1228015,1243161,1258795,1274328,1290259,1306437,1322446,1363598,1378431,1394788,1411090,1427703,1444598,1461345,1478464,1526503,1541348,1557662,1574156,1590199,1606308,1621603,1635713,1693797,1703826,1713239,1719380,1725878],"key":[0,8,16,24,32,40,48,56,64,72,80]},"row":{"w":1920,"h":800,"length":795005,"config":[551,601],"pos":[1085,38714,46079,55203,66745,79860,94255,109231,125788,165395,182993,200685,217452,234437,250234,284764,302642,317000,331055,344422,357286,391461,404803,418966,431990,445845,459771,473077,486624,524226,537701,552365,567155,582761,597653,613015,628422,678491,692449,706914,720457,732928,744028,753155,759314,795005],"key":[0,8,14,20,28,36,44]},"square":{"w":960,"h":960,"length":595190,"config":[551,601],"pos":[1081,29738,35275,43116,52971,64015,76288,89453,103478,133625,148100,163316,178721,194505,209081,222020,234116,259930,270341,281191,292058,302895,313546,324913,335916,362028,372284,383144,394582,405858,416959,428034,439577,469693,479759,490520,501519,512319,522425,532025,541081,579030,585224,590628,594278,595190],"key":[0,8,16,24,32,40]},"suspension":{"w":1250,"h":1000,"length":2265476,"config":[551,603],"pos":[1387,43979,58148,72208,86246,138988,152438,165737,179146,233988,247535,261172,274979,331378,344646,358088,371131,429066,442008,454915,467819,525876,538323,550689,562968,622437,634586,646849,659227,718897,731165,743083,755576,814801,827132,839629,852088,910408,923244,935583,948161,1005602,1018548,1031480,1043978,1100901,1113435,1125829,1138006,1191603,1206615,1219964,1232993,1289802,1302573,1315185,1328065,1384502,1397367,1410130,1422580,1477742,1490171,1502208,1514302,1568942,1580591,1592180,1603673,1658016,1668833,1680897,1692028,1745846,1756753,1767943,1779395,1833050,1844473,1856232,1868039,1921906,1933658,1945381,1957413,2011826,2023514,2035461,2047419,2102143,2114080,2126032,2138175,2193597,2205616,2216698,2226311,2265476],"key":[0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84,88,92,96]}};
 
 // Native seeking is the fallback. On compatible browsers a single MP4 download
 // also gives us random access to its H.264 samples, without any transcoding.
@@ -1039,7 +1056,17 @@ function makeTrack(video, fallback, redraw) {
       } else if (data && !decoder && shown!==goal) prepare();
       return !!data;
     },
-    buffered(frame) { return legacy ? fallback.ready : !!file && received>=file.pos[frame+1]; },
+    // An individual sample may have arrived before its GOP can be decoded.
+    // Only signal readiness when the complete group is in memory.
+    buffered(frame) {
+      if (legacy) return fallback.buffered(frame);
+      if (!file || !config) return false;
+      const end=file.key.find(i=>i>frame) ?? file.pos.length-1;
+      return received>=file.pos[end];
+    },
+    primePose() {
+      if (!legacy && config && !decoder) prepare();
+    },
     get pending() {
       if (legacy) return fallback.pending;
       return !!decoder && shown>=0 && goal!==shown && received>=file.pos[goal+1];
@@ -1133,6 +1160,28 @@ function makeTrack(video, fallback, redraw) {
   const portrait = matchMedia('(max-aspect-ratio:39/50)');
   const opening = $('.opening');
   const notes = $('.notes');
+  const method = $('.method');
+  const copy = $('#method-text');
+  const stages = all('button',notes);
+  const examples = [
+    copy.textContent,
+    '让销售先在原型里改一次交期，看看能不能一眼找到入口。',
+    '销售改一次日期，仓库和客服就能看到同一个交期。',
+    '试着把交期改回去，看看旧提醒是否撤销、改动记录还在不在。'
+  ];
+  const leaders = all('svg',notes).map(svg=>all('path',svg));
+  function selectStage(i) {
+    stages.forEach((button,n)=>button.setAttribute('aria-pressed',String(n===i)));
+    // The projected pins are stored left-column first. Read the steps row by row.
+    leaders.forEach(paths=>paths.forEach((path,n)=>path.classList.toggle('current',[0,2,1,3][i]===n)));
+    const text=examples[i];
+    const split=text.indexOf('，')+1;
+    const detail=document.createElement('span');
+    detail.textContent=text.slice(split);
+    copy.replaceChildren(text.slice(0,split),detail);
+  }
+  stages.forEach((button,i)=>button.addEventListener('click',()=>selectStage(i)));
+  selectStage(0);
   const identity = $('.identity');
   const paperLight = $('.paper-light');
   const wash=$('.wash'), veil=$('.veil');
@@ -1205,7 +1254,14 @@ function makeTrack(video, fallback, redraw) {
         flush();
         return loaded;
       },
-      buffered(frame) { return loaded; },
+      buffered(frame) {
+        if (!loaded) return false;
+        const t=(frame+.12)/30;
+        for(let i=0;i<video.buffered.length;i++) {
+          if (video.buffered.start(i)<=t && video.buffered.end(i)>t) return true;
+        }
+        return video.readyState>=4;
+      },
       get pending() { return loaded && primed && (video.seeking || sent!==goal); },
       get surface() { return video; },
       get ready() { return loaded; },
@@ -1272,7 +1328,7 @@ function makeTrack(video, fallback, redraw) {
   }
   const hoverVideo=$('#suspension');
   const middle=deck(hoverVideo,true);
-  let phase=0, pointerX=0, pointerY=0, aimX=0, aimY=0, warm=false;
+  let hoverPose=0, phase=0, pointerX=0, pointerY=0, aimX=0, aimY=0, warm=false;
   let obscured=false;
   const dialogChanges=new MutationObserver(()=>{
     obscured=Boolean(document.querySelector('dialog[open]'));
@@ -1317,13 +1373,16 @@ function makeTrack(video, fallback, redraw) {
     firstX = w/2;
     firstY = h/2;
     firstW = (tall ? 1.18 : .74)*paperWidth;
-    midW = small ? Math.min(w*1.07,h*.81) : Math.min(w*.68,h*1.024,1650);
+    midW = small ? Math.min(w*1.07,h*(h<690 ? .58 : .65)) : Math.min(w*.68,h*.93,1650);
     markWidth=Math.min(w*(w/h<=1.20 ? .89 : .54),h*.697,920);
     stage.style.setProperty('--mark',markWidth+'px');
     notes.style.width=midW+'px';
-    notes.style.transform='translate3d('+(w*.5-midW*.5)+'px,'+(h*(simple ? 2.51 : .51)-midW*.4)+'px,0)';
+    notes.style.transform='translate3d('+(w*.5-midW*.5)+'px,'+(h*.51-midW*.4)+'px,0)';
+    // Font swaps and pageshow can arrive during the first gesture. Refit
+    // the stage without jumping the rendered frame to the scrollbar position.
+    const preserve=oldLength && !simple && (trip || gesture || drag?.active || waitingSince);
     measure();
-    progress=target;
+    if (!preserve) progress=target;
     draw();
   }
   function setup(fallback=false) {
@@ -1346,22 +1405,22 @@ function makeTrack(video, fallback, redraw) {
         bookMode=mode;
         book.load(compose.dataset[mode],'page-'+mode);
       }
-      if (book.ready && at<.04 && !trip && halfMode!==mode) {
+      if (book.ready && one.buffered(48) && at<.04 && !trip && halfMode!==mode) {
         halfMode=mode;
         halves.load(halfAngle.dataset[mode],'angle-'+mode);
       }
     }
-    if (!started && at>.005 && at<.84 && (!trip?.cold || book.buffered(72))) {
+    if (!started && at<.84 && (book.buffered(56) || at>=.24 && (!bookMode || progress>=.23))) {
       started=true;
       one.load(mainVideo.dataset.src,'mechanism');
     }
     if (at>.16 && at<.45 && one.ready) loadLight();
-    if (!warm && at>.31 && at<.82) {
+    if (!warm && at>.31 && at<.82 && (one.ready || at>.58)) {
       warm=true;
       hoverVideo.preload='auto';
       middle.load(hoverVideo.dataset.src,'suspension');
     }
-    if (at>.5) {
+    if (at>.5 && (middle.buffered(48) || at>.72)) {
       const mode=small?'phone':'wide';
       if (rowMode!==mode) {
         rowMode=mode;
@@ -1375,7 +1434,13 @@ function makeTrack(video, fallback, redraw) {
     previousY=scrollY;
     target=clamp(scrollY/journey);
     prime(target);
-    if (!trip) planSettle(from);
+    if (!trip) {
+      planSettle(from);
+      if (Math.abs(target-progress)<.0007) {
+        waitingSince=0;
+        stage.removeAttribute('aria-busy');
+      }
+    }
     if (scrollY>10) viewGoal=0;
     redraw();
   }
@@ -1391,9 +1456,9 @@ function makeTrack(video, fallback, redraw) {
     });
     const href=['#woran','#unfold','#scenarios','#services'][stop];
     next.href=href;
-    nextText.textContent=['向下滚动，让句号归位','继续滚动，展开业务方向','继续滚动，看看解决思路','继续了解业务能力'][stop];
+    nextText.textContent=['向下滚动，让句号归位','继续滚动，看看我们怎么做','继续滚动，选择业务场景','继续了解业务能力'][stop];
     explore.href=href;
-    explore.setAttribute('aria-label',['拼合我然标志','展开标志，查看业务方向','查看业务场景','了解业务能力'][stop]);
+    explore.setAttribute('aria-label',['拼合我然标志','展开标志，查看工作方法','查看业务场景','了解业务能力'][stop]);
   }
   function printPage(p,gather,bridge,cx,cy,size) {
     // Let the actual cube finish the sentence. Settle the reading angle
@@ -1407,10 +1472,7 @@ function makeTrack(video, fallback, redraw) {
     const key=12+12*tilt;
     const assembly=Math.round(60*gather);
     const pageFrame=assembly ? 24+assembly : Math.round(key);
-    if (!simple && !trip && book.ready && p<.018) {
-      if (halfMode!==bookMode) prime(target);
-      if (!started && halves.ready) prime(.06);
-    }
+    if (!simple && !trip && book.ready && p<.018 && halfMode!==bookMode) prime(target);
     const showInk=!simple && book.seek(pageFrame) && book.hasPose && bridge<1;
     const idleAngle=!simple && p<.018 && halfMode===bookMode;
     if (idleAngle) halves.seek(Math.min(23,Math.floor(key)));
@@ -1451,20 +1513,22 @@ function makeTrack(video, fallback, redraw) {
     const gather=clamp((paper-.018)/.162);
     const bridge=smooth(.17,.186,paper);
     const turn=clamp((paper-.18)/.1296);
-    const open=clamp((unfold-.151)/.729);
+    // The light leaves first. Start pulling away as the caption recedes,
+    // leaving the last fifth of the leg for the hanging parts to take over.
+    const open=clamp((unfold-.064)/.724);
     const key=simple ? 115 : 48*turn+67*open;
     const frame=Math.max(0,key-64);
-    const captions=simple ? 1 : smooth(.742,.927,unfold)*(1-smooth(.098,.257,depart));
+    const captions=simple ? 1 : smooth(.649,.858,unfold)*(1-smooth(.098,.257,depart));
     const exit=clamp((depart-.239)/.696);
     const handoff=smooth(.185,.239,depart);
     const finish=simple ? 1 : smooth(.642,.939,depart);
     const disappear=smooth(.003,.052,paper);
-    const portraitEase=smooth(.263,.842,arrive)*(1-smooth(.103,.823,unfold));
+    const portraitEase=smooth(.263,.842,arrive)*(1-smooth(.014,.786,unfold));
     paperLight.style.opacity=portraitEase;
     // The name opens out from the joined mark. Read the line first, then
     // pick out the two characters in the quotation. All cues are reversible.
-    const name=simple ? 1 : smooth(.573,.802,arrive)*(1-smooth(.126,.305,unfold));
-    const text=simple ? 1 : smooth(.718,.865,arrive)*(1-smooth(.087,.226,unfold));
+    const name=simple ? 1 : smooth(.573,.802,arrive)*(1-smooth(.064,.254,unfold));
+    const text=simple ? 1 : smooth(.718,.865,arrive)*(1-smooth(.042,.194,unfold));
     const explanation=simple ? 1 : smooth(.803,.946,arrive)*(1-smooth(.048,.176,unfold));
     const link=simple ? 1 : smooth(.874,.990,arrive)*(1-smooth(.008,.122,unfold));
     identity.style.visibility=name>.001 ? 'visible' : 'hidden';
@@ -1478,11 +1542,15 @@ function makeTrack(video, fallback, redraw) {
     showLine(continueLink,link,6);
     identity.inert=link<.65;
     // Both ends of the light dissolve lie inside the square-on camera hold.
-    const glow=smooth(.849,.978,arrive)*(1-smooth(.005,.150,unfold));
-    const drift=smooth(.795,.96,unfold)*(1-smooth(.11,.326,depart));
-    const lift=smooth(.88,.971,unfold)*(1-smooth(.078,.185,depart));
+    const glow=smooth(.849,.978,arrive)*(1-smooth(.001,.063,unfold));
+    const drift=smooth(.707,.955,unfold)*(1-smooth(.11,.326,depart));
+    const lift=smooth(.788,.996,unfold)*(1-smooth(.078,.185,depart));
     const angle=.75*Math.sin(phase)+.105*Math.sin(.58*phase+.67)+.135*pointerX;
-    const offset=Math.round(lift*angle*48);
+    // The last release pose mates with suspension frame 48. A late
+    // suspension download must also start at 48, never at an arbitrary angle.
+    const desiredPose=middle.hasPose ? Math.round(lift*angle*48) : 0;
+    const offset=hoverPose=lift===0 ? 0 :
+      hoverPose+Math.max(-1,Math.min(1,desiredPose-hoverPose));
     const lens=1.058-.160*smooth(.36,1.48,act-1)+drift*(.004*Math.sin(phase*1.34)+.006*pointerY);
     const trackSize=midW*lens;
     const panX=midW*drift*(.0046*Math.cos(phase)+.009*pointerX);
@@ -1507,7 +1575,8 @@ function makeTrack(video, fallback, redraw) {
     place(mainPlate,cx,cy,size);
     mainPlate.style.opacity=bridge>0 || simple ? 1-smooth(.75,1,handoff) : 0;
     wash.style.opacity=smooth(.24,2.09,act);
-    notes.style.opacity=captions;
+    method.style.opacity=captions;
+    method.inert=captions<.56;
     notes.style.setProperty('--draw',1-captions);
     notes.inert=captions<.56;
     veil.style.opacity=(1-smooth(.128,.252,paper))*(.36+.64*smooth(.04,.128,paper));
@@ -1532,10 +1601,10 @@ function makeTrack(video, fallback, redraw) {
     if (!reflection.hasAttribute('src') && !simple && one.ready && progress>.16 && progress<.45) loadLight();
     const mainReady=!simple && one.seek(key) && one.hasPose;
     const finalReady=!simple && two.seek(44*exit) && two.hasPose;
-    const hovering=!simple && middle.seek(48+offset) && middle.hasPose && unfold>=.88 && depart<=.185;
+    const hovering=!simple && middle.seek(48+offset) && middle.hasPose && unfold>=.788 && depart<=.185;
     // Stack the two sources absolutely on the same plate. A few frames of
     // dissolve at the matching poses avoid a codec/lighting seam.
-    const mix=hovering ? smooth(.88,.944,unfold)*(1-smooth(.152,.185,depart)) : 0;
+    const mix=hovering ? smooth(.788,.828,unfold)*(1-smooth(.152,.185,depart)) : 0;
     one.surface.hidden=!mainReady || mix===1 || bridge===0 || handoff===1;
     showLight(glow);
     middle.surface.hidden=mix===0;
@@ -1600,6 +1669,8 @@ function makeTrack(video, fallback, redraw) {
     clearSettle();
     const y=scrollY;
     if (!g || !canSettle(y) || pressed || touching || drag?.active) return;
+    // A compositor scroll may already be ahead of the last main-thread event.
+    if (Math.abs(y-previousY)>.9) { measure(); return; }
     const step=journey/3, at=y/step, dir=g.dir;
     let index=Math.round(at);
     const threshold=Math.min(80,step*.11);
@@ -1613,7 +1684,7 @@ function makeTrack(video, fallback, redraw) {
     const span=end-progress;
     const dist=Math.abs(span)*3;
     const leg=Math.min(2,Math.floor((at+index)*.5));
-    const duration=Math.min(2190,175+[2020,1470,1110][leg]*dist);
+    const duration=Math.min(2280,175+[2110,1540,1110][leg]*dist);
     // Match the tail of the existing exponential follow, then decelerate
     // into the stop. Separate document and visual starts avoid a scroll jump.
     const speed=dist<.001 ? 0 : Math.max(0,Math.min(1.7,(target-progress)*duration/(followTime()*span)));
@@ -1625,7 +1696,7 @@ function makeTrack(video, fallback, redraw) {
   // These are the steepest sections of the three scroll-to-frame mappings
   // in draw(). One refresh may consume at most two poses during a normal
   // single-chapter gesture, even after a long task or a coarse wheel tick.
-  const rates=[60*.365/.162,67/.729,44/.696];
+  const rates=[60*.365/.162,67/.724,44/.696];
   function advancePose(desired,dt) {
     const delta=desired-progress;
     if (!delta || scrollY>journey+1) return desired;
@@ -1633,7 +1704,7 @@ function makeTrack(video, fallback, redraw) {
     const rate=rates[part];
     // Catch up sooner when intentionally traversing multiple chapters.
     const finishing=trip?.settling && Math.abs(trip.from-trip.to)<.38;
-    const step=Math.min(2,Math.max(.45,dt*(finishing ? .060 : .105)))*
+    const step=Math.min(2,Math.max(.40,dt*(finishing ? .060 : .088)))*
       (Math.abs(delta)>.35 ? 2 : 1)/(rate*3);
     return Math.abs(delta)<=step ? desired : progress+Math.sign(delta)*step;
   }
@@ -1643,7 +1714,7 @@ function makeTrack(video, fallback, redraw) {
   function awaitingPose(now) {
     const at=progress*3;
     const active=at>.048 && at<.508 ? book :
-      (at>=.508 && at<.849 || at>1.15 && at<1.88) ? one :
+      (at>=.508 && at<.849 || at>1.064 && at<1.788) ? one :
       at>2.235 && at<2.94 ? two : null;
     if (!active || !active.pending || active.surface.hidden) { frameWait=0; return false; }
     if (!frameWait) frameWait=now;
@@ -1670,7 +1741,8 @@ function makeTrack(video, fallback, redraw) {
   }
   function interrupt() {
     clearSettle();
-    if (trip) stage.removeAttribute('aria-busy');
+    waitingSince=0;
+    stage.removeAttribute('aria-busy');
     trip=null;
   }
   function playTo(event) {
@@ -1698,33 +1770,15 @@ function makeTrack(video, fallback, redraw) {
       return;
     }
     const leg=Math.max(0,Math.min(2,Math.floor((progress+end)*1.5)));
-    const cold=leg===0 && progress<.006 && !book.ready;
-    trip={leg,cold,wait:performance.now(),from:progress,to:end,index,duration:Math.max(90,durations[leg]*distance),
+    trip={leg,from:progress,to:end,index,duration:Math.max(90,durations[leg]*distance),
           ramp:leg===0 ? .12 : .14,elapsed:0,last:performance.now(),keyboard:event.detail===0};
     prime([.08,.42,.69][leg]);
     redraw();
   }
   function advanceTrip(now) {
     const leg=trip;
-    // An immediate click on a cold connection should not skip the entire
-    // assembly. Leave wheel/touch in control and bound the wait if offline.
-    // On an immediate first click, give the first strip the connection.
-    // Start moving before it finishes; its last part overlaps the next download.
-    if (leg.cold && !started && (book.buffered(72) || now-leg.wait>3300)) {
-      leg.cold=book.buffered(72);
-      prime(.08);
-    }
-    const waiting=leg.leg===0 ? (!book.buffered(54) || (!leg.cold && leg.from>.05 && !one.buffered(30))) :
-      leg.leg===1 ? !one.ready : !two.ready;
-    const joining=leg.cold && leg.elapsed>=leg.duration*.484 && leg.elapsed<leg.duration*.525 && !one.buffered(15);
-    if ((!leg.elapsed && waiting || joining) && now-leg.wait<3900) {
-      leg.last=now;
-      if (now-leg.wait>180 && !stage.hasAttribute('aria-busy')) stage.setAttribute('aria-busy','true');
-      return;
-    }
-    if (stage.hasAttribute('aria-busy')) stage.removeAttribute('aria-busy');
     // Limit lost time on a slow frame so the next frame cannot skip an act.
-    trip.elapsed+=Math.min(30,Math.max(0,now-trip.last));
+    trip.elapsed+=Math.min(24,Math.max(0,now-trip.last));
     trip.last=now;
     const t=clamp(trip.elapsed/leg.duration);
     // Short acceleration and braking ramps preserve time for the actual
@@ -1767,11 +1821,56 @@ function makeTrack(video, fallback, redraw) {
     },passiveCapture);
   }
   addEventListener('pagehide',interrupt);
+  // One buffer policy for mouse wheels, touch, timed clicks and settling.
+  // The old click-only check let scrolling advance the camera and typography
+  // while an incomplete group of H.264 frames was still on the wire.
+  let waitingSince=0;
+  function holdForMedia(now) {
+    const from=progress*3, to=(trip ? trip.to : target)*3;
+    const forward=to>from;
+    let hold=false;
+    if (Math.abs(to-from)<1.06 && scrollY<=journey+1 && to!==from) {
+      if (forward && from<.85 && to>.048) {
+        if (!bookMode || !started) prime(.08);
+        if (from<.048) {
+          hold=!book.buffered(67) || !one.buffered(7) || !book.hasPose;
+        } else if (from<.49) {
+          const n=24+Math.ceil(60*clamp((from*.365-.018)/.162));
+          hold=!book.buffered(Math.min(n+5,84));
+          if (from>.32) one.primePose?.();
+          if (from>.454) hold||=!one.buffered(15) || !one.hasPose;
+        } else {
+          hold=!one.buffered(Math.min(48,Math.ceil((from*.365-.18)*48/.1296)+5));
+        }
+      } else if (!forward && from<=1 && to<.85) {
+        if (!bookMode) prime(.08);
+        hold=!one.buffered(48) || (to<.51 && !book.ready);
+      } else if (forward && from>=1 && from<1.79 && to>1.05) {
+        if (from<1.065) {
+          one.primePose?.();
+          hold=!one.ready || !one.hasPose;
+        }
+        if (from>1.45) middle.primePose?.();
+      } else if (forward && from>=2 && from<2.24 && to>2.23) {
+        if (!rowMode) prime(.8);
+        hold=!two.ready;
+      }
+    }
+    if (hold) {
+      if (!waitingSince) waitingSince=now;
+      if (now-waitingSince<4600) {
+        if (now-waitingSince>140 && !stage.hasAttribute('aria-busy')) stage.setAttribute('aria-busy','true');
+        return true;
+      }
+    } else waitingSince=0;
+    if (stage.hasAttribute('aria-busy')) stage.removeAttribute('aria-busy');
+    return false;
+  }
   function tick(now) {
     timer=0;
-    const dt=Math.min(65,Math.max(8,now-previous));
+    const dt=Math.min(34,Math.max(5,now-previous));
     previous=now;
-    if (!simple && (trip || target!==progress) && awaitingPose(now)) {
+    if (!simple && !obscured && (trip || target!==progress) && (holdForMedia(now) || awaitingPose(now))) {
       if (trip) trip.last=now;
       redraw();
       return;
