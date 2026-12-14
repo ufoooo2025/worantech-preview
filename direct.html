@@ -360,6 +360,8 @@ dialog[open] { animation: rise .38s var(--ease); }
 }
 .exposure { position:absolute; inset:0; mask:url("assets/direct/flight-edge.png?v=dfc65f6b12ce") 0 0 / 800% 400% no-repeat; }
 .exposure.baked { mask:none; }
+.exposure picture { z-index:1; }
+.studio #reading-light { position:absolute; inset:0; z-index:2; }
 .intro { position:relative; height:100%; pointer-events:none; }
 .opening { position:absolute; inset:0; text-align:center; will-change:opacity,transform; }
 h1 { position:absolute; right:calc(50% - var(--page) * .246); top:calc(50% - var(--page) * .026); transform:translateY(-50%); font-family:WoranSong,"Songti SC",serif; font-size:min(var(--page) * .044, 56px + var(--page) * .012); font-weight:605; line-height:1.28; letter-spacing:max(.04em,var(--page) * .0455 - 1em); color:#111d2b; white-space:nowrap; }
@@ -431,8 +433,18 @@ h1 i { font-style:normal; margin-right:-.28em; }
 .notes button::after { content:""; position:absolute; left:0; bottom:7px; width:100%; height:2px; background:#ec781d; transform:scaleX(0); transform-origin:left; transition:transform .25s var(--ease); }
 .notes button[aria-pressed=true]::after { transform:scaleX(1); }
 .notes button[aria-pressed=true] span { color:#a44605; }
-.notes path.current { stroke:#cb6116; stroke-width:1.55; }
-@media (hover:hover) { .notes button:hover { color:#a44605; } }
+.notes path.current { stroke:#d96817; stroke-width:1.65; opacity:1; }
+.notes path:not(.leader-hit) { transition:stroke .16s ease,stroke-width .16s ease; }
+.notes circle { fill:#919fae; transition:fill .16s ease; }
+.notes circle.current { fill:var(--gold); }
+.notes svg .leader-hit { stroke:transparent; stroke-width:20; stroke-dasharray:none; vector-effect:non-scaling-stroke; }
+.notes svg .part-hit { fill:transparent; }
+.notes:not([inert]) .leader-hit { pointer-events:stroke; cursor:pointer; }
+.notes:not([inert]) .part-hit { pointer-events:fill; cursor:pointer; }
+@media (hover:hover) and (pointer:fine) {
+  .notes button:hover { color:#a44605; }
+  .notes button:hover::after { transform-origin:var(--pointer,50%) center; transform:scaleX(.68); }
+}
 .notes[inert] button { pointer-events:none; }
 .notes path { stroke:#546273; stroke-width:1.1; fill:none; opacity:.78; stroke-dasharray:1; stroke-dashoffset:var(--draw,1); }
 .notes g { fill:var(--gold); stroke:white; stroke-width:2; }
@@ -484,7 +496,7 @@ h1 i { font-style:normal; margin-right:-.28em; }
   #method-text { top:84.5%; max-width:31em; width:87%; line-height:1.62; font-size:clamp(13px,2.1vw,16px); }
   .notes > .paths-wide { display:none; }
   .notes > .paths-small { display:block; }
-  .notes > .paths-small path { stroke-width:1.9; }
+  .notes > .paths-small path:not(.leader-hit) { stroke-width:1.9; }
   .notes button { font-size:clamp(13px,2.6vw,17px); gap:4px; }
   .notes button:nth-of-type(1),.notes button:nth-of-type(2) { top:-6%; }
   .notes button:nth-of-type(3),.notes button:nth-of-type(4) { top:107%; }
@@ -539,8 +551,8 @@ h1 i { font-style:normal; margin-right:-.28em; }
 #suspension,canvas[data-for=suspension] { z-index:1; }
 
 </style>
-  <link rel="preload" href="assets/direct/page-wide.webp?v=96e469b98340" as="image" media="(aspect-ratio > 39/50)" fetchpriority="high">
-  <link rel="preload" href="assets/direct/page-tall.webp?v=95f89c84bbc6" as="image" media="(max-aspect-ratio:39/50)" fetchpriority="high">
+  <link rel="preload" as="image" imagesrcset="assets/direct/page-wide.webp?v=96e469b98340 1904w, assets/direct/detail-wide.webp?v=94b0a53bff69 3808w" imagesizes="min(114vw, 182vh)" media="(aspect-ratio > 39/50)" fetchpriority="high">
+  <link rel="preload" as="image" imagesrcset="assets/direct/page-tall.webp?v=95f89c84bbc6 1044w, assets/direct/detail-tall.webp?v=b41addb3fcda 2088w" imagesizes="max(101vw, min(126vw, 76vh))" media="(max-aspect-ratio:39/50)" fetchpriority="high">
   
   
   
@@ -587,9 +599,10 @@ h1 i { font-style:normal; margin-right:-.28em; }
           <div class="letterpress">
             <div class="exposure">
               <picture>
-                <source media="(max-aspect-ratio: 39/50)" srcset="assets/direct/page-tall.webp?v=95f89c84bbc6">
-                <img src="assets/direct/page-wide.webp?v=96e469b98340" alt="" fetchpriority="high">
+                <source media="(max-aspect-ratio: 39/50)" srcset="assets/direct/page-tall.webp?v=95f89c84bbc6 1044w, assets/direct/detail-tall.webp?v=b41addb3fcda 2088w" sizes="max(101vw, min(126vw, 76vh))">
+                <img src="assets/direct/page-wide.webp?v=96e469b98340" srcset="assets/direct/page-wide.webp?v=96e469b98340 1904w, assets/direct/detail-wide.webp?v=94b0a53bff69 3808w" sizes="min(114vw, 182vh)" alt="" fetchpriority="high">
               </picture>
+              <img id="reading-light" data-wide="assets/direct/detail-wide-light.webp?v=0b7dec6b4cfb" data-tall="assets/direct/detail-tall-light.webp?v=68654778b83e" alt="" fetchpriority="low" decoding="async" hidden>
               <video id="compose" data-tall="assets/direct/flight-tall.mp4?v=5c84d539340a" data-wide="assets/direct/flight-wide.mp4?v=936264fdd7fa" data-flat="assets/direct/flight-flat.mp4?v=fd4a9b8490fc" hidden muted playsinline disablepictureinpicture tabindex="-1" preload="auto"></video>
               <video id="halfAngle" data-tall="assets/direct/angle-tall.mp4?v=7c8029c84ba9" data-wide="assets/direct/angle-wide.mp4?v=6fbcbbe553dc" hidden muted playsinline disablepictureinpicture tabindex="-1" preload="auto"></video>
             </div>
@@ -1307,6 +1320,8 @@ function makeTrack(video, fallback, redraw, sampleCost) {
   const compose = $('#compose');
   const halfAngle = $('#halfAngle');
   const jacket = $('picture',page);
+  const readingLight = $('#reading-light');
+  let detailed=false, litMode='';
   const exposure = $('.exposure',page);
   const portrait = matchMedia('(max-aspect-ratio:39/50)');
   const extraWide = matchMedia('(min-aspect-ratio:19/10)');
@@ -1326,17 +1341,41 @@ function makeTrack(video, fallback, redraw, sampleCost) {
     '试着把交期改回去，看看旧提醒是否撤销、改动记录还在不在。'
   ];
   const leaders = all('svg',notes).map(svg=>all('path',svg));
+  const stageAtPin=[0,2,1,3];
+  const dots=all('svg',notes).map(svg=>all('circle',svg));
+  let currentStage=-1;
   function selectStage(i) {
+    if (i===currentStage) return;
+    currentStage=i;
     stages.forEach((button,n)=>button.setAttribute('aria-pressed',String(n===i)));
     // The projected pins are stored left-column first. Read the steps row by row.
-    leaders.forEach(paths=>paths.forEach((path,n)=>path.classList.toggle('current',[0,2,1,3][i]===n)));
+    leaders.forEach((paths,k)=>paths.forEach((path,n)=>{
+      const selected=stageAtPin[n]===i;
+      path.classList.toggle('current',selected);
+      dots[k][n].classList.toggle('current',selected);
+    }));
     const text=examples[i];
     const split=text.indexOf('，')+1;
     const detail=document.createElement('span');
     detail.textContent=text.slice(split);
     copy.replaceChildren(text.slice(0,split),detail);
   }
-  stages.forEach((button,i)=>button.addEventListener('click',()=>selectStage(i)));
+  function bindStep(node,i) {
+    const choose=()=>{ if (!notes.inert) selectStage(i); };
+    node.addEventListener('click',choose);
+    node.addEventListener('pointerenter',e=>{
+      if (e.pointerType!=='touch' && !e.buttons) choose();
+    });
+    node.addEventListener('focus',choose);
+  }
+  stages.forEach((button,i)=>{
+    bindStep(button,i);
+    button.addEventListener('pointermove',e=>{
+      if (e.pointerType!=='mouse') return;
+      const bounds=button.getBoundingClientRect();
+      button.style.setProperty('--pointer',100*clamp((e.clientX-bounds.left)/bounds.width)+'%');
+    });
+  });
   selectStage(0);
   const identity = $('.identity');
   const paperLight = $('.paper-light');
@@ -1497,21 +1536,36 @@ function makeTrack(video, fallback, redraw, sampleCost) {
   }
   // Face centres were projected in Blender. Move only the pin and the first
   // segment of its leader. The text and the hit area stay in viewport space.
-  const pins = ['.paths-wide','.paths-small'].map(selector => {
+  const pins = ['.paths-wide','.paths-small'].map((selector,k) => {
     const svg = $(selector,notes);
-    const points = all('circle',svg);
-    return all('path',svg).map((path,i)=>({
-      path, point:points[i], rest:path.getAttribute('d').replace(/^M[\d.]+ [\d.]+/,'')
-    }));
+    // Transparent hit areas follow the exact same projection as each pin.
+    // Keep the visible lines thin and the original buttons keyboard accessible.
+    return leaders[k].map((path,i)=>{
+      const hit=path.cloneNode();
+      hit.setAttribute('class','leader-hit');
+      hit.removeAttribute('pathLength');
+      const part=document.createElementNS(svg.namespaceURI,'ellipse');
+      part.setAttribute('class','part-hit');
+      part.setAttribute('rx','61');
+      part.setAttribute('ry',i===1?'62':'52');
+      svg.append(hit,part);
+      bindStep(hit,stageAtPin[i]);
+      bindStep(part,stageAtPin[i]);
+      return {path,hit,part,point:dots[k][i],rest:path.getAttribute('d').replace(/^M[\d.]+ [\d.]+/,'')};
+    });
   });
   function connect(points,cx,cy,size) {
     const scale=size/midW;
     const left=500+(cx-w*.5)*1000/midW;
     const top=400+(cy-h*.51)*1000/midW;
-    pins[small ? 1 : 0].forEach(({path,point,rest},i)=>{
+    pins[small ? 1 : 0].forEach(({path,point,rest,hit,part},i)=>{
       const x=(left+(points[2*i]-500)*scale).toFixed(2);
       const y=(top+(points[2*i+1]-400)*scale).toFixed(2);
-      path.setAttribute('d','M'+x+' '+y+rest);
+      const d='M'+x+' '+y+rest;
+      path.setAttribute('d',d);
+      hit.setAttribute('d',d);
+      part.setAttribute('cx',x);
+      part.setAttribute('cy',y);
       point.setAttribute('cx',x);
       point.setAttribute('cy',y);
     });
@@ -1559,6 +1613,8 @@ function makeTrack(video, fallback, redraw, sampleCost) {
     const tall = portrait.matches;
     paperWidth = tall ? Math.max(w*.867,Math.min(w*1.08,h*.650)) : Math.min(w*(1+.058*(1-smooth(1.03,1.42,w/h))),h*1.605);
     plateWidth = paperWidth*(tall ? 1.16 : 17/15);
+    // Compare the projected image with physical pixels, including OS zoom.
+    detailed=plateWidth*window.devicePixelRatio>(tall ? 1044 : 1904);
     plateAspect = tall ? 1044/1572 : 1904/1218;
     stage.style.setProperty('--page',paperWidth+'px');
     firstX = w/2;
@@ -1598,7 +1654,7 @@ function makeTrack(video, fallback, redraw, sampleCost) {
         bookMode=mode;
         book.load(compose.dataset[mode],'flight-'+mode);
       }
-      if (book.ready && one.buffered(0) && at<.04 && !trip && halfMode!==mode) {
+      if (!detailed && book.ready && one.buffered(0) && at<.04 && !trip && halfMode!==mode) {
         halfMode=mode;
         const angles=mode==='flat'?'wide':mode;
         halves.load(halfAngle.dataset[angles],'angle-'+angles);
@@ -1665,23 +1721,39 @@ function makeTrack(video, fallback, redraw, sampleCost) {
     // flight frames 1..96. The last angle is a side view, not the takeoff.
     // The interleaved strip holds the 24 half-angles. Each channel switches
     // to its next pose only as its contribution to the image reaches zero.
-    const key=12+12*tilt;
+    const key=detailed ? 12 : 12+12*tilt;
     const assembly=Math.round(flightFrames*gather);
     const pageFrame=assembly ? firstPose+assembly : Math.round(key);
-    if (!simple && !trip && book.ready && p<.018 && halfMode!==bookMode) prime(target);
+    if (!simple && !trip && book.ready && p<.018 && (!started || (!detailed && halfMode!==bookMode))) prime(target);
     const showInk=!simple && book.seek(pageFrame) && book.hasPose && !landed;
     if (showInk && !assembly && pageFrame===12 && p>.010 && book.ready &&
         (trip ? trip.to : target)>progress) book.cueFlight?.(firstPose+1);
-    const idleAngle=!simple && p<.018 && halfMode===bookMode;
+    const idleAngle=!detailed && !simple && p<.018 && halfMode===bookMode;
     if (idleAngle) halves.seek(Math.min(23,Math.floor(key)));
     const dissolve=idleAngle && showInk && halves.hasPose;
     if (!idleAngle && !halves.surface.hidden) halves.park?.();
     halves.surface.hidden=!dissolve;
     if (dissolve) halves.surface.style.opacity=Math.abs(key-pageFrame)*2;
     book.surface.hidden=!showInk;
-    // The video is opaque. Only composite the poster while priming or
-    // recovering, never two full-bleed plates behind the same soft mask.
-    jacket.hidden=landed || showInk;
+    // At high pixel density keep the engraved, native-resolution still
+    // above the centred video. Both lighting exposures are registered
+    // to the same physical pose, so their blend never doubles an edge.
+    const detail=detailed && !assembly && !landed;
+    const cover=detail && showInk ? 1-smooth(.008,.0178,p) : 1;
+    jacket.hidden=landed || (showInk && (!detail || !cover));
+    jacket.style.opacity=cover;
+    if (detail && !simple && cover && book.ready && !trip) {
+      const mode=portrait.matches?'tall':'wide';
+      if (litMode!==mode) {
+        litMode=mode;
+        readingLight.src=readingLight.dataset[mode];
+      }
+    }
+    readingLight.hidden=!detail || simple || !cover || litMode!==(portrait.matches?'tall':'wide');
+    if (!readingLight.hidden) {
+      const light=.27+.19*Math.sin(sway*.78)+.16*view;
+      readingLight.style.opacity=Math.max(0,light)*idle*cover;
+    }
     if (landed && !page.hidden) book.park?.();
     page.hidden=landed;
     if (!landed) {
@@ -1696,8 +1768,8 @@ function makeTrack(video, fallback, redraw, sampleCost) {
         place(page,firstX,firstY+.096*(fit-h)*zoom,fit*1.605*17/15,plateAspect);
         return;
       }
-      const driftX=paperWidth*.0017*tilt;
-      const driftY=paperWidth*.001*idle*Math.sin(sway*1.32);
+      const driftX=paperWidth*(detailed ? .006 : .0017)*tilt;
+      const driftY=paperWidth*(detailed ? .0022 : .001)*idle*Math.sin(sway*1.32);
       if (extraWide.matches) page.style.setProperty('--surround',1-smooth(0,.24,gather));
       // The final mask is the same vignette, in the new camera's coordinates.
       const cell=Math.round(31*smooth(.12,.97,gather));
@@ -1859,6 +1931,8 @@ function makeTrack(video, fallback, redraw, sampleCost) {
   // Native scroll owns the gesture. After the last wheel/momentum event,
   // finish the partial chapter from the rendered pose, not the raw scrollbar.
   let settleTimer=0, gesture=null, pressed=false, touching=false;
+  let wheelRun=null;
+  const fineWheelGap=355;
   function clearSettle() {
     clearTimeout(settleTimer);
     settleTimer=0;
@@ -1887,7 +1961,8 @@ function makeTrack(video, fallback, redraw, sampleCost) {
       g.peak=y;
       g.dir=-g.dir;
     }
-    if (!pressed && !touching && !drag?.active) settleTimer=setTimeout(settle,115);
+    const fine=wheelRun && performance.now()-wheelRun.time<fineWheelGap;
+    if (!pressed && !touching && !drag?.active) settleTimer=setTimeout(settle,fine ? fineWheelGap : 115);
   }
   function settle() {
     const g=gesture;
@@ -2019,16 +2094,64 @@ function makeTrack(video, fallback, redraw, sampleCost) {
     const edge=Math.min(t,1-t);
     const distance=(edge<ramp ? edge*edge/(2*ramp) : edge-ramp/2)/(1-ramp);
     progress=target=blend(leg.from,leg.to,t<.5 ? distance : 1-distance);
-    window.scrollTo({top:progress*journey,behavior:'instant'});
+    // Tiny wheel pulses can advance the native scrollbar before the next
+    // animation frame. Never pull it back against the user's direction.
+    let y=progress*journey;
+    if (leg.glide) {
+      const forward=leg.to>leg.from;
+      y=forward ? Math.max(y,scrollY) : Math.min(y,scrollY);
+      if ((y-leg.to*journey)*(forward?1:-1)>1) {
+        interrupt();
+        measure();
+        return;
+      }
+    }
+    window.scrollTo({top:y,behavior:'instant'});
     if (t<1) return;
+    if (leg.glide) wheelRun=null;
     if (trip.keyboard) focusChapter(leg.index);
     interrupt();
   }
   document.addEventListener('click',playTo);
   // Never prevent a wheel, touch, key or scrollbar default. Any new gesture
   // can interrupt both kinds of travel, even in the first or last few frames.
+  // Fine wheels and trackpads can send less than one pose of travel per
+  // event. After a deliberate run, keep a single continuous chapter clock.
+  // Fast scrolling, reversal, keys and dragging always reclaim the gesture.
+  function fineWheel(e) {
+    const amount=Math.abs(e.deltaY), dir=Math.sign(e.deltaY);
+    if (simple || obscured || pressed || touching || !journey || e.deltaMode!==0 ||
+        !amount || amount>=80 || Math.abs(e.deltaX)>amount || scrollY>journey+1) return false;
+    const now=performance.now();
+    if (!wheelRun || wheelRun.dir!==dir || now-wheelRun.time>fineWheelGap) {
+      wheelRun={time:now,first:now,dir,travel:0,count:0};
+    }
+    const run=wheelRun;
+    run.count++;
+    run.time=now;
+    run.travel+=amount;
+    const elapsed=now-run.first;
+    const rapid=elapsed>32 && (run.travel-amount)/elapsed>.38;
+    if (rapid) return false;
+    if (trip) return Math.sign(trip.to-progress)===dir && (trip.glide || trip.settling);
+    if (run.count<2 || run.travel<20 || elapsed<60) return false;
+    const at=progress*3;
+    const index=dir>0 ? Math.floor(at+.0001)+1 : Math.ceil(at-.0001)-1;
+    if (index<0 || index>3 || Math.abs(index-at)<.045) return false;
+    clearSettle();
+    const leg=dir>0?index-1:index;
+    trip={leg,glide:true,from:progress,to:index/3,index,elapsed:0,last:now,
+          duration:durations[leg]*Math.abs(index-at),ramp:.11};
+    prime([.08,.42,.69][leg]);
+    redraw();
+    return true;
+  }
   function takeOver(e) {
-    if (e.type==='wheel' && e.ctrlKey) return;
+    if (e.type==='wheel') {
+      if (e.ctrlKey || e.shiftKey) return;
+      if (fineWheel(e)) return;
+      if (Math.abs(e.deltaY)>=80 || e.deltaMode!==0) wheelRun=null;
+    } else wheelRun=null;
     if (trip) interrupt();
     planSettle(previousY);
   }
